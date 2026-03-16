@@ -1,0 +1,89 @@
+package com.jarv.domain;
+
+import jakarta.persistence.*;
+
+@Table(name = "bicycles")
+@Entity
+public class Bicycle {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "bicycle_id")
+    private Long id;
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
+    private String brand;
+    private String model;
+    private String serialNumber;
+    private String description;
+
+    public Bicycle() {}
+
+    public Bicycle(Customer customer, String brand, String model, String serialNumber, String description) {
+        this.customer = customer;
+        this.brand = brand;
+        this.model = model;
+        this.serialNumber = serialNumber;
+        this.description = description;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    @Override
+    public String toString() {
+        return "Bicycle{" +
+                "id=" + id +
+                ", customer=" + customer +
+                ", brand='" + brand + '\'' +
+                ", model='" + model + '\'' +
+                ", serialNumber='" + serialNumber + '\'' +
+                ", description='" + description + '\'' +
+                '}';
+    }
+}
