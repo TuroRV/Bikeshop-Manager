@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/bikeshop_manager</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">tu_password</property>
+
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <mapping class="com.jarv.domain.Customer"/>
+        <mapping class="com.jarv.domain.Bicycle"/>
+        <mapping class="com.jarv.domain.WorkOrder"/>
+        <mapping class="com.jarv.domain.WorkOrderLine"/>
+        <mapping class="com.jarv.domain.Piece"/>
+        <mapping class="com.jarv.domain.Labor"/>
+        <mapping class="com.jarv.domain.User"/>
+
+    </session-factory>
+</hibernate-configuration>

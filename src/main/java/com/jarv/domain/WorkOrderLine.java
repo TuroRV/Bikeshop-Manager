@@ -1,0 +1,114 @@
+package com.jarv.domain;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+
+@Table(name = "work_order_lines")
+@Entity
+public class WorkOrderLine {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "work_order_line_id")
+    private Long id;
+    @ManyToOne
+    @JoinColumn(name = "work_order_workorder_id")
+    private WorkOrder workOrder;
+    @ManyToOne
+    @JoinColumn(name = "piece_id")
+    private Piece piece;
+    @ManyToOne
+    @JoinColumn(name = "labor_id")
+    private Labor labor;
+    private int quantity;
+    private BigDecimal unitPrice;
+    private int time;
+
+    public WorkOrderLine() {}
+
+    public WorkOrderLine(WorkOrder workOrder, Piece piece, int quantity) {
+        this.workOrder = workOrder;
+        this.piece = piece;
+        this.quantity = quantity;
+        this.unitPrice = piece.getPrice();
+        this.time = 0;
+    }
+
+    public WorkOrderLine(WorkOrder workOrder, Labor labor) {
+        this.workOrder = workOrder;
+        this.labor = labor;
+        this.quantity = 1;
+        this.unitPrice = labor.getPrice();
+        this.time = labor.getStandardTime();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public WorkOrder getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(WorkOrder workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public Piece getPiece() {
+        return piece;
+    }
+
+    public void setPiece(Piece piece) {
+        this.piece = piece;
+    }
+
+    public Labor getLabor() {
+        return labor;
+    }
+
+    public void setLabor(Labor labor) {
+        this.labor = labor;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
+    }
+
+    public int getTime() {
+        return time;
+    }
+
+    public void setTime(int time) {
+        this.time = time;
+    }
+
+    @Override
+    public String toString() {
+        return "WorkOrderLine{" +
+                "id=" + id +
+                ", workOrder=" + workOrder +
+                ", piece=" + piece +
+                ", labor=" + labor +
+                ", quantity=" + quantity +
+                ", unitPrice=" + unitPrice +
+                ", time=" + time +
+                '}';
+    }
+}
