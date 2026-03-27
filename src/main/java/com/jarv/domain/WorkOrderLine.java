@@ -13,7 +13,7 @@ public class WorkOrderLine {
     @Column(name = "work_order_line_id")
     private Long id;
     @ManyToOne
-    @JoinColumn(name = "work_order_workorder_id")
+    @JoinColumn(name = "workorder_id")
     private WorkOrder workOrder;
     @ManyToOne
     @JoinColumn(name = "piece_id")
