@@ -1,0 +1,70 @@
+package com.jarv.server.dao.impl;
+
+import com.jarv.domain.Customer;
+import com.jarv.server.DBConnection;
+import com.jarv.server.dao.CustomerDAO;
+import org.hibernate.Session;
+
+import java.util.List;
+import java.util.Optional;
+
+public class CustomerDAOImpl implements CustomerDAO {
+
+    @Override
+    public Optional<Customer> findById(Long id) {
+        try (
+            Session session = DBConnection.getSessionFactory().openSession();) {
+            Customer customer = session.get(Customer.class, id);
+            return Optional.ofNullable(customer);
+        }
+    }
+
+    @Override
+    public List<Customer> findAll() {
+        try (
+            Session session = DBConnection.getSessionFactory().openSession();) {
+            return session.createQuery("FROM Customer", Customer.class).list();
+        }
+    }
+
+    @Override
+    public void insert(Customer customer) {
+        try (
+            Session session = DBConnection.getSessionFactory().openSession();) {
+            session.beginTransaction();
+            session.persist(customer);
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al insertar el cliente en la base de datos.");
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void update(Customer customer) {
+        try (
+            Session session = DBConnection.getSessionFactory().openSession();) {
+            session.beginTransaction();
+            session.merge(customer);
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al actualizar el cliente en la base de datos.");
+            e.printStackTrace();
+        }
+
+    }
+
+    @Override
+    public void delete(Customer customer) {
+        try (
+            Session session = DBConnection.getSessionFactory().openSession();) {
+            session.beginTransaction();
+            session.remove(session.merge(customer)); // Se maneja el que el objeto esté desacoplado de la sesión de Hibernate
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al eliminar el cliente en la base de datos.");
+            e.printStackTrace();
+        }
+
+    }
+}
