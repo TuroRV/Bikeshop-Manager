@@ -1,0 +1,39 @@
+package com.jarv.server.service.impl;
+
+import com.jarv.domain.Customer;
+import com.jarv.server.dao.CustomerDAO;
+import com.jarv.server.dao.impl.CustomerDAOImpl;
+import com.jarv.server.service.CustomerService;
+
+import java.util.List;
+import java.util.Optional;
+
+public class CustomerServiceImpl implements CustomerService {
+
+    private final CustomerDAO customerDAO = new CustomerDAOImpl();
+
+    @Override
+    public Optional<Customer> findById(Long id) {
+        return customerDAO.findById(id);
+    }
+
+    @Override
+    public List<Customer> findAll() {
+        return customerDAO.findAll();
+    }
+
+    @Override
+    public void insert(Customer customer) {
+        customerDAO.insert(customer);
+    }
+
+    @Override
+    public void update(Customer customer) {
+        customerDAO.update(customer);
+    }
+
+    @Override
+    public void delete(Customer customer) {
+        customerDAO.delete(customer);
+    }
+}
