@@ -1,0 +1,74 @@
+package com.jarv.server.dao.impl;
+
+import com.jarv.domain.Bicycle;
+import com.jarv.domain.Customer;
+import com.jarv.server.DBConnection;
+import com.jarv.server.dao.BicycleDAO;
+import org.hibernate.Session;
+
+import java.util.List;
+import java.util.Optional;
+
+public class BicycleDAOImpl implements BicycleDAO {
+
+    @Override
+    public Optional<Bicycle> findById(Long id) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            Bicycle bicycle = session.get(Bicycle.class, id);
+            return Optional.ofNullable(bicycle);
+        }
+    }
+
+    @Override
+    public List<Bicycle> findAll() {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            return session.createQuery("from Bicycle",Bicycle.class).list();
+        }
+    }
+
+    @Override
+    public List<Bicycle> findByCustomer(Customer customer) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            return session.createQuery("FROM Bicycle b WHERE b.customer = :customer",Bicycle.class).setParameter("customer",customer).list();
+        }
+    }
+
+    @Override
+    public void insert(Bicycle bicycle) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            session.persist(bicycle);
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al insertar bicicleta en base de datos");
+            e.printStackTrace();
+        }
+
+    }
+
+    @Override
+    public void update(Bicycle bicycle) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            session.merge(bicycle);
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al actualizar bicicleta en base de datos");
+            e.printStackTrace();
+        }
+
+    }
+
+    @Override
+    public void delete(Bicycle bicycle) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            session.remove(session.merge(bicycle));
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al eliminar bicicleta en base de datos");
+            e.printStackTrace();
+        }
+
+    }
+}
