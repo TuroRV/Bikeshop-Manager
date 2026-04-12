@@ -5,6 +5,7 @@ target/
 .kotlin
 
 ### Credentials ###
+client.properties
 config.properties
 bikeshopmanager.jks
 
