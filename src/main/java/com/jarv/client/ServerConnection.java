@@ -11,8 +11,8 @@ import java.io.ObjectOutputStream;
 public class ServerConnection {
     private static final String HOST = ClientConfig.get("server.host");
     private static final int PORT = Integer.parseInt(ClientConfig.get("server.port"));
-    private static final String TRUSTSTORE_PATH = ClientConfig.get("server.truststore.path");
-    private static final String TRUSTSTORE_PASSWORD = ClientConfig.get("server.truststore.password");
+    private static final String TRUSTSTORE_PATH = ClientConfig.get("truststore.path");
+    private static final String TRUSTSTORE_PASSWORD = ClientConfig.get("truststore.password");
 
     private SSLSocket socket;
     private ObjectOutputStream out;
@@ -41,7 +41,7 @@ public class ServerConnection {
             return (Response) in.readObject();
         } catch (Exception e) {
             System.out.println("Error enviando el request");
-            e.printStackTrace();
+            e.printStackTrace();                                  
             return null;
         }
     }

@@ -1,7 +1,8 @@
 package com.jarv.client;
 
 public enum View {
-    LOGIN("/views/login.fxml", "Bikeshop Manager - Login");
+    LOGIN("/com/jarv/client/views/login.fxml", "Bikeshop Manager - Login"),
+    MAIN("/com/jarv/client/views/main.fxml", "Bikeshop Manager - Main");
 
     private final String fxmlPath;
     private final String title;

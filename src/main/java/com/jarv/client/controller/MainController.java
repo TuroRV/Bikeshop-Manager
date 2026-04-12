@@ -1,4 +1,4 @@
 package com.jarv.client.controller;
 
-public class loginController {
+public class MainController {
 }

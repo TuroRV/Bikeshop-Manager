@@ -1,14 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.jarv.client.controller.loginController"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jarv.client.controller.LoginController"
+      alignment="CENTER"
+      spacing="16"
+      prefWidth="380"
+      prefHeight="500"
+      stylesheets="@/styles/global.css">
 
-</AnchorPane>
+    <padding>
+        <Insets top="60" right="48" bottom="60" left="48"/>
+    </padding>
+
+    <Label text="Bikeshop Manager" styleClass="label-title"/>
+
+    <Label text="Introduce usuario y contraseña" styleClass="label-field"/>
+
+    <VBox spacing="6" maxWidth="Infinity">
+        <Label text="Usuario" styleClass="label-field"/>
+        <TextField fx:id="usernameField" promptText="Nombre de usuario"/>
+    </VBox>
+
+    <VBox spacing="6" maxWidth="Infinity">
+        <Label text="Contraseña" styleClass="label-field"/>
+        <PasswordField fx:id="passwordField" promptText="Contraseña"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="label-error" text=""/>
+
+    <Button text="Acceder"
+            onAction="#handleLogin"
+            maxWidth="Infinity"
+            styleClass="btn-primary"/>
+
+</VBox>
