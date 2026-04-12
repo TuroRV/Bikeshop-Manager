@@ -23,6 +23,9 @@ public class DBConnection {
                 configuration.setProperty("hibernate.show_sql", "true");
                 configuration.setProperty("hibernate.format_sql", "true");
 
+                configuration.setProperty("hibernate.connection.url",
+                        Config.get("db.url") + "?useSSL=false&allowPublicKeyRetrieval=true");
+
                 configuration.addAnnotatedClass(Customer.class);
                 configuration.addAnnotatedClass(Bicycle.class);
                 configuration.addAnnotatedClass(WorkOrder.class);
