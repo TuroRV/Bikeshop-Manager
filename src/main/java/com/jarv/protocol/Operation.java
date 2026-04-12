@@ -37,6 +37,7 @@ public enum Operation {
     INSERT_USER,
     UPDATE_USER,
     DELETE_USER,
+    LOGIN_USER,
 
     // WorkOrder
     GET_WORKORDER_BY_ID,
