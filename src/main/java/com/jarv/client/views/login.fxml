@@ -36,5 +36,4 @@
             onAction="#handleLogin"
             maxWidth="Infinity"
             styleClass="btn-primary"/>
-
-</VBox>
+    </VBox>

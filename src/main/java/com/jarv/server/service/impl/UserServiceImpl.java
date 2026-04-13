@@ -4,6 +4,8 @@ import com.jarv.domain.User;
 import com.jarv.server.dao.UserDAO;
 import com.jarv.server.dao.impl.UserDAOImpl;
 import com.jarv.server.service.UserService;
+import com.jarv.util.PasswordUtils;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.util.List;
 import java.util.Optional;
@@ -30,11 +32,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean validateLogin(String username, String password) {
         Optional<User> user = userDAO.findByUsername(username);
-        return user.isPresent() && user.get().getHashedPassword().equals(password); //TODO: Cambiar por método de hasheo cuando se implemente.
+        return user.isPresent() && PasswordUtils.checkPassword(password,user.get().getHashedPassword());
     }
 
     @Override
     public void insert(User user) {
+        user.setHashedPassword(PasswordUtils.hashPassword(user.getHashedPassword()));
         userDAO.insert(user);
     }
 
