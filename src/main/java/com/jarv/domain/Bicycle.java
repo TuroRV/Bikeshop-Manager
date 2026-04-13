@@ -2,10 +2,15 @@ package com.jarv.domain;
 
 import jakarta.persistence.*;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 @Table(name = "bicycles")
 @Entity
-public class Bicycle {
+public class Bicycle implements Serializable {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "bicycle_id")

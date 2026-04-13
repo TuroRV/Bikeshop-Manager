@@ -2,12 +2,16 @@ package com.jarv.domain;
 
 import jakarta.persistence.*;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Table(name="labor_catalog")
 @Entity
-public class Labor {
+public class Labor implements Serializable {
 
+    @Serial
+    private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "labor_id")
