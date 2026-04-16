@@ -1,14 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0"
+            prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.jarv.client.controller.MainController" stylesheets="@/styles/global.css">
+    <left>
+        <VBox styleClass="sidebar" BorderPane.alignment="CENTER" prefHeight="800">
+            <children>
+                <Button fx:id="encargosButton" text="Encargos" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.jarv.client.controller.MainController"
-            prefHeight="400.0" prefWidth="600.0">
+                <Button fx:id="calendarioButton" text="Calendario" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
 
-</AnchorPane>
+                <Button fx:id="clientesButton" text="Clientes" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
+
+                <Button fx:id="bicicletasButton" text="Bicicletas" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
+
+                <Button fx:id="piezasButton" text="Piezas" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
+
+                <Button fx:id="laborButton" text="Mano de Obra" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
+
+                <Button fx:id="usersButton" text="Gestión Usuarios" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+            </children>
+        </VBox>
+    </left>
+    <top>
+        <HBox prefHeight="80.0" BorderPane.alignment="CENTER" styleClass="top-banner">
+            <children>
+                <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true"/>
+                <Label text="Bikeshop Manager" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="loggedUserLabel" text="(nombre usuario logueado)" styleClass="label-banner"/>
+                <Button fx:id="profileButton" mnemonicParsing="false" text="Ver Perfil"
+                        styleClass="btn-banner-secondary"/>
+                <Button fx:id="logoutButton" mnemonicParsing="false" text="Cerrar Sesión"
+                        styleClass="btn-banner-danger"/>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="contentArea"/>
+    </center>
+</BorderPane>

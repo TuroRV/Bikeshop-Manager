@@ -14,10 +14,11 @@ public class AppShell {
     private User loggedUser;
     private ServerConnection serverConnection;
 
-    private AppShell(){}
+    private AppShell() {
+    }
 
-    public static AppShell getInstance(){
-        if(instance == null){
+    public static AppShell getInstance() {
+        if (instance == null) {
             instance = new AppShell();
         }
         return instance;
@@ -28,8 +29,8 @@ public class AppShell {
         this.serverConnection = new ServerConnection();
     }
 
-    public void loadView(View view){
-        try{
+    public void loadView(View view) {
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(view.getFxmlPath()));
             Scene scene = new Scene(loader.load());
             stage.setTitle(view.getTitle());
@@ -51,6 +52,10 @@ public class AppShell {
 
     public ServerConnection getServerConnection() {
         return serverConnection;
+    }
+
+    public Stage getStage() {
+        return stage;
     }
 
 }
