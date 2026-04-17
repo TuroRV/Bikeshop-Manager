@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.CalendarController"
+            stylesheets="@/styles/global.css, @/styles/calendar.css">
+
+    <top>
+        <VBox styleClass="calendar-header">
+            <Label text="Calendario" styleClass="label-title"/>
+            <HBox styleClass="calendar-nav" spacing="12" alignment="CENTER_LEFT">
+                <Button fx:id="prevWeekButton" text="&lt;" onAction="#handlePrevWeek" styleClass="btn-secondary"/>
+                <Label fx:id="weekLabel" styleClass="label-subtitle"/>
+                <Button fx:id="nextWeekButton" text="&gt;" onAction="#handleNextWeek" styleClass="btn-secondary"/>
+                <Button fx:id="todayButton" text="Hoy" onAction="#handleToday" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane fx:id="calendarGrid" styleClass="calendar-grid" hgap="8" vgap="0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+                <ColumnConstraints percentWidth="14.28" hgrow="ALWAYS"/>
+            </columnConstraints>
+        </GridPane>
+    </center>
+
+</BorderPane>

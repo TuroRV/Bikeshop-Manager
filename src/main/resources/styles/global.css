@@ -262,3 +262,24 @@
     -fx-min-height: 2;
     -fx-pref-width: 240;
 }
+
+.content-scroll {
+    -fx-background-color: -fx-background;
+    -fx-border-color: transparent;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: -fx-background;
+}
+
+.content-container {
+    -fx-padding: 32 48 32 48;
+
+    -fx-pref-width: 1000;
+    -fx-alignment: TOP_CENTER;
+}
+
+.table-view .filler {
+    -fx-background-color: -fx-background;
+    -fx-border-color: transparent;
+}

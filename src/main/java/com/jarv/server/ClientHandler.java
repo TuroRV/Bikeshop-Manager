@@ -68,6 +68,9 @@ public class ClientHandler implements Runnable {
                 break;
             // Customer cases
             case GET_CUSTOMER_BY_ID:
+            case GET_CUSTOMER_BY_NAME:
+            case GET_CUSTOMER_BY_EMAIL:
+            case GET_CUSTOMER_BY_PHONE:
             case GET_ALL_CUSTOMERS:
             case INSERT_CUSTOMER:
             case UPDATE_CUSTOMER:

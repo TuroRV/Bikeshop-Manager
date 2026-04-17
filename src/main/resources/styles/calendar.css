@@ -1,0 +1,52 @@
+.calendar-header {
+    -fx-padding: 20 24 16 24;
+    -fx-spacing: 12;
+}
+
+.calendar-nav {
+    -fx-padding: 12 0 0 0;
+}
+
+.calendar-grid {
+    -fx-padding: 0 24 24 24;
+}
+
+.calendar-day-header {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 6 6 0 0;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 10 12 10 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER;
+}
+
+.calendar-day-header.today {
+    -fx-background-color: -fx-primary;
+    -fx-text-fill: white;
+}
+
+.calendar-day-column {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 0 0 6 6;
+    -fx-background-radius: 0 0 6 6;
+    -fx-padding: 8;
+    -fx-spacing: 6;
+}
+
+.calendar-card {
+    -fx-background-color: -fx-background;
+    -fx-border-color: -fx-primary;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 8 10 8 10;
+    -fx-cursor: hand;
+    -fx-spacing: 4;
+}
+
+.calendar-card:hover {
+    -fx-background-color: -fx-border;
+}

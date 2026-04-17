@@ -9,15 +9,15 @@
     <left>
         <VBox styleClass="sidebar" BorderPane.alignment="CENTER" prefHeight="800">
             <children>
+                <Button fx:id="calendarioButton" onAction="#handleCalendario" text="Calendario" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                        maxHeight="Infinity" mnemonicParsing="false"/>
+                <Region styleClass="sidebar-divider"/>
+
                 <Button fx:id="encargosButton" text="Encargos" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false"/>
                 <Region styleClass="sidebar-divider"/>
 
-                <Button fx:id="calendarioButton" text="Calendario" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
-                <Region styleClass="sidebar-divider"/>
-
-                <Button fx:id="clientesButton" text="Clientes" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="clientesButton" onAction="#handleCustomers" text="Clientes" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false"/>
                 <Region styleClass="sidebar-divider"/>
 

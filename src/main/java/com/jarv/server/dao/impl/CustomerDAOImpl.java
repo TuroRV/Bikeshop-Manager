@@ -13,16 +13,52 @@ public class CustomerDAOImpl implements CustomerDAO {
     @Override
     public Optional<Customer> findById(Long id) {
         try (
-            Session session = DBConnection.getSessionFactory().openSession();) {
+                Session session = DBConnection.getSessionFactory().openSession();) {
             Customer customer = session.get(Customer.class, id);
             return Optional.ofNullable(customer);
         }
     }
 
     @Override
+    public List<Customer> findByName(String name) {
+        try (
+                Session session = DBConnection.getSessionFactory().openSession();
+        ) {
+            String hql = "FROM Customer c WHERE lower(c.name) LIKE lower(:name)";
+            List<Customer> customers = session.createQuery(hql, Customer.class)
+                    .setParameter("name", "%" + name + "%")
+                    .list();
+            return customers;
+        }
+    }
+
+    @Override
+    public List<Customer> findByEmail(String email) {
+        try (
+                Session session = DBConnection.getSessionFactory().openSession();) {
+            String hql = "FROM Customer c WHERE lower(c.email) LIKE lower(:email)";
+            List<Customer> customers = session.createQuery(hql, Customer.class)
+                    .setParameter("email", "%" + email + "%")
+                    .list();
+            return customers;
+        }
+    }
+
+    @Override
+    public List<Customer> findByPhoneNumber(String phoneNumber) {
+        try (
+                Session session = DBConnection.getSessionFactory().openSession();) {
+            String hql = "FROM Customer c WHERE c.phoneNumber LIKE :phoneNumber";
+            List<Customer> customers = session.createQuery(hql, Customer.class)
+                    .setParameter("phoneNumber", phoneNumber).list();
+            return customers;
+        }
+    }
+
+    @Override
     public List<Customer> findAll() {
         try (
-            Session session = DBConnection.getSessionFactory().openSession();) {
+                Session session = DBConnection.getSessionFactory().openSession();) {
             return session.createQuery("FROM Customer", Customer.class).list();
         }
     }
@@ -30,7 +66,7 @@ public class CustomerDAOImpl implements CustomerDAO {
     @Override
     public void insert(Customer customer) {
         try (
-            Session session = DBConnection.getSessionFactory().openSession();) {
+                Session session = DBConnection.getSessionFactory().openSession();) {
             session.beginTransaction();
             session.persist(customer);
             session.getTransaction().commit();
@@ -43,7 +79,7 @@ public class CustomerDAOImpl implements CustomerDAO {
     @Override
     public void update(Customer customer) {
         try (
-            Session session = DBConnection.getSessionFactory().openSession();) {
+                Session session = DBConnection.getSessionFactory().openSession();) {
             session.beginTransaction();
             session.merge(customer);
             session.getTransaction().commit();
@@ -57,7 +93,7 @@ public class CustomerDAOImpl implements CustomerDAO {
     @Override
     public void delete(Customer customer) {
         try (
-            Session session = DBConnection.getSessionFactory().openSession();) {
+                Session session = DBConnection.getSessionFactory().openSession();) {
             session.beginTransaction();
             session.remove(session.merge(customer)); // Se maneja el que el objeto esté desacoplado de la sesión de Hibernate
             session.getTransaction().commit();

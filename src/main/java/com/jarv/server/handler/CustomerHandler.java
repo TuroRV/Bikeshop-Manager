@@ -27,6 +27,21 @@ public class CustomerHandler implements Handler {
                     response = new Response(false, null, "Cliente no encontrado");
                 }
                 break;
+            case GET_CUSTOMER_BY_NAME:
+                String name = (String) request.getData();
+                List<Customer> customersByName = customerService.findByName(name);
+                response = new Response(true, customersByName, null);
+                break;
+            case GET_CUSTOMER_BY_EMAIL:
+                String email = (String) request.getData();
+                List<Customer> customersByEmail = customerService.findByEmail(email);
+                response = new Response(true, customersByEmail, null);
+                break;
+            case GET_CUSTOMER_BY_PHONE:
+                String phoneNumber = (String) request.getData();
+                List<Customer> customersByPhoneNumber = customerService.findByPhoneNumber(phoneNumber);
+                response = new Response(true, customersByPhoneNumber, null);
+                break;
             case GET_ALL_CUSTOMERS:
                 List<Customer> customers = customerService.findAll();
                 response = new Response(true, customers, null);

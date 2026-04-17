@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.CustomersController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            styleClass="content-scroll">
+<StackPane alignment="TOP_CENTER">
+    <VBox styleClass="content-container" spacing="16" alignment="TOP_CENTER">
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Clientes" styleClass="label-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="newCustomerButton" text="+ Nuevo Cliente"
+                    onAction="#handleNewCustomer" styleClass="btn-primary"/>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <ComboBox fx:id="searchTypeCombo" prefWidth="160"/>
+            <TextField fx:id="searchField" promptText="Buscar..." HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <TableView fx:id="customerTable" prefHeight="500">
+            <columns>
+                <TableColumn fx:id="nameCol" text="Nombre" prefWidth="150"/>
+                <TableColumn fx:id="firstSurnameCol" text="Primer Apellido" prefWidth="150"/>
+                <TableColumn fx:id="secondSurnameCol" text="Segundo Apellido" prefWidth="150"/>
+                <TableColumn fx:id="phoneCol" text="Teléfono" prefWidth="130"/>
+                <TableColumn fx:id="emailCol" text="Email" prefWidth="200"/>
+                <TableColumn fx:id="addressCol" text="Dirección" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button fx:id="editCustomerButton" text="Editar Cliente"
+                    onAction="#handleEditCustomer" styleClass="btn-secondary"
+                    disable="true"/>
+            <Button fx:id="deleteCustomerButton" text="Eliminar Cliente"
+                    onAction="#handleDeleteCustomer" styleClass="btn-danger"
+                    disable="true"/>
+        </HBox>
+
+    </VBox>
+</StackPane>
+</ScrollPane>

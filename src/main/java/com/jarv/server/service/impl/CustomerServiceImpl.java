@@ -18,6 +18,21 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    public List<Customer> findByName(String name) {
+        return customerDAO.findByName(name);
+    }
+
+    @Override
+    public List<Customer> findByEmail(String email) {
+        return customerDAO.findByEmail(email);
+    }
+
+    @Override
+    public List<Customer> findByPhoneNumber(String phoneNumber) {
+        return customerDAO.findByPhoneNumber(phoneNumber);
+    }
+
+    @Override
     public List<Customer> findAll() {
         return customerDAO.findAll();
     }
