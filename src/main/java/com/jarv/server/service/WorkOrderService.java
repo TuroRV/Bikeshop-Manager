@@ -1,9 +1,6 @@
 package com.jarv.server.service;
 
-import com.jarv.domain.Customer;
-import com.jarv.domain.Status;
-import com.jarv.domain.WorkOrder;
-import com.jarv.domain.WorkOrderLine;
+import com.jarv.domain.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -20,6 +17,8 @@ public interface WorkOrderService {
 
     List<WorkOrder> findByStatus(Status status);
 
+    List<WorkOrder> findByBicycle(Bicycle bicycle);
+
     void insert(WorkOrder workOrder);
 
     void update(WorkOrder workOrder);
@@ -31,5 +30,6 @@ public interface WorkOrderService {
     void removeLine(WorkOrder workOrder, WorkOrderLine workOrderLine);
 
     void changeStatus(WorkOrder workOrder, Status status);
+
 
 }

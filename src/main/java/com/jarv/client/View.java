@@ -4,7 +4,8 @@ public enum View {
     LOGIN("/com/jarv/client/views/login.fxml", "Bikeshop Manager - Login"),
     MAIN("/com/jarv/client/views/main.fxml", "Bikeshop Manager - Main"),
     CALENDAR("/com/jarv/client/views/calendar.fxml", "Bikeshop Manager - Calendar"),
-    CUSTOMERS("/com/jarv/client/views/customers.fxml", "Bikeshop Manager - Customers");
+    CUSTOMERS("/com/jarv/client/views/customers.fxml", "Bikeshop Manager - Customers"),
+    CUSTOMER_DETAIL("/com/jarv/client/views/customer-detail.fxml", "Bikeshop Manager - Customer-Detail");
 
 
     private final String fxmlPath;

@@ -1,9 +1,6 @@
 package com.jarv.server.handler;
 
-import com.jarv.domain.Customer;
-import com.jarv.domain.Status;
-import com.jarv.domain.WorkOrder;
-import com.jarv.domain.WorkOrderLine;
+import com.jarv.domain.*;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.server.service.WorkOrderService;
@@ -20,12 +17,12 @@ public class WorkOrderHandler implements Handler {
     public Response handle(Request request) {
         Response response = null;
         switch (request.getOperation()) {
-            case  GET_WORKORDER_BY_ID:
+            case GET_WORKORDER_BY_ID:
                 Long id = (Long) request.getData();
                 Optional<WorkOrder> workOrder = workOrderService.findById(id);
                 if (workOrder.isPresent()) {
                     response = new Response(true, workOrder.get(), null);
-                    } else {
+                } else {
                     response = new Response(false, null, "Orden de trabajo no encontrada");
                 }
                 break;
@@ -48,11 +45,11 @@ public class WorkOrderHandler implements Handler {
                 List<WorkOrder> statusWorkOrders = workOrderService.findByStatus(status);
                 response = new Response(true, statusWorkOrders, null);
                 break;
-                case INSERT_WORKORDER:
-                    WorkOrder newWorkOrder = (WorkOrder) request.getData();
-                    workOrderService.insert(newWorkOrder);
-                    response = new Response(true, null, null);
-                    break;
+            case INSERT_WORKORDER:
+                WorkOrder newWorkOrder = (WorkOrder) request.getData();
+                workOrderService.insert(newWorkOrder);
+                response = new Response(true, null, null);
+                break;
             case UPDATE_WORKORDER:
                 WorkOrder updatedWorkOrder = (WorkOrder) request.getData();
                 workOrderService.update(updatedWorkOrder);
@@ -84,6 +81,12 @@ public class WorkOrderHandler implements Handler {
                 workOrderService.changeStatus(workOrderToChangeStatus, newStatus);
                 response = new Response(true, null, null);
                 break;
+            case GET_WORKORDERS_BY_BICYCLE:
+                Bicycle bicycle = (Bicycle) request.getData();
+                List<WorkOrder> bicycleWorkOrders = workOrderService.findByBicycle(bicycle);
+                response = new Response(true, bicycleWorkOrders, null);
+                break;
+
         }
         return response;
     }

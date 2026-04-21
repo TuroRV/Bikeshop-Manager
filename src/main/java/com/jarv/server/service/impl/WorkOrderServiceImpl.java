@@ -1,9 +1,6 @@
 package com.jarv.server.service.impl;
 
-import com.jarv.domain.Customer;
-import com.jarv.domain.Status;
-import com.jarv.domain.WorkOrder;
-import com.jarv.domain.WorkOrderLine;
+import com.jarv.domain.*;
 import com.jarv.server.dao.WorkOrderDAO;
 import com.jarv.server.dao.impl.WorkOrderDAOImpl;
 import com.jarv.server.service.WorkOrderService;
@@ -41,6 +38,11 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     @Override
     public List<WorkOrder> findByStatus(Status status) {
         return workOrderDAO.findByStatus(status);
+    }
+
+    @Override
+    public List<WorkOrder> findByBicycle(Bicycle bicycle) {
+        return workOrderDAO.findByBicycle(bicycle);
     }
 
     @Override

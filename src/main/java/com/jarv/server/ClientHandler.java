@@ -3,8 +3,6 @@ package com.jarv.server;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.server.handler.*;
-import com.jarv.server.service.*;
-import com.jarv.server.service.impl.*;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -93,6 +91,7 @@ public class ClientHandler implements Runnable {
             case UPDATE_USER:
             case DELETE_USER:
             case LOGIN_USER:
+            case CHANGE_PASSWORD:
                 response = userHandler.handle(request);
                 break;
             // Piece cases
@@ -104,6 +103,7 @@ public class ClientHandler implements Runnable {
                 response = pieceHandler.handle(request);
                 break;
             // WorkOrderCases
+            case GET_WORKORDERS_BY_BICYCLE:
             case GET_WORKORDER_BY_ID:
             case GET_ALL_WORKORDERS:
             case GET_WORKORDERS_BY_CUSTOMER:

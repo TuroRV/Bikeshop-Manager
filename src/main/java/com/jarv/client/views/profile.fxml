@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jarv.client.controller.ProfileController"
+      stylesheets="@/styles/global.css"
+      styleClass="content-container"
+      spacing="16"
+      prefWidth="400">
+
+    <Label text="Mi Perfil" styleClass="label-title"/>
+
+    <VBox styleClass="card" spacing="12">
+        <Label text="Información personal" styleClass="label-subtitle"/>
+        <HBox spacing="24">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Nombre" styleClass="label-field"/>
+                <Label fx:id="nameLabel" styleClass="label-subtitle"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Apellidos" styleClass="label-field"/>
+                <Label fx:id="surnameLabel" styleClass="label-subtitle"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="24">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Usuario" styleClass="label-field"/>
+                <Label fx:id="usernameLabel" styleClass="label-subtitle"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Rol" styleClass="label-field"/>
+                <Label fx:id="roleLabel" styleClass="label-subtitle"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <VBox styleClass="card" spacing="12">
+        <Label text="Cambiar contraseña" styleClass="label-subtitle"/>
+        <VBox spacing="6">
+            <Label text="Contraseña actual" styleClass="label-field"/>
+            <PasswordField fx:id="currentPasswordField" promptText="Contraseña actual"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Nueva contraseña" styleClass="label-field"/>
+            <PasswordField fx:id="newPasswordField" promptText="Nueva contraseña"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Confirmar contraseña" styleClass="label-field"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Confirmar contraseña"/>
+        </VBox>
+        <Label fx:id="errorLabel" styleClass="label-error" text=""/>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#handleClose" styleClass="btn-secondary"/>
+        <Button text="Cambiar Contraseña" onAction="#handleChangePassword" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>

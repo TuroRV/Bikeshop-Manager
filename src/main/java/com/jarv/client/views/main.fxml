@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0"
@@ -9,7 +10,8 @@
     <left>
         <VBox styleClass="sidebar" BorderPane.alignment="CENTER" prefHeight="800">
             <children>
-                <Button fx:id="calendarioButton" onAction="#handleCalendario" text="Calendario" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="calendarioButton" onAction="#handleCalendario" text="Calendario" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false"/>
                 <Region styleClass="sidebar-divider"/>
 
@@ -17,7 +19,8 @@
                         maxHeight="Infinity" mnemonicParsing="false"/>
                 <Region styleClass="sidebar-divider"/>
 
-                <Button fx:id="clientesButton" onAction="#handleCustomers" text="Clientes" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="clientesButton" onAction="#handleCustomers" text="Clientes" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false"/>
                 <Region styleClass="sidebar-divider"/>
 
@@ -41,13 +44,19 @@
     <top>
         <HBox prefHeight="80.0" BorderPane.alignment="CENTER" styleClass="top-banner">
             <children>
-                <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true"/>
+                <ImageView fx:id="logoImage" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true"
+                           styleClass="logo-image">
+                    <image>
+                        <Image url="@/images/logo-no-background-white-r.png"/>
+                    </image>
+                </ImageView>
                 <Label text="Bikeshop Manager" styleClass="label-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Usuario: " styleClass="label-banner"/>
                 <Label fx:id="loggedUserLabel" text="(nombre usuario logueado)" styleClass="label-banner"/>
-                <Button fx:id="profileButton" mnemonicParsing="false" text="Ver Perfil"
+                <Button fx:id="profileButton" onAction="#handleProfile" mnemonicParsing="false" text="Ver Perfil"
                         styleClass="btn-banner-secondary"/>
-                <Button fx:id="logoutButton" mnemonicParsing="false" text="Cerrar Sesión"
+                <Button fx:id="logoutButton" onAction="#handleLogout" mnemonicParsing="false" text="Cerrar Sesión"
                         styleClass="btn-banner-danger"/>
             </children>
         </HBox>
