@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.CustomerWorkOrdersController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            fitToHeight="true"
+            styleClass="content-scroll">
+
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="content-container" spacing="24" alignment="TOP_LEFT"
+              StackPane.alignment="TOP_CENTER">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="← Volver" onAction="#handleBack" styleClass="btn-secondary"/>
+                <Label fx:id="customerNameLabel" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nuevo Encargo" onAction="#handleNewWorkOrder" styleClass="btn-primary"/>
+            </HBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="Datos del cliente" styleClass="label-subtitle"/>
+                <HBox spacing="24">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Teléfono" styleClass="label-field"/>
+                        <Label fx:id="phoneLabel" styleClass="label-subtitle"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Email" styleClass="label-field"/>
+                        <Label fx:id="emailLabel" styleClass="label-subtitle"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Dirección" styleClass="label-field"/>
+                        <Label fx:id="addressLabel" styleClass="label-subtitle"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Encargos" styleClass="label-subtitle"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Filtrar por estado:" styleClass="label-field"/>
+                    <ComboBox fx:id="statusFilterCombo" prefWidth="160"/>
+                    <Button text="Quitar filtro" onAction="#handleRemoveFilter" styleClass="btn-secondary"/>
+                </HBox>
+
+                <TableView fx:id="workOrderTable" prefHeight="500">
+                    <columns>
+                        <TableColumn fx:id="dateCol" text="Fecha estimada"/>
+                        <TableColumn fx:id="creationDateCol" text="Fecha creación"/>
+                        <TableColumn fx:id="bicycleCol" text="Bicicleta"/>
+                        <TableColumn fx:id="statusCol" text="Estado"/>
+                        <TableColumn fx:id="timeCol" text="Tiempo Est."/>
+                        <TableColumn fx:id="priceCol" text="Precio"/>
+                        <TableColumn fx:id="commentsCol" text="Comentarios"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button fx:id="viewWorkOrderButton" text="Ver Encargo"
+                            onAction="#handleViewWorkOrder" styleClass="btn-primary"
+                            disable="true"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </StackPane>
+</ScrollPane>

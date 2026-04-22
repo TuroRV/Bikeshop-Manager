@@ -90,11 +90,12 @@
                     </columns>
                 </TableView>
                 <HBox spacing="12" alignment="CENTER_RIGHT">
-                    <Button text="Ver todos" onAction="#handleShowAllWorkOrders" styleClass="btn-secondary"/>
+                    <Button text="Quitar filtros" onAction="#handleRemoveFilters" styleClass="btn-secondary"/>
 
                     <Button fx:id="viewWorkOrderButton" text="Ver Encargo"
                             onAction="#handleViewWorkOrder" styleClass="btn-primary"
                             disable="true"/>
+                    <Button text="Ver todos" onAction="#handleViewAllWorkOrders" styleClass="btn-secondary"/>
                 </HBox>
             </VBox>
 

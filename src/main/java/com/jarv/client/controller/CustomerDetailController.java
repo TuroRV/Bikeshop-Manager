@@ -261,7 +261,12 @@ public class CustomerDetailController implements Initializable {
     }
 
     @FXML
-    public void handleShowAllWorkOrders(ActionEvent actionEvent) {
+    public void handleRemoveFilters(ActionEvent actionEvent) {
         loadWorkOrders();
+    }
+
+    public void handleViewAllWorkOrders(ActionEvent actionEvent) {
+        AppShell.getInstance().setSelectedCustomer(customer);
+        AppShell.getInstance().loadContent(View.CUSTOMER_WORKORDERS);
     }
 }
