@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.LaborController" stylesheets="@/styles/global.css"
+            fitToWidth="true" fitToHeight="true" styleClass="content-scroll">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="16" styleClass="content-container" alignment="TOP_LEFT" StackPane.alignment="TOP_CENTER">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Prestaciones" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="newLaborButton" text="+ Nueva Prestación" onAction="#handleNewLabor"
+                        styleClass="btn-primary"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Buscar..." HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TableView fx:id="laborTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="laborNameCol" text="Nombre"/>
+                    <TableColumn fx:id="laborDescriptionCol" text="Descripción"/>
+                    <TableColumn fx:id="laborPriceCol" text="Precio"/>
+                    <TableColumn fx:id="laborTimeCol" text="Tiempo de tratamiento"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="viewLaborDetailButton" text="Ver Detalle"
+                        onAction="#handleViewLaborDetail" styleClass="btn-primary"
+                        disable="true"/>
+                <Button fx:id="editLaborButton" text="Editar Prestación"
+                        onAction="#handleEditLabor" styleClass="btn-secondary"
+                        disable="true"/>
+                <Button fx:id="deleteLaborButton" text="Eliminar Prestación"
+                        onAction="#handleDeleteLabor" styleClass="btn-danger"
+                        disable="true"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

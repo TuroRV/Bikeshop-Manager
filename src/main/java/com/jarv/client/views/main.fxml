@@ -55,7 +55,8 @@
                 </Button>
                 <Region styleClass="sidebar-divider"/>
 
-                <Button fx:id="laborButton" text="Mano de Obra" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="laborButton" onAction="#handleLabor" text="Prestaciones" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-tools" iconSize="32" iconColor="white"/>

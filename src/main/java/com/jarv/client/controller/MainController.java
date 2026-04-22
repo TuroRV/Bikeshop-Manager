@@ -98,4 +98,8 @@ public class MainController implements Initializable {
     public void handlePieces(ActionEvent actionEvent) {
         AppShell.getInstance().loadContent(View.PIECES);
     }
+
+    public void handleLabor(ActionEvent actionEvent) {
+        AppShell.getInstance().loadContent(View.LABOR);
+    }
 }

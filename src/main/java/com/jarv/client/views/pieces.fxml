@@ -8,7 +8,7 @@
     <StackPane alignment="TOP_CENTER">
         <VBox spacing="16" styleClass="content-container" alignment="TOP_LEFT" StackPane.alignment="TOP_CENTER">
             <HBox alignment="CENTER_LEFT">
-                <Label text="Piezas" styleClass="label-subtitle"/>
+                <Label text="Piezas" styleClass="label-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="+ Nueva Pieza" onAction="#handleNewPiece" styleClass="btn-primary"/>
             </HBox>
