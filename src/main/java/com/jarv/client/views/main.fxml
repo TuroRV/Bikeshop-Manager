@@ -60,9 +60,10 @@
                         <FontIcon iconLiteral="fas-tools" iconSize="32" iconColor="white"/>
                     </graphic>
                 </Button>
-                <Region styleClass="sidebar-divider"/>
+                <Region fx:id="usersDivider" styleClass="sidebar-divider"/>
 
-                <Button fx:id="usersButton" text="Gestión Usuarios" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="usersButton" onAction="#handleUsers" text="Gestión Usuarios" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-user-shield" iconSize="32" iconColor="white"/>

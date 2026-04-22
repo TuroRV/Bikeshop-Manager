@@ -3,6 +3,7 @@ package com.jarv.client.controller;
 import com.jarv.client.AppShell;
 import com.jarv.client.View;
 import com.jarv.client.util.AlertManager;
+import com.jarv.domain.Role;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
@@ -32,9 +34,19 @@ public class MainController implements Initializable {
     public Button logoutButton;
     @FXML
     public ImageView logoImage;
+    @FXML
+    public Button usersButton;
+    @FXML
+    public Region usersDivider;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
+            usersButton.setVisible(false);
+            usersButton.setManaged(false);
+        }
+
         Stage stage = AppShell.getInstance().getStage();
         stage.setMaximized(true);
         AppShell.getInstance().setContentArea(contentArea);
@@ -75,5 +87,9 @@ public class MainController implements Initializable {
             AppShell.getInstance().setLoggedUser(null);
             AppShell.getInstance().loadView(View.LOGIN);
         }
+    }
+
+    public void handleUsers(ActionEvent actionEvent) {
+        AppShell.getInstance().loadContent(View.USERS);
     }
 }

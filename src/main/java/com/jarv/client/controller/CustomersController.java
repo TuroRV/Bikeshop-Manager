@@ -90,6 +90,11 @@ public class CustomersController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
+        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
+            deleteCustomerButton.setDisable(true);
+            deleteCustomerButton.setManaged(false);
+        }
+
         customerTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         customerTable.setPlaceholder(new Label("Escriba en la barra superior para buscar clientes"));
 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.UsersController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            fitToHeight="true"
+            styleClass="content-scroll">
+
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="content-container" spacing="16" alignment="TOP_LEFT"
+              StackPane.alignment="TOP_CENTER">
+
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Gestión de Usuarios" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="newUserButton" text="+ Nuevo Usuario"
+                        onAction="#handleNewUser" styleClass="btn-primary"/>
+            </HBox>
+
+            <TableView fx:id="userTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="nameCol" text="Nombre"/>
+                    <TableColumn fx:id="firstSurnameCol" text="Primer Apellido"/>
+                    <TableColumn fx:id="secondSurnameCol" text="Segundo Apellido"/>
+                    <TableColumn fx:id="usernameCol" text="Usuario"/>
+                    <TableColumn fx:id="roleCol" text="Rol"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="editUserButton" text="Editar Usuario"
+                        onAction="#handleEditUser" styleClass="btn-secondary"
+                        disable="true"/>
+                <Button fx:id="deleteUserButton" text="Eliminar Usuario"
+                        onAction="#handleDeleteUser" styleClass="btn-danger"
+                        disable="true"/>
+            </HBox>
+
+        </VBox>
+    </StackPane>
+</ScrollPane>

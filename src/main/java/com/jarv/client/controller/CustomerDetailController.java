@@ -5,6 +5,7 @@ import com.jarv.client.View;
 import com.jarv.client.util.AlertManager;
 import com.jarv.domain.Bicycle;
 import com.jarv.domain.Customer;
+import com.jarv.domain.Role;
 import com.jarv.domain.WorkOrder;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
@@ -80,6 +81,13 @@ public class CustomerDetailController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
+            deleteButton.setVisible(false);
+            deleteButton.setManaged(false);
+            deleteBicycleButton.setVisible(false);
+            deleteBicycleButton.setManaged(false);
+        }
+
         customer = AppShell.getInstance().getSelectedCustomer();
 
         customerNameLabel.setText(customer.getName() + " " + customer.getFirstSurname()
@@ -87,11 +95,6 @@ public class CustomerDetailController implements Initializable {
         phoneLabel.setText(customer.getPhoneNumber());
         emailLabel.setText(customer.getEmail());
         addressLabel.setText(customer.getAddress());
-
-        if (!AppShell.getInstance().getLoggedUser().getRole().equals(com.jarv.domain.Role.ADMIN)) {
-            deleteButton.setVisible(false);
-            deleteBicycleButton.setVisible(false);
-        }
 
         bicycleTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         brandCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBrand()));

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jarv.client.controller.UserFormController"
+      stylesheets="@/styles/global.css"
+      styleClass="content-container"
+      spacing="16"
+      prefWidth="480">
+
+    <Label fx:id="formTitle" text="Nuevo Usuario" styleClass="label-title"/>
+
+    <VBox spacing="6">
+        <Label text="Nombre" styleClass="label-field"/>
+        <TextField fx:id="nameField" promptText="Nombre"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Primer Apellido" styleClass="label-field"/>
+        <TextField fx:id="firstSurnameField" promptText="Primer Apellido"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Segundo Apellido" styleClass="label-field"/>
+        <TextField fx:id="secondSurnameField" promptText="Segundo Apellido"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Nombre de usuario" styleClass="label-field"/>
+        <TextField fx:id="usernameField" promptText="Nombre de usuario"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Contraseña" styleClass="label-field"/>
+        <PasswordField fx:id="passwordField" promptText="Contraseña"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Rol" styleClass="label-field"/>
+        <ComboBox fx:id="roleCombo" prefWidth="200"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="label-error" text=""/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#handleCancel" styleClass="btn-secondary"/>
+        <Button text="Guardar" onAction="#handleSave" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>
