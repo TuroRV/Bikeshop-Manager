@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.*?>
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0"
             prefWidth="1280.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.jarv.client.controller.MainController" stylesheets="@/styles/global.css">
@@ -12,32 +14,60 @@
             <children>
                 <Button fx:id="calendarioButton" onAction="#handleCalendario" text="Calendario" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-calendar-alt" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
                 <Region styleClass="sidebar-divider"/>
 
                 <Button fx:id="encargosButton" text="Encargos" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-clipboard-list" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
                 <Region styleClass="sidebar-divider"/>
 
                 <Button fx:id="clientesButton" onAction="#handleCustomers" text="Clientes" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-users" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
                 <Region styleClass="sidebar-divider"/>
 
                 <Button fx:id="bicicletasButton" text="Bicicletas" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-bicycle" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
                 <Region styleClass="sidebar-divider"/>
 
                 <Button fx:id="piezasButton" text="Piezas" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-cogs" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
                 <Region styleClass="sidebar-divider"/>
 
                 <Button fx:id="laborButton" text="Mano de Obra" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-tools" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
                 <Region styleClass="sidebar-divider"/>
 
                 <Button fx:id="usersButton" text="Gestión Usuarios" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
-                        maxHeight="Infinity" mnemonicParsing="false"/>
+                        maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-user-shield" iconSize="32" iconColor="white"/>
+                    </graphic>
+                </Button>
             </children>
         </VBox>
     </left>

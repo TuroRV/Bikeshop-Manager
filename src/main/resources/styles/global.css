@@ -157,7 +157,8 @@
 .btn-sidebar {
     -fx-background-color: transparent;
     -fx-text-fill: -fx-text-sidebar;
-    -fx-font-size: 15px;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 20 24 20 24;
     -fx-cursor: hand;
@@ -269,6 +270,21 @@
     -fx-background-color: -fx-background;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 40px;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-row-cell .text {
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 8 0 8;
 }
 
 .table-row-cell:selected {

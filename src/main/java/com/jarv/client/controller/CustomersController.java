@@ -91,6 +91,7 @@ public class CustomersController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         customerTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        customerTable.setPlaceholder(new Label("Escriba en la barra superior para buscar clientes"));
 
         nameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getName()));
         firstSurnameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFirstSurname()));

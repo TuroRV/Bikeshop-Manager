@@ -20,7 +20,7 @@
 
             <HBox spacing="12" alignment="CENTER_LEFT">
                 <ComboBox fx:id="searchTypeCombo" prefWidth="160"/>
-                <TextField fx:id="searchField" promptText="Buscar..." HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Buscar cliente..." HBox.hgrow="ALWAYS"/>
             </HBox>
 
             <TableView fx:id="customerTable" prefHeight="500">
