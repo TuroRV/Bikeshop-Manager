@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.PiecesController" stylesheets="@/styles/global.css"
+            fitToWidth="true" fitToHeight="true" styleClass="content-scroll">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="16" styleClass="content-container" alignment="TOP_LEFT" StackPane.alignment="TOP_CENTER">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Piezas" styleClass="label-subtitle"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Pieza" onAction="#handleNewPiece" styleClass="btn-primary"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <ComboBox fx:id="searchTypeCombo" prefWidth="160"/>
+                <TextField fx:id="searchField" promptText="Buscar..." HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TableView fx:id="piecesTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="pieceReferenceCol" text="Referencia"/>
+                    <TableColumn fx:id="pieceNameCol" text="Nombre"/>
+                    <TableColumn fx:id="pieceDescriptionCol" text="Descripción"/>
+                    <TableColumn fx:id="piecePriceCol" text="Precio"/>
+                    <TableColumn fx:id="pieceStockCol" text="Stock"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="viewPieceDetailButton" text="Ver Detalle"
+                        onAction="#handleViewPieceDetail" styleClass="btn-primary"
+                        disable="true"/>
+                <Button fx:id="editPieceButton" text="Editar Pieza"
+                        onAction="#handleEditPiece" styleClass="btn-secondary"
+                        disable="true"/>
+                <Button fx:id="deletePieceButton" text="Eliminar Pieza"
+                        onAction="#handleDeletePiece" styleClass="btn-danger"
+                        disable="true"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

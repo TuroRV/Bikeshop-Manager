@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jarv.client.controller.PieceFormController"
+      stylesheets="@/styles/global.css"
+      styleClass="content-container"
+      spacing="16"
+      prefWidth="480">
+
+    <Label fx:id="formTitle" text="Detalle Pieza" styleClass="label-title"/>
+
+    <VBox spacing="6">
+        <Label text="Referencia" styleClass="label-field"/>
+        <TextField fx:id="referenceField" promptText="Referencia"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Nombre" styleClass="label-field"/>
+        <TextField fx:id="nameField" promptText="Nombre"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Descripción" styleClass="label-field"/>
+        <TextArea fx:id="descriptionField" promptText="Descripción" prefRowCount="4"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Precio (€)" styleClass="label-field"/>
+        <TextField fx:id="priceField" promptText="0.00"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Stock" styleClass="label-field"/>
+        <TextField fx:id="stockField" promptText="0"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="label-error" text=""/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#handleClose" styleClass="btn-secondary"/>
+        <Button fx:id="saveButton" text="Guardar" onAction="#handleSave" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>

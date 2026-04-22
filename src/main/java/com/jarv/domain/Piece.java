@@ -1,27 +1,30 @@
 package com.jarv.domain;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
-@Table(name="pieces")
+@Table(name = "pieces")
 @Entity
 public class Piece implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
-    @Column(name="piece_id")
+    @Column(name = "piece_id")
     private Long id;
     private String name;
     private String description;
     private BigDecimal price;
     private int stock;
 
-    public Piece() {}
+    public Piece() {
+    }
 
     public Piece(String name, String description, BigDecimal price, int stock) {
         this.name = name;

@@ -38,6 +38,8 @@ public class MainController implements Initializable {
     public Button usersButton;
     @FXML
     public Region usersDivider;
+    @FXML
+    public Button piezasButton;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -91,5 +93,9 @@ public class MainController implements Initializable {
 
     public void handleUsers(ActionEvent actionEvent) {
         AppShell.getInstance().loadContent(View.USERS);
+    }
+
+    public void handlePieces(ActionEvent actionEvent) {
+        AppShell.getInstance().loadContent(View.PIECES);
     }
 }

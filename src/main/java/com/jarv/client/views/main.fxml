@@ -46,7 +46,8 @@
                 </Button>
                 <Region styleClass="sidebar-divider"/>
 
-                <Button fx:id="piezasButton" text="Piezas" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="piezasButton" onAction="#handlePieces" text="Piezas" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-cogs" iconSize="32" iconColor="white"/>
