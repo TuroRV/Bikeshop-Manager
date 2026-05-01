@@ -7,6 +7,7 @@ import com.jarv.domain.Labor;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
+import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -100,6 +101,26 @@ public class LaborFormController {
         this.viewOnly = false;
         formTitle.setText("Editar Prestación");
         populateFields(laborToEdit);
+
+        saveButton.setDisable(true);
+
+        String originalName = laborToEdit.getName();
+        String originalDescription = laborToEdit.getDescription();
+        String originalPrice = String.valueOf(laborToEdit.getPrice());
+        String originalTime = String.valueOf(laborToEdit.getStandardTime());
+
+        ChangeListener<String> changeListener = (obs, oldVal, newVal) -> {
+            boolean changed = !nameField.getText().equals(originalName)
+                    || !descriptionField.getText().equals(originalDescription)
+                    || !priceField.getText().equals(originalPrice)
+                    || !timeField.getText().equals(originalTime);
+            saveButton.setDisable(!changed);
+        };
+
+        nameField.textProperty().addListener(changeListener);
+        descriptionField.textProperty().addListener(changeListener);
+        priceField.textProperty().addListener(changeListener);
+        timeField.textProperty().addListener(changeListener);
     }
 
     public void setOnSuccess(Runnable onSuccess) {

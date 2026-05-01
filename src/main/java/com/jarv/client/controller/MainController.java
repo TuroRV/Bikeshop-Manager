@@ -102,4 +102,7 @@ public class MainController implements Initializable {
     public void handleLabor(ActionEvent actionEvent) {
         AppShell.getInstance().loadContent(View.LABOR);
     }
+
+    public void handleBicycles(ActionEvent actionEvent) { AppShell.getInstance().loadContent(View.BICYCLES);
+    }
 }

@@ -7,6 +7,7 @@ import com.jarv.domain.Piece;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
+import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -67,6 +68,26 @@ public class PieceFormController implements Initializable {
         formTitle.setText("Editar Pieza");
         populateFields(piece);
         referenceField.setEditable(false);
+
+        saveButton.setDisable(true);
+
+        String originalName = piece.getName();
+        String originalDescription = piece.getDescription();
+        String originalPrice = piece.getPrice().toString();
+        String originalStock = String.valueOf(piece.getStock());
+
+        ChangeListener<String> changeListener = (obs, oldVal, newVal) -> {
+            boolean changed = !nameField.getText().equals(originalName)
+                    || !descriptionField.getText().equals(originalDescription)
+                    || !priceField.getText().equals(originalPrice)
+                    || !stockField.getText().equals(originalStock);
+            saveButton.setDisable(!changed);
+        };
+
+        nameField.textProperty().addListener(changeListener);
+        descriptionField.textProperty().addListener(changeListener);
+        priceField.textProperty().addListener(changeListener);
+        stockField.textProperty().addListener(changeListener);
     }
 
     public void setOnSuccess(Runnable onSuccess) {

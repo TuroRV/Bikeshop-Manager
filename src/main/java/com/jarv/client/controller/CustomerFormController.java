@@ -7,11 +7,14 @@ import com.jarv.domain.Customer;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
+import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+
 
 public class CustomerFormController {
     @FXML
@@ -30,6 +33,8 @@ public class CustomerFormController {
     public TextField addressField;
     @FXML
     public Label errorLabel;
+    @FXML
+    public Button saveButton;
 
     private Customer customerToEdit;
     private Runnable onSuccess;
@@ -43,6 +48,35 @@ public class CustomerFormController {
         phoneField.setText(customer.getPhoneNumber());
         emailField.setText(customer.getEmail());
         addressField.setText(customer.getAddress());
+
+        saveButton.setDisable(true);
+
+        String originalName = customer.getName();
+        String originalFirstSurname = customer.getFirstSurname();
+        String originalSecondSurname = customer.getSecondSurname();
+        String originalPhone = customer.getPhoneNumber();
+        String originalEmail = customer.getEmail();
+        String originalAddress = customer.getAddress();
+
+        ChangeListener<String> changeListener = (obs, oldVal, newVal) -> {
+            boolean changed = !nameField.getText().equals(originalName)
+                    || !firstSurnameField.getText().equals(originalFirstSurname)
+                    || !secondSurnameField.getText().equals(originalSecondSurname)
+                    || !phoneField.getText().equals(originalPhone)
+                    || !emailField.getText().equals(originalEmail)
+                    || !addressField.getText().equals(originalAddress);
+            saveButton.setDisable(!changed);
+
+        };
+
+        nameField.textProperty().addListener(changeListener);
+        firstSurnameField.textProperty().addListener(changeListener);
+        secondSurnameField.textProperty().addListener(changeListener);
+        phoneField.textProperty().addListener(changeListener);
+        emailField.textProperty().addListener(changeListener);
+        addressField.textProperty().addListener(changeListener);
+
+
     }
 
     public void setOnSuccess(Runnable onSuccess) {

@@ -9,13 +9,11 @@ import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.util.PasswordUtils;
+import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -39,6 +37,8 @@ public class UserFormController implements Initializable {
     public ComboBox<Role> roleCombo;
     @FXML
     public Label errorLabel;
+    @FXML
+    public Button saveButton;
 
     private User userToEdit;
     private Runnable onSuccess;
@@ -58,6 +58,31 @@ public class UserFormController implements Initializable {
         usernameField.setText(user.getUsername());
         roleCombo.getSelectionModel().select(user.getRole());
         passwordField.setPromptText("Dejar vacío para no cambiar");
+
+        saveButton.setDisable(true);
+
+        String originalName = user.getName();
+        String originalFirstSurname = user.getFirstSurname();
+        String originalSecondSurname = user.getSecondSurname();
+        String originalUsername = user.getUsername();
+        Role originalRole = user.getRole();
+
+        ChangeListener<Object> changeListener = (obs, oldVal, newVal) -> {
+            boolean changed = !nameField.getText().equals(originalName)
+                    || !firstSurnameField.getText().equals(originalFirstSurname)
+                    || !secondSurnameField.getText().equals(originalSecondSurname)
+                    || !usernameField.getText().equals(originalUsername)
+                    || !roleCombo.getSelectionModel().getSelectedItem().equals(originalRole)
+                    || !passwordField.getText().isEmpty();
+            saveButton.setDisable(!changed);
+        };
+
+        nameField.textProperty().addListener(changeListener);
+        firstSurnameField.textProperty().addListener(changeListener);
+        secondSurnameField.textProperty().addListener(changeListener);
+        usernameField.textProperty().addListener(changeListener);
+        passwordField.textProperty().addListener(changeListener);
+        roleCombo.getSelectionModel().selectedItemProperty().addListener(changeListener);
     }
 
     public void setOnSuccess(Runnable onSuccess) {

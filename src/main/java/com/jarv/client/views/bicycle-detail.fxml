@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.BicycleDetailController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            styleClass="content-scroll">
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="content-container" spacing="16" alignment="TOP_CENTER">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="← Volver" onAction="#handleBack" styleClass="btn-secondary"/>
+                <Label fx:id="titleLabel" text="Bicicleta" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Editar" onAction="#handleEdit" styleClass="btn-secondary"/>
+                <Button fx:id="deleteButton" text="Eliminar" onAction="#handleDelete" styleClass="btn-danger"/>
+            </HBox>
+
+            <VBox styleClass="card" spacing="12">
+                <HBox spacing="24">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Marca" styleClass="label-field"/>
+                        <Label fx:id="brandLabel" styleClass="label-value"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Modelo" styleClass="label-field"/>
+                        <Label fx:id="modelLabel" styleClass="label-value"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Número de serie" styleClass="label-field"/>
+                        <Label fx:id="serialLabel" styleClass="label-value"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="24">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Cliente" styleClass="label-field"/>
+                        <Label fx:id="customerLabel" styleClass="label-value"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Descripción" styleClass="label-field"/>
+                        <Label fx:id="descriptionLabel" styleClass="label-value"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Encargos" styleClass="label-subtitle"/>
+            </HBox>
+
+            <TableView fx:id="workOrderTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="dateCol" text="Fecha" prefWidth="150"/>
+                    <TableColumn fx:id="statusCol" text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="estimatedDateCol" text="Fecha estimada" prefWidth="150"/>
+                    <TableColumn fx:id="totalPriceCol" text="Total" prefWidth="100"/>
+                    <TableColumn fx:id="commentsCol" text="Comentarios" prefWidth="250"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button fx:id="viewWorkOrderButton" text="Ver Encargo"
+                        onAction="#handleViewWorkOrder" styleClass="btn-primary"
+                        disable="true"/>
+            </HBox>
+
+        </VBox>
+    </StackPane>
+</ScrollPane>

@@ -1,5 +1,6 @@
 package com.jarv.client;
 
+import com.jarv.domain.Bicycle;
 import com.jarv.domain.Customer;
 import com.jarv.domain.User;
 import javafx.animation.FadeTransition;
@@ -21,6 +22,7 @@ public class AppShell {
     private Stage stage;
     private User loggedUser;
     private Customer selectedCustomer;
+    private Bicycle selectedBicycle;
     private ServerConnection serverConnection;
     private StackPane contentArea;
 
@@ -111,4 +113,10 @@ public class AppShell {
     public void setSelectedCustomer(Customer selectedCustomer) {
         this.selectedCustomer = selectedCustomer;
     }
+
+    public void setSelectedBicycle(Bicycle selectedBicycle) {
+        this.selectedBicycle = selectedBicycle;
+    }
+
+    public Bicycle getSelectedBicycle( ) {return selectedBicycle;}
 }

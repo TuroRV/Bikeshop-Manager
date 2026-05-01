@@ -46,7 +46,7 @@
 
     <HBox spacing="12" alignment="CENTER_RIGHT">
         <Button text="Cancelar" onAction="#handleCancel" styleClass="btn-secondary"/>
-        <Button text="Guardar" onAction="#handleSave" styleClass="btn-primary"/>
+        <Button text="Guardar" fx:id="saveButton" onAction="#handleSave" styleClass="btn-primary"/>
     </HBox>
 
 </VBox>
