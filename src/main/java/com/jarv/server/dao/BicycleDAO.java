@@ -14,9 +14,13 @@ public interface BicycleDAO {
 
     List<Bicycle> findByCustomer(Customer customer);
 
+    boolean existsBySerialNumber(String serialNumber);
+
     void insert(Bicycle bicycle);
 
     void update(Bicycle bicycle);
 
     void delete(Bicycle bicycle);
+
+    void deleteByCustomer(Customer customer);
 }

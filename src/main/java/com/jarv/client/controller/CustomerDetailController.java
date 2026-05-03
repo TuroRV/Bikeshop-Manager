@@ -198,7 +198,20 @@ public class CustomerDetailController implements Initializable {
 
     @FXML
     public void handleNewBicycle(ActionEvent actionEvent) {
-        // TODO: abrir formulario de nueva bicicleta
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/jarv/client/views/bicycle-form.fxml"));
+            VBox root = loader.load();
+            BicycleFormController controller = loader.getController();
+            controller.setCustomer(customer);
+            controller.setOnSuccess(this::loadBicycles);
+            Stage stage = new Stage();
+            stage.setTitle("Nueva Bicicleta");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -211,7 +224,23 @@ public class CustomerDetailController implements Initializable {
 
     @FXML
     public void handleEditBicycle(ActionEvent actionEvent) {
-        // TODO: abrir formulario de editar bicicleta
+        Bicycle selected = bicycleTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/jarv/client/views/bicycle-form.fxml"));
+                VBox root = loader.load();
+                BicycleFormController controller = loader.getController();
+                controller.setBicycleToEdit(selected);
+                controller.setOnSuccess(this::loadBicycles);
+                Stage stage = new Stage();
+                stage.setTitle("Editar Bicicleta");
+                stage.setScene(new Scene(root));
+                stage.initModality(Modality.APPLICATION_MODAL);
+                stage.showAndWait();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @FXML
@@ -245,7 +274,8 @@ public class CustomerDetailController implements Initializable {
     }
 
     private void openBicycleDetail(Bicycle bicycle) {
-        // TODO: navegar a detalle de bicicleta
+        AppShell.getInstance().setSelectedBicycle(bicycle);
+        AppShell.getInstance().loadContent(View.BICYCLE_DETAIL);
     }
 
     public void handleFilterByBicycle(ActionEvent actionEvent) {

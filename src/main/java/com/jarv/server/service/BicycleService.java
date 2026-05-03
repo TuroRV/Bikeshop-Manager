@@ -7,15 +7,20 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BicycleService {
+
     Optional<Bicycle> findById(Long id);
 
     List<Bicycle> findAll();
 
     List<Bicycle> findByCustomer(Customer customer);
 
+    boolean existsBySerialNumber(String serialNumber);
+
     void insert(Bicycle bicycle);
 
     void update(Bicycle bicycle);
 
     void delete(Bicycle bicycle);
+
+    void deleteByCustomer(Customer customer);
 }

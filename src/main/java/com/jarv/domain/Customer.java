@@ -24,7 +24,7 @@ public class Customer implements Serializable {
     private String phoneNumber;
     private String email;
     private String address;
-    @OneToMany(mappedBy = "customer",cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
     private List<Bicycle> bicycles = new ArrayList<Bicycle>();
 
     public Customer() {}

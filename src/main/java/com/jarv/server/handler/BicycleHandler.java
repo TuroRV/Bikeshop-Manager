@@ -39,8 +39,12 @@ public class BicycleHandler implements Handler {
                 break;
             case INSERT_BICYCLE:
                 Bicycle newBicycle = (Bicycle) request.getData();
-                bicycleService.insert(newBicycle);
-                response = new Response(true, null, null);
+                if(!bicycleService.existsBySerialNumber(newBicycle.getSerialNumber())){
+                    response = new Response(false,null,"Ya existe una bicicleta con ese número de serie");
+                } else {
+                    bicycleService.insert(newBicycle);
+                    response = new Response(true, null, null);
+                }
                 break;
             case UPDATE_BICYCLE:
                 Bicycle updatedBicycle = (Bicycle) request.getData();

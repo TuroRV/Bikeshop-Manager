@@ -3,7 +3,9 @@ package com.jarv.server.handler;
 import com.jarv.domain.Customer;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
+import com.jarv.server.service.BicycleService;
 import com.jarv.server.service.CustomerService;
+import com.jarv.server.service.impl.BicycleServiceImpl;
 import com.jarv.server.service.impl.CustomerServiceImpl;
 
 import java.util.List;
@@ -12,6 +14,7 @@ import java.util.Optional;
 public class CustomerHandler implements Handler {
 
     private final CustomerService customerService = new CustomerServiceImpl();
+    private final BicycleService bicycleService = new BicycleServiceImpl();
 
     @Override
     public Response handle(Request request) {
@@ -58,6 +61,7 @@ public class CustomerHandler implements Handler {
                 break;
             case DELETE_CUSTOMER:
                 Customer deletedCustomer = (Customer) request.getData();
+                bicycleService.deleteByCustomer(deletedCustomer);
                 customerService.delete(deletedCustomer);
                 response = new Response(true, null, null);
                 break;

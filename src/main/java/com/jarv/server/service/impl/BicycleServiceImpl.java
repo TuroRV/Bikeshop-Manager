@@ -29,6 +29,11 @@ public class BicycleServiceImpl implements BicycleService {
     }
 
     @Override
+    public boolean existsBySerialNumber(String serialNumber) {
+        return bicycleDAO.existsBySerialNumber(serialNumber);
+    }
+
+    @Override
     public void insert(Bicycle bicycle) {
         bicycleDAO.insert(bicycle);
     }
@@ -41,5 +46,10 @@ public class BicycleServiceImpl implements BicycleService {
     @Override
     public void delete(Bicycle bicycle) {
         bicycleDAO.delete(bicycle);
+    }
+
+    @Override
+    public void deleteByCustomer(Customer customer) {
+        bicycleDAO.deleteByCustomer(customer);
     }
 }

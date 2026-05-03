@@ -114,7 +114,7 @@ public class BicycleFormController {
             AlertManager.showInfo("Éxito", "Operación completada", msg);
             closeWindow();
         } else {
-            errorLabel.setText("Error al guardar la bicicleta.");
+            errorLabel.setText(response!= null ? response.getErrorMessage() : "Error al guardar la bicicleta");
         }
     }
 

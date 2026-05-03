@@ -34,6 +34,17 @@ public class BicycleDAOImpl implements BicycleDAO {
     }
 
     @Override
+    public boolean existsBySerialNumber(String serialNumber) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            Optional<Bicycle> bicycle = session.createQuery("FROM Bicycle b WHERE b.serialNumber = :serial", Bicycle.class).setParameter("serial",serialNumber).uniqueResultOptional();
+            return bicycle.isPresent();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @Override
     public void insert(Bicycle bicycle) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             session.beginTransaction();
@@ -70,5 +81,19 @@ public class BicycleDAOImpl implements BicycleDAO {
             e.printStackTrace();
         }
 
+    }
+
+    @Override
+    public void deleteByCustomer(Customer customer) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            session.createMutationQuery("DELETE FROM Bicycle b WHERE b.customer.id = :customerId")
+                    .setParameter("customerId", customer.getId())
+                    .executeUpdate();
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al eliminar bicicletas del cliente.");
+            e.printStackTrace();
+        }
     }
 }
