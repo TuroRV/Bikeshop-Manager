@@ -36,8 +36,8 @@ public class BicycleDAOImpl implements BicycleDAO {
     @Override
     public boolean existsBySerialNumber(String serialNumber) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            Optional<Bicycle> bicycle = session.createQuery("FROM Bicycle b WHERE b.serialNumber = :serial", Bicycle.class).setParameter("serial",serialNumber).uniqueResultOptional();
-            return bicycle.isPresent();
+            List<Bicycle> results = session.createQuery("FROM Bicycle b WHERE b.serialNumber = :serial", Bicycle.class).setParameter("serial",serialNumber).getResultList();
+            return !results.isEmpty();
         } catch (Exception e) {
             e.printStackTrace();
             return false;
