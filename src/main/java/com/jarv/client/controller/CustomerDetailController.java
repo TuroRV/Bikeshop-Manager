@@ -63,6 +63,8 @@ public class CustomerDetailController implements Initializable {
     @FXML
     public TableView<WorkOrder> workOrderTable;
     @FXML
+    public TableColumn<WorkOrder, String> referenceCol;
+    @FXML
     public TableColumn<WorkOrder, String> dateCol;
     @FXML
     public TableColumn<WorkOrder, String> bicycleCol;
@@ -76,6 +78,7 @@ public class CustomerDetailController implements Initializable {
     public Button viewWorkOrderButton;
     @FXML
     public Button filterByBicycleButton;
+
 
     private Customer customer;
 
@@ -97,6 +100,7 @@ public class CustomerDetailController implements Initializable {
         addressLabel.setText(customer.getAddress());
 
         bicycleTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        referenceCol.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getId())));
         brandCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBrand()));
         modelCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getModel()));
         serialCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSerialNumber()));

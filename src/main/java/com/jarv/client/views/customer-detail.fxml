@@ -82,6 +82,7 @@
                 </HBox>
                 <TableView fx:id="workOrderTable" prefHeight="250">
                     <columns>
+                        <TableColumn fx:id="referenceCol" text="Referencia"/>
                         <TableColumn fx:id="dateCol" text="Fecha"/>
                         <TableColumn fx:id="bicycleCol" text="Bicicleta"/>
                         <TableColumn fx:id="statusCol" text="Estado"/>
