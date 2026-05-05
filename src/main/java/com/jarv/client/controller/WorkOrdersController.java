@@ -102,7 +102,13 @@ public class WorkOrdersController implements Initializable {
             goToCustomerButton.setDisable(!selected);
         });
 
-        //TODO: terminar listado/filtrado encargos
+        workOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        workOrderTable.setPlaceholder(new Label("Busque un encargo en la barra de búsqueda"));
+
+        referenceCol.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getId())));
+        customerCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCustomer().getName()));
+
+
     }
 
     private void performCustomerSearch() {

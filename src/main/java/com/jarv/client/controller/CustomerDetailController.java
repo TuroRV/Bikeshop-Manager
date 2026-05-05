@@ -100,7 +100,6 @@ public class CustomerDetailController implements Initializable {
         addressLabel.setText(customer.getAddress());
 
         bicycleTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        referenceCol.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getId())));
         brandCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBrand()));
         modelCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getModel()));
         serialCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSerialNumber()));
@@ -121,12 +120,17 @@ public class CustomerDetailController implements Initializable {
         });
 
         workOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        referenceCol.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getId())));
+
         dateCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getEstimatedDate().toString()));
-        bicycleCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getBicycle().getBrand() + " " + data.getValue().getBicycle().getModel()));
+        bicycleCol.setCellValueFactory(data -> {
+            Bicycle bicycle = data.getValue().getBicycle();
+            if (bicycle == null) return new SimpleStringProperty("Sin bicicleta");
+            return new SimpleStringProperty(bicycle.getBrand() + " " + bicycle.getModel());
+        });
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getStatus().toString()));
+                data.getValue().getStatus().getDisplayName()));
         timeCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getEstimatedTime() + " min"));
         priceCol.setCellValueFactory(data -> new SimpleStringProperty(

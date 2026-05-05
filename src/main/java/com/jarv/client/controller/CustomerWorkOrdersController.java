@@ -2,6 +2,7 @@ package com.jarv.client.controller;
 
 import com.jarv.client.AppShell;
 import com.jarv.client.View;
+import com.jarv.domain.Bicycle;
 import com.jarv.domain.Customer;
 import com.jarv.domain.Status;
 import com.jarv.domain.WorkOrder;
@@ -76,8 +77,11 @@ public class CustomerWorkOrdersController implements Initializable {
                 data.getValue().getEstimatedDate().toString()));
         creationDateCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getCreationTime().toString()));
-        bicycleCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getBicycle().getBrand() + " " + data.getValue().getBicycle().getModel()));
+        bicycleCol.setCellValueFactory(data -> {
+            Bicycle bicycle = data.getValue().getBicycle();
+            if (bicycle == null) return new SimpleStringProperty("Sin bicicleta");
+            return new SimpleStringProperty(bicycle.getBrand() + " " + bicycle.getModel());
+        });
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getStatus().toString()));
         timeCol.setCellValueFactory(data -> new SimpleStringProperty(

@@ -21,7 +21,7 @@ public class WorkOrder implements Serializable {
     @Column(name="workorder_id")
     private Long id;
     @ManyToOne
-    @JoinColumn(name = "bicycle_id")
+    @JoinColumn(name = "bicycle_id",nullable = true)
     private Bicycle bicycle;
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -35,10 +35,14 @@ public class WorkOrder implements Serializable {
     private BigDecimal totalPrice;
     @OneToMany(mappedBy = "workOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<WorkOrderLine> lines = new ArrayList<>();
+    @ManyToOne
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
     public WorkOrder() {}
 
-    public WorkOrder(Bicycle bicycle, User user, LocalDate estimatedDate,String comments) {
+    public WorkOrder(Customer customer,Bicycle bicycle, User user, LocalDate estimatedDate,String comments) {
+        this.customer = customer;
         this.bicycle = bicycle;
         this.user = user;
         this.creationTime = LocalDateTime.now();
@@ -129,6 +133,14 @@ public class WorkOrder implements Serializable {
         this.lines = lines;
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
     @Override
     public String toString() {
         return "WorkOrder{" +
@@ -142,6 +154,7 @@ public class WorkOrder implements Serializable {
                 ", comments='" + comments + '\'' +
                 ", totalPrice=" + totalPrice +
                 ", lines=" + lines +
+                ", customer=" + customer +
                 '}';
     }
 }

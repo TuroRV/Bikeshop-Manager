@@ -32,7 +32,7 @@ public class WorkOrderDAOImpl implements WorkOrderDAO {
     @Override
     public List<WorkOrder> findByCustomer(Customer customer) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            return session.createQuery("FROM WorkOrder w WHERE w.bicycle.customer = :customer", WorkOrder.class).setParameter("customer", customer).list();
+            return session.createQuery("FROM WorkOrder w WHERE w.customer = :customer", WorkOrder.class).setParameter("customer", customer).list();
         }
     }
 
