@@ -21,7 +21,8 @@
                 </Button>
                 <Region styleClass="sidebar-divider"/>
 
-                <Button fx:id="encargosButton" text="Encargos" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="encargosButton" onAction="#handleWorkorders" text="Encargos" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-clipboard-list" iconSize="32" iconColor="white"/>
@@ -38,7 +39,8 @@
                 </Button>
                 <Region styleClass="sidebar-divider"/>
 
-                <Button fx:id="bicicletasButton" onAction="#handleBicycles" text="Bicicletas" styleClass="btn-sidebar" VBox.vgrow="ALWAYS"
+                <Button fx:id="bicicletasButton" onAction="#handleBicycles" text="Bicicletas" styleClass="btn-sidebar"
+                        VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-bicycle" iconSize="32" iconColor="white"/>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.WorkOrdersController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            styleClass="content-scroll">
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="content-container" spacing="24" alignment="TOP_CENTER">
+
+            <VBox spacing="12">
+                <Label text="Nuevo Encargo - Seleccione antes un cliente:" styleClass="label-subtitle"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="customerSearchTypeCombo" prefWidth="160"/>
+                    <TextField fx:id="customerSearchField"
+                               promptText="Buscar cliente..." HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <TableView fx:id="customerTable" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="customerNameCol" text="Nombre" prefWidth="150"/>
+                        <TableColumn fx:id="customerFirstSurnameCol" text="Apellido" prefWidth="150"/>
+                        <TableColumn fx:id="customerPhoneCol" text="Teléfono" prefWidth="130"/>
+                        <TableColumn fx:id="customerEmailCol" text="Email" prefWidth="200"/>
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button fx:id="goToCustomerButton" text="Seleccionar Cliente"
+                            onAction="#handleGoToCustomer" styleClass="btn-primary"
+                            disable="true"/>
+                </HBox>
+            </VBox>
+
+            <Separator/>
+
+            <VBox spacing="12">
+                <Label text="Buscar Encargo" styleClass="label-subtitle"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <TextField fx:id="workOrderSearchField"
+                               promptText="Buscar por referencia..." HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <TableView fx:id="workOrderTable" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="referenceCol" text="Referencia" prefWidth="100"/>
+                        <TableColumn fx:id="customerCol" text="Cliente" prefWidth="180"/>
+                        <TableColumn fx:id="bicycleCol" text="Bicicleta" prefWidth="150"/>
+                        <TableColumn fx:id="statusCol" text="Estado" prefWidth="120"/>
+                        <TableColumn fx:id="dateCol" text="Fecha" prefWidth="120"/>
+                        <TableColumn fx:id="totalCol" text="Total" prefWidth="100"/>
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button fx:id="goToWorkOrderButton" text="Ver Encargo"
+                            onAction="#handleGoToWorkOrder" styleClass="btn-primary"
+                            disable="true"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </StackPane>
+</ScrollPane>

@@ -1,0 +1,129 @@
+package com.jarv.client.controller;
+
+import com.jarv.client.AppShell;
+import com.jarv.client.View;
+import com.jarv.domain.Customer;
+import com.jarv.domain.WorkOrder;
+import com.jarv.protocol.Operation;
+import com.jarv.protocol.Request;
+import com.jarv.protocol.Response;
+import javafx.animation.PauseTransition;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.*;
+import javafx.util.Duration;
+
+import java.net.URL;
+import java.util.List;
+import java.util.ResourceBundle;
+
+public class WorkOrdersController implements Initializable {
+    @FXML
+    public ComboBox<String> customerSearchTypeCombo;
+    @FXML
+    public TextField customerSearchField;
+    @FXML
+    public TableView<Customer> customerTable;
+    @FXML
+    public TableColumn<Customer, String> customerNameCol;
+    @FXML
+    public TableColumn<Customer, String> customerFirstSurnameCol;
+    @FXML
+    public TableColumn<Customer, String> customerPhoneCol;
+    @FXML
+    public TableColumn<Customer, String> customerEmailCol;
+    @FXML
+    public Button goToCustomerButton;
+    @FXML
+    public TextField workOrderSearchField;
+    @FXML
+    public TableView<WorkOrder> workOrderTable;
+    @FXML
+    public TableColumn<WorkOrder, String> referenceCol;
+    @FXML
+    public TableColumn<WorkOrder, String> customerCol;
+    @FXML
+    public TableColumn<WorkOrder, String> bicycleCol;
+    @FXML
+    public TableColumn<WorkOrder, String> statusCol;
+    @FXML
+    public TableColumn<WorkOrder, String> dateCol;
+    @FXML
+    public TableColumn<WorkOrder, String> totalCol;
+    @FXML
+    public Button goToWorkOrderButton;
+
+    private PauseTransition debounce = new PauseTransition(Duration.millis(400));
+
+    public void handleGoToCustomer(ActionEvent actionEvent) {
+        Customer selectedCustomer = customerTable.getSelectionModel().getSelectedItem();
+        if (selectedCustomer != null) {
+            openCustomerDetail(selectedCustomer);
+        }
+    }
+
+    private void openCustomerDetail(Customer selectedCustomer) {
+        AppShell.getInstance().setSelectedCustomer(selectedCustomer);
+        AppShell.getInstance().loadContent(View.CUSTOMER_DETAIL);
+    }
+
+    public void handleGoToWorkOrder(ActionEvent actionEvent) {
+
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        customerTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        customerTable.setPlaceholder(new Label("Busque al cliente en la barra de búsqueda"));
+
+        customerNameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getName()));
+        customerFirstSurnameCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFirstSurname()));
+        customerPhoneCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhoneNumber()));
+        customerEmailCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEmail()));
+
+        customerSearchTypeCombo.getItems().addAll("Nombre", "Email", "Teléfono");
+        customerSearchTypeCombo.getSelectionModel().selectFirst();
+
+        customerSearchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.trim().isEmpty()) {
+                customerTable.setItems(FXCollections.emptyObservableList());
+                debounce.stop();
+            } else {
+                debounce.setOnFinished(e -> performCustomerSearch());
+                debounce.playFromStart();
+            }
+        });
+
+        customerTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            boolean selected = (newValue != null);
+            goToCustomerButton.setDisable(!selected);
+        });
+
+        //TODO: terminar listado/filtrado encargos
+    }
+
+    private void performCustomerSearch() {
+        String searchText = customerSearchField.getText();
+        String searchType = customerSearchTypeCombo.getSelectionModel().getSelectedItem();
+        Operation operation;
+
+        switch (searchType) {
+            case "Email" -> operation = Operation.GET_CUSTOMER_BY_EMAIL;
+            case "Teléfono" -> operation = Operation.GET_CUSTOMER_BY_PHONE;
+            default -> operation = Operation.GET_CUSTOMER_BY_NAME;
+        }
+
+        Request request = new Request(operation, searchText);
+        Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+
+        if (response != null && response.isSuccess()) {
+            List<Customer> customers = (List<Customer>) response.getData();
+            customerTable.setItems(FXCollections.observableList(customers));
+        } else {
+            customerTable.setItems(FXCollections.emptyObservableList());
+        }
+    }
+}

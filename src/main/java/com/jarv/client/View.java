@@ -11,7 +11,8 @@ public enum View {
     PIECES("/com/jarv/client/views/pieces.fxml", "Bikeshop Manager - Piezas"),
     LABOR("/com/jarv/client/views/labor.fxml", "Bikeshop Manager - Prestaciones"),
     BICYCLES("/com/jarv/client/views/bicycles.fxml", "Bikeshop Manager - Bicicletas"),
-    BICYCLE_DETAIL("/com/jarv/client/views/bicycle-detail.fxml", "Bikeshop Manager - Detalle Bicicleta");
+    BICYCLE_DETAIL("/com/jarv/client/views/bicycle-detail.fxml", "Bikeshop Manager - Detalle Bicicleta"),
+    WORKORDERS("/com/jarv/client/views/workorders.fxml", "Bikeshop Manager - Encargos");
 
 
     private final String fxmlPath;
