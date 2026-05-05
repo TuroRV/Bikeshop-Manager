@@ -26,9 +26,12 @@
                         <TableColumn fx:id="customerEmailCol" text="Email" prefWidth="200"/>
                     </columns>
                 </TableView>
-                <HBox alignment="CENTER_RIGHT">
-                    <Button fx:id="goToCustomerButton" text="Seleccionar Cliente"
-                            onAction="#handleGoToCustomer" styleClass="btn-primary"
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button fx:id="newWorkOrderButton" text="+ Nuevo Encargo"
+                            onAction="#handleNewWorkOrder" styleClass="btn-primary"
+                            disable="true"/>
+                    <Button fx:id="goToCustomerButton" text="Ver Cliente"
+                            onAction="#handleGoToCustomer" styleClass="btn-secondary"
                             disable="true"/>
                 </HBox>
             </VBox>

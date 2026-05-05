@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.WorkOrderFormController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            styleClass="content-scroll">
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="content-container" spacing="16" alignment="TOP_CENTER">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="← Volver" onAction="#handleBack" styleClass="btn-secondary"/>
+                <Label text="Nuevo Encargo" styleClass="label-title"/>
+            </HBox>
+
+            <VBox styleClass="card" spacing="12">
+                <Label text="Cliente" styleClass="label-subtitle"/>
+                <HBox spacing="24">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Nombre" styleClass="label-field"/>
+                        <Label fx:id="customerNameLabel" styleClass="label-value"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Teléfono" styleClass="label-field"/>
+                        <Label fx:id="customerPhoneLabel" styleClass="label-value"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Email" styleClass="label-field"/>
+                        <Label fx:id="customerEmailLabel" styleClass="label-value"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="card" spacing="16">
+                <Label text="Datos del encargo" styleClass="label-subtitle"/>
+
+                <HBox spacing="24" alignment="BOTTOM_LEFT">
+                    <VBox spacing="6">
+                        <Label text="Bicicleta (opcional)" styleClass="label-field"/>
+                        <ComboBox fx:id="bicycleCombo" prefWidth="280"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Fecha estimada" styleClass="label-field"/>
+                        <DatePicker fx:id="estimatedDatePicker" prefWidth="180"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="6">
+                    <Label text="Comentarios" styleClass="label-field"/>
+                    <TextArea fx:id="commentsField" promptText="Comentarios..." prefRowCount="10"/>
+                </VBox>
+
+                <Label fx:id="errorLabel" styleClass="label-error" text=""/>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button text="Cancelar" onAction="#handleBack" styleClass="btn-secondary"/>
+                    <Button text="Crear Encargo" onAction="#handleSave" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </StackPane>
+</ScrollPane>

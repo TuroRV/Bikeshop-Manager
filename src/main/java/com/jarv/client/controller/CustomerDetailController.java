@@ -273,7 +273,8 @@ public class CustomerDetailController implements Initializable {
 
     @FXML
     public void handleNewWorkOrder(ActionEvent actionEvent) {
-        // TODO: abrir formulario de nuevo encargo
+        AppShell.getInstance().setSelectedCustomer(customer);
+        AppShell.getInstance().loadContent(View.WORKORDER_FORM);
     }
 
     @FXML

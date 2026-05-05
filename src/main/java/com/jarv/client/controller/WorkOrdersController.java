@@ -55,6 +55,8 @@ public class WorkOrdersController implements Initializable {
     public TableColumn<WorkOrder, String> totalCol;
     @FXML
     public Button goToWorkOrderButton;
+    @FXML
+    public Button newWorkOrderButton;
 
     private PauseTransition debounce = new PauseTransition(Duration.millis(400));
 
@@ -100,6 +102,7 @@ public class WorkOrdersController implements Initializable {
         customerTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             boolean selected = (newValue != null);
             goToCustomerButton.setDisable(!selected);
+            newWorkOrderButton.setDisable(!selected);
         });
 
         workOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -130,6 +133,14 @@ public class WorkOrdersController implements Initializable {
             customerTable.setItems(FXCollections.observableList(customers));
         } else {
             customerTable.setItems(FXCollections.emptyObservableList());
+        }
+    }
+
+    public void handleNewWorkOrder(ActionEvent actionEvent) {
+        Customer selected = customerTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            AppShell.getInstance().setSelectedCustomer(selected);
+            AppShell.getInstance().loadContent(View.WORKORDER_FORM);
         }
     }
 }
