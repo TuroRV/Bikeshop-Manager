@@ -21,6 +21,7 @@ public enum Operation {
 
     // Labor
     GET_LABOR_BY_ID,
+    GET_LABOR_BY_NAME,
     GET_ALL_LABORS,
     INSERT_LABOR,
     UPDATE_LABOR,
@@ -28,6 +29,7 @@ public enum Operation {
 
     // Piece
     GET_PIECE_BY_ID,
+    GET_PIECE_BY_NAME,
     GET_ALL_PIECES,
     INSERT_PIECE,
     UPDATE_PIECE,

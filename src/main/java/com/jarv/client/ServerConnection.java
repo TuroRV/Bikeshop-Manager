@@ -36,6 +36,7 @@ public class ServerConnection {
 
     public Response sendRequest(Request request) {
         try {
+            System.out.println("Enviando request: " + request.getOperation());
             out.reset();
             out.writeObject(request);
             out.flush();

@@ -21,7 +21,7 @@ public class WorkOrderLineDAOImpl implements WorkOrderLineDAO {
     @Override
     public List<WorkOrderLine> findByWorkOrder(WorkOrder workOrder) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            return session.createQuery("FROM WorkOrderLine w WHERE w.workOrder = :workOrder", WorkOrderLine.class).setParameter("workOrder", workOrder).list();
+            return session.createQuery("FROM WorkOrderLine w WHERE w.workOrder.id = :id", WorkOrderLine.class).setParameter("id", workOrder.getId()).list();
         }
     }
 

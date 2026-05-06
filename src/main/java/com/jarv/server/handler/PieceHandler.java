@@ -26,6 +26,11 @@ public class PieceHandler implements Handler {
                     response = new Response(false, null, "Pieza no encontrada");
                 }
                 break;
+            case GET_PIECE_BY_NAME:
+                String name = (String) request.getData();
+                List<Piece> piecesByName = pieceService.findByName(name);
+                response = new Response(true, piecesByName, null);
+                break;
             case GET_ALL_PIECES:
                 List<Piece> pieces = pieceService.findAll();
                 response = new Response(true, pieces, null);

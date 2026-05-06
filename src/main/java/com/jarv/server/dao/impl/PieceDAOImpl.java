@@ -18,6 +18,16 @@ public class PieceDAOImpl implements PieceDAO {
     }
 
     @Override
+    public List<Piece> findByName(String name) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            return session.createQuery(
+                            "FROM Piece p WHERE lower(p.name) LIKE lower(:name)", Piece.class)
+                    .setParameter("name", "%" + name + "%")
+                    .list();
+        }
+    }
+
+    @Override
     public List<Piece> findAll() {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             return session.createQuery("from Piece", Piece.class).list();

@@ -18,6 +18,11 @@ public class LaborServiceImpl implements LaborService {
     }
 
     @Override
+    public List<Labor> findByName(String name) {
+        return laborDAO.findByName(name);
+    }
+
+    @Override
     public List<Labor> findAll() {
         return laborDAO.findAll();
     }

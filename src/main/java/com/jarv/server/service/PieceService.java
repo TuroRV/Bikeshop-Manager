@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface PieceService {
     Optional<Piece> findById(Long id);
 
+    List<Piece> findByName(String name);
+
     List<Piece> findAll();
 
     void insert(Piece piece);

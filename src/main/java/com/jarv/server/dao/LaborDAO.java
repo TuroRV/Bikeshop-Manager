@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface LaborDAO {
     Optional<Labor> findById(Long id);
 
+    List<Labor> findByName(String name);
+
     List<Labor> findAll();
 
     void insert(Labor labor);

@@ -77,6 +77,7 @@ public class ClientHandler implements Runnable {
                 break;
             // Labor cases
             case GET_LABOR_BY_ID:
+            case GET_LABOR_BY_NAME:
             case GET_ALL_LABORS:
             case INSERT_LABOR:
             case UPDATE_LABOR:
@@ -96,6 +97,7 @@ public class ClientHandler implements Runnable {
                 break;
             // Piece cases
             case GET_PIECE_BY_ID:
+            case GET_PIECE_BY_NAME:
             case GET_ALL_PIECES:
             case INSERT_PIECE:
             case UPDATE_PIECE:

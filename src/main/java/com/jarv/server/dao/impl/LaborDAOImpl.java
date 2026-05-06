@@ -18,6 +18,14 @@ public class LaborDAOImpl implements LaborDAO {
     }
 
     @Override
+    public List<Labor> findByName(String name) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            return session.createQuery("from Labor l where lower(l.name) LIKE lower(:name) ", Labor.class).setParameter("name", "%" + name + "%")
+                    .list();
+        }
+    }
+
+    @Override
     public List<Labor> findAll() {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             return session.createQuery("from Labor", Labor.class).list();

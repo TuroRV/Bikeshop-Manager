@@ -2,13 +2,11 @@ package com.jarv.client.controller;
 
 import com.jarv.client.AppShell;
 import com.jarv.client.util.AlertManager;
-import com.jarv.domain.Bicycle;
-import com.jarv.domain.Status;
-import com.jarv.domain.WorkOrder;
-import com.jarv.domain.WorkOrderLine;
+import com.jarv.domain.*;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -76,6 +74,33 @@ public class WorkOrderDetailController implements Initializable {
     }
 
     public void handleAddPiece(ActionEvent actionEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/jarv/client/views/search-dialog.fxml"));
+            VBox root = loader.load();
+            SearchDialogController controller = loader.getController();
+            controller.setType(true);
+            controller.setOnSelect(result -> {
+                System.out.println("onSelect llamado con: " + result);
+
+                if (result instanceof Piece piece) {
+                    WorkOrderLine line = new WorkOrderLine(workOrder, piece, 1);
+                    Request request = new Request(Operation.ADD_LINE, new Object[]{workOrder, line});
+                    Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+                    if (response != null && response.isSuccess()) {
+                        Platform.runLater(() -> {
+                            System.out.println("Platform.runLater ejecutado");
+                            loadLines();
+                        });
+                    }
+                }
+            });
+            Stage stage = new Stage();
+            stage.setTitle("Añadir Pieza");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void handleAddLabor(ActionEvent actionEvent) {
@@ -117,16 +142,33 @@ public class WorkOrderDetailController implements Initializable {
             }
         });
 
+        statusCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null && oldVal != null && !newVal.equals(oldVal)) {
+                Request request = new Request(Operation.CHANGE_STATUS, new Object[]{workOrder, newVal});
+                Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+                if (response != null && response.isSuccess()) {
+                    workOrder.setStatus(newVal);
+                } else {
+                    statusCombo.setValue(oldVal);
+                    AlertManager.showError("Error", "Error al cambiar estado", "No se pudo cambiar el estado del encargo.");
+                }
+            }
+        });
+
         reloadBicycleCombo();
 
         loadLines();
     }
 
     private void loadLines() {
+        System.out.println("loadLines ejecutado");
         Request request = new Request(Operation.GET_WORKORDERLINES_BY_WORKORDER, workOrder);
         Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+        System.out.println("loadLines response null: " + (response == null));
         if (response != null && response.isSuccess()) {
             List<WorkOrderLine> lines = (List<WorkOrderLine>) response.getData();
+            System.out.println("loadLines líneas: " + lines.size());
+            System.out.println("loadLines workOrder id: " + workOrder.getId());
             linesContainer.getChildren().clear();
             for (WorkOrderLine line : lines) {
                 linesContainer.getChildren().add(createLineCard(line));

@@ -9,22 +9,27 @@ import com.jarv.server.service.impl.LaborServiceImpl;
 import java.util.List;
 import java.util.Optional;
 
-public class LaborHandler implements Handler{
+public class LaborHandler implements Handler {
 
     private final LaborService laborService = new LaborServiceImpl();
 
     @Override
     public Response handle(Request request) {
         Response response = null;
-        switch (request.getOperation()){
+        switch (request.getOperation()) {
             case GET_LABOR_BY_ID:
                 Long id = (Long) request.getData();
                 Optional<Labor> labor = laborService.findById(id);
-                if (labor.isPresent()){
+                if (labor.isPresent()) {
                     response = new Response(true, labor.get(), null);
                 } else {
                     response = new Response(false, null, "Mano de obra no encontrada");
                 }
+                break;
+            case GET_LABOR_BY_NAME:
+                String name = (String) request.getData();
+                List<Labor> laborsByName = laborService.findByName(name);
+                response = new Response(true, laborsByName, null);
                 break;
             case GET_ALL_LABORS:
                 List<Labor> labors = laborService.findAll();
@@ -46,6 +51,6 @@ public class LaborHandler implements Handler{
                 response = new Response(true, null, null);
                 break;
         }
-        return  response;
+        return response;
     }
 }

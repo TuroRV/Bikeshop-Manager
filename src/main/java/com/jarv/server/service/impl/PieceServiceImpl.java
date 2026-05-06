@@ -18,6 +18,11 @@ public class PieceServiceImpl implements PieceService {
     }
 
     @Override
+    public List<Piece> findByName(String name) {
+        return pieceDAO.findByName(name);
+    }
+
+    @Override
     public List<Piece> findAll() {
         return pieceDAO.findAll();
     }
