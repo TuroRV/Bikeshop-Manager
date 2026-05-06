@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jarv.client.controller.WorkOrderDetailController"
+            stylesheets="@/styles/global.css"
+            fitToWidth="true"
+            styleClass="content-scroll">
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="content-container" spacing="16" alignment="TOP_CENTER">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="← Volver" onAction="#handleBack" styleClass="btn-secondary"/>
+                <Label fx:id="titleLabel" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="statusCombo" prefWidth="160"/>
+            </HBox>
+
+            <HBox spacing="16" alignment="TOP_LEFT">
+
+                <VBox spacing="12" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Piezas / Prestaciones" styleClass="label-subtitle"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="+ Añadir Pieza" onAction="#handleAddPiece"
+                                styleClass="btn-secondary"/>
+                        <Button text="+ Añadir Prestación" onAction="#handleAddLabor"
+                                styleClass="btn-primary"/>
+                    </HBox>
+                    <VBox fx:id="linesContainer" spacing="8"/>
+                </VBox>
+
+                <VBox styleClass="card" spacing="12" prefWidth="260" minWidth="260">
+                    <Label text="Datos del encargo" styleClass="label-subtitle"/>
+
+                    <VBox spacing="4">
+                        <Label text="Cliente" styleClass="label-field"/>
+                        <Label fx:id="customerLabel" styleClass="label-value"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Bicicleta" styleClass="label-field"/>
+                        <ComboBox fx:id="bicycleCombo" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Fecha estimada" styleClass="label-field"/>
+                        <DatePicker fx:id="estimatedDatePicker" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Comentarios" styleClass="label-field"/>
+                        <TextArea fx:id="commentsField" promptText="Comentarios..."
+                                  prefRowCount="4" wrapText="true"/>
+                    </VBox>
+
+                    <Button fx:id="saveDataButton" text="Guardar Cambios"
+                            onAction="#handleSaveData" styleClass="btn-primary"
+                            maxWidth="Infinity" disable="true"/>
+                </VBox>
+
+            </HBox>
+
+            <HBox styleClass="card" spacing="48" alignment="CENTER_LEFT">
+                <VBox spacing="4">
+                    <Label text="Tiempo total" styleClass="label-field"/>
+                    <Label fx:id="totalTimeLabel" styleClass="label-value"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Total" styleClass="label-field"/>
+                    <Label fx:id="totalPriceLabel" styleClass="label-value"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </StackPane>
+</ScrollPane>

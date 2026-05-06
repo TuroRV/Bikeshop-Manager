@@ -279,7 +279,11 @@ public class CustomerDetailController implements Initializable {
 
     @FXML
     public void handleViewWorkOrder(ActionEvent actionEvent) {
-        // TODO: abrir detalle del encargo
+        WorkOrder selected = workOrderTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            AppShell.getInstance().setSelectedWorkOrder(selected);
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+        }
     }
 
     private void openBicycleDetail(Bicycle bicycle) {

@@ -3,6 +3,7 @@ package com.jarv.client;
 import com.jarv.domain.Bicycle;
 import com.jarv.domain.Customer;
 import com.jarv.domain.User;
+import com.jarv.domain.WorkOrder;
 import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
 import javafx.animation.ParallelTransition;
@@ -23,6 +24,7 @@ public class AppShell {
     private User loggedUser;
     private Customer selectedCustomer;
     private Bicycle selectedBicycle;
+    private WorkOrder selectedWorkOrder;
     private ServerConnection serverConnection;
     private StackPane contentArea;
 
@@ -118,5 +120,15 @@ public class AppShell {
         this.selectedBicycle = selectedBicycle;
     }
 
-    public Bicycle getSelectedBicycle( ) {return selectedBicycle;}
+    public Bicycle getSelectedBicycle() {
+        return selectedBicycle;
+    }
+
+    public WorkOrder getSelectedWorkOrder() {
+        return selectedWorkOrder;
+    }
+
+    public void setSelectedWorkOrder(WorkOrder selectedWorkOrder) {
+        this.selectedWorkOrder = selectedWorkOrder;
+    }
 }

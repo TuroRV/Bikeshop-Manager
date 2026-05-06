@@ -29,7 +29,8 @@ public class WorkOrderLine implements Serializable {
     private BigDecimal unitPrice;
     private int time;
 
-    public WorkOrderLine() {}
+    public WorkOrderLine() {
+    }
 
     public WorkOrderLine(WorkOrder workOrder, Piece piece, int quantity) {
         this.workOrder = workOrder;
@@ -101,6 +102,10 @@ public class WorkOrderLine implements Serializable {
 
     public void setTime(int time) {
         this.time = time;
+    }
+
+    public BigDecimal getSubtotal() {
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
 
     @Override
