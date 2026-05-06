@@ -1,11 +1,11 @@
 package com.jarv.client.controller;
 
 import com.jarv.client.AppShell;
+import com.jarv.client.View;
 import com.jarv.domain.WorkOrder;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
@@ -22,8 +22,10 @@ import java.util.ResourceBundle;
 
 public class CalendarController implements Initializable {
 
-    @FXML private GridPane calendarGrid;
-    @FXML private Label weekLabel;
+    @FXML
+    private GridPane calendarGrid;
+    @FXML
+    private Label weekLabel;
 
     private LocalDate currentWeekStart;
 
@@ -81,10 +83,9 @@ public class CalendarController implements Initializable {
         VBox card = new VBox();
         card.getStyleClass().add("calendar-card");
 
-        String customerName = workOrder.getBicycle().getCustomer().getName()
-                + " " + workOrder.getBicycle().getCustomer().getFirstSurname();
-        String bicycle = workOrder.getBicycle().getBrand()
-                + " " + workOrder.getBicycle().getModel();
+        String customerName = workOrder.getCustomer().getName()
+                + " " + workOrder.getCustomer().getFirstSurname();
+        String bicycle = workOrder.getBicycle() != null ? workOrder.getBicycle().getBrand() + " " + workOrder.getBicycle().getModel() : "Sin bicicleta";
         String time = workOrder.getEstimatedTime() + " min";
 
         Label customerLabel = new Label(customerName);
@@ -99,7 +100,8 @@ public class CalendarController implements Initializable {
         card.getChildren().addAll(customerLabel, bicycleLabel, timeLabel);
 
         card.setOnMouseClicked(e -> {
-            // TODO: abrir detalle del encargo
+            AppShell.getInstance().setSelectedWorkOrder(workOrder);
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
         });
 
         return card;
