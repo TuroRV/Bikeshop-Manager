@@ -2,7 +2,6 @@ package com.jarv.domain;
 
 import jakarta.persistence.*;
 
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -27,7 +26,8 @@ public class Customer implements Serializable {
     @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
     private List<Bicycle> bicycles = new ArrayList<Bicycle>();
 
-    public Customer() {}
+    public Customer() {
+    }
 
     public Customer(String name, String firstSurname, String secondSurname, String phoneNumber, String email, String address) {
         this.name = name;
@@ -92,6 +92,14 @@ public class Customer implements Serializable {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public List<Bicycle> getBicycles() {
+        return bicycles;
+    }
+
+    public void setBicycles(List<Bicycle> bicycles) {
+        this.bicycles = bicycles;
     }
 
     @Override
