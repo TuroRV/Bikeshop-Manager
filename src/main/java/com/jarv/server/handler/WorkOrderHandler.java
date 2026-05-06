@@ -52,6 +52,8 @@ public class WorkOrderHandler implements Handler {
                 break;
             case UPDATE_WORKORDER:
                 WorkOrder updatedWorkOrder = (WorkOrder) request.getData();
+                System.out.println("Handler UPDATE_WORKORDER llamado con id: " + updatedWorkOrder.getId());
+
                 workOrderService.update(updatedWorkOrder);
                 response = new Response(true, null, null);
                 break;

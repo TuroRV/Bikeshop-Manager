@@ -78,7 +78,21 @@ public class WorkOrderDAOImpl implements WorkOrderDAO {
     public void update(WorkOrder workOrder) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             session.beginTransaction();
-            session.merge(workOrder);
+            WorkOrder existing = session.createQuery(
+                            "SELECT wo FROM WorkOrder wo LEFT JOIN FETCH wo.lines WHERE wo.id = :id",
+                            WorkOrder.class)
+                    .setParameter("id", workOrder.getId())
+                    .uniqueResult();
+            if (existing != null) {
+                existing.setBicycle(workOrder.getBicycle());
+                existing.setCustomer(workOrder.getCustomer());
+                existing.setEstimatedDate(workOrder.getEstimatedDate());
+                existing.setEstimatedTime(workOrder.getEstimatedTime());
+                existing.setComments(workOrder.getComments());
+                existing.setStatus(workOrder.getStatus());
+                existing.setTotalPrice(workOrder.getTotalPrice());
+                session.flush();
+            }
             session.getTransaction().commit();
         } catch (Exception e) {
             System.out.println("Error al actualizar la workOrder en base de datos");

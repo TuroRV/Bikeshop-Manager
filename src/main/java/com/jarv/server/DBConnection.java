@@ -8,7 +8,8 @@ public class DBConnection {
 
     private static SessionFactory sessionFactory;
 
-    private DBConnection(){}
+    private DBConnection() {
+    }
 
     public static synchronized SessionFactory getSessionFactory() {
         if (sessionFactory == null) {
@@ -22,9 +23,7 @@ public class DBConnection {
                 configuration.setProperty("hibernate.hbm2ddl.auto", "update");
                 configuration.setProperty("hibernate.show_sql", "true");
                 configuration.setProperty("hibernate.format_sql", "true");
-
-                configuration.setProperty("hibernate.connection.url",
-                        Config.get("db.url") + "?useSSL=false&allowPublicKeyRetrieval=true");
+                configuration.setProperty("hibernate.connection.autocommit", "false");
 
                 configuration.addAnnotatedClass(Customer.class);
                 configuration.addAnnotatedClass(Bicycle.class);
@@ -41,12 +40,11 @@ public class DBConnection {
             }
         }
         return sessionFactory;
-        }
-
-        public static void shutdown(){
-            if (sessionFactory != null) {
-                sessionFactory.close();
-            }
-        }
     }
 
+    public static void shutdown() {
+        if (sessionFactory != null) {
+            sessionFactory.close();
+        }
+    }
+}

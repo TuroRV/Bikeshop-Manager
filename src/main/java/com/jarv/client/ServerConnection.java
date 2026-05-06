@@ -36,12 +36,13 @@ public class ServerConnection {
 
     public Response sendRequest(Request request) {
         try {
+            out.reset();
             out.writeObject(request);
             out.flush();
             return (Response) in.readObject();
         } catch (Exception e) {
             System.out.println("Error enviando el request");
-            e.printStackTrace();                                  
+            e.printStackTrace();
             return null;
         }
     }

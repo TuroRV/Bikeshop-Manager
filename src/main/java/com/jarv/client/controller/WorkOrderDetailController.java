@@ -56,6 +56,23 @@ public class WorkOrderDetailController implements Initializable {
     }
 
     public void handleSaveData(ActionEvent actionEvent) {
+        Bicycle selected = bicycleCombo.getSelectionModel().getSelectedItem();
+        workOrder.setBicycle(selected != null && selected.getId() != null ? selected : null);
+        workOrder.setEstimatedDate(estimatedDatePicker.getValue());
+        workOrder.setComments(commentsField.getText().trim());
+        Request request = new Request(Operation.UPDATE_WORKORDER, workOrder);
+        Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+        if (response != null && response.isSuccess()) {
+            // Recargar el workOrder desde el servidor
+            Request refreshRequest = new Request(Operation.GET_WORKORDER_BY_ID, workOrder.getId());
+            Response refreshResponse = AppShell.getInstance().getServerConnection().sendRequest(refreshRequest);
+            if (refreshResponse != null && refreshResponse.isSuccess()) {
+                workOrder = (WorkOrder) refreshResponse.getData();
+                AppShell.getInstance().setSelectedWorkOrder(workOrder);
+            }
+            AlertManager.showInfo("Éxito", "Guardado", "Los cambios se han guardado con éxito");
+            saveDataButton.setDisable(true);
+        }
     }
 
     public void handleAddPiece(ActionEvent actionEvent) {
@@ -69,6 +86,9 @@ public class WorkOrderDetailController implements Initializable {
 
         workOrder = AppShell.getInstance().getSelectedWorkOrder();
 
+        estimatedDatePicker.valueProperty().addListener((obs, oldVal, newVal) -> saveDataButton.setDisable(false));
+        commentsField.textProperty().addListener((obs, oldVal, newVal) -> saveDataButton.setDisable(false));
+        bicycleCombo.valueProperty().addListener((obs, oldVal, newVal) -> saveDataButton.setDisable(false));
 
         titleLabel.setText("Encargo #" + workOrder.getId());
         customerLabel.setText(workOrder.getCustomer().getName() + " " + workOrder.getCustomer().getFirstSurname());

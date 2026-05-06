@@ -2,6 +2,7 @@ package com.jarv.client.controller;
 
 import com.jarv.client.AppShell;
 import com.jarv.client.View;
+import com.jarv.domain.Bicycle;
 import com.jarv.domain.Customer;
 import com.jarv.domain.WorkOrder;
 import com.jarv.protocol.Operation;
@@ -73,7 +74,11 @@ public class WorkOrdersController implements Initializable {
     }
 
     public void handleGoToWorkOrder(ActionEvent actionEvent) {
-
+        WorkOrder selected = workOrderTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            AppShell.getInstance().setSelectedWorkOrder(selected);
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+        }
     }
 
     @Override
@@ -111,7 +116,47 @@ public class WorkOrdersController implements Initializable {
         referenceCol.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getId())));
         customerCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCustomer().getName()));
 
+        bicycleCol.setCellValueFactory(data -> {
+            Bicycle bicycle = data.getValue().getBicycle();
+            return new SimpleStringProperty(bicycle != null ? bicycle.getBrand() + " " + bicycle.getModel() : "Sin bicicleta");
+        });
+        statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().getDisplayName()));
+        dateCol.setCellValueFactory(data -> new SimpleStringProperty(
+                data.getValue().getCreationTime() != null ? data.getValue().getCreationTime().toLocalDate().toString() : ""));
+        totalCol.setCellValueFactory(data -> new SimpleStringProperty(
+                data.getValue().getTotalPrice() != null ? data.getValue().getTotalPrice() + " €" : ""));
 
+        workOrderTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) ->
+                goToWorkOrderButton.setDisable(newVal == null));
+
+        workOrderSearchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.trim().isEmpty()) {
+                workOrderTable.setItems(FXCollections.emptyObservableList());
+                debounce.stop();
+            } else {
+                debounce.setOnFinished(e -> performWorkOrderSearch());
+                debounce.playFromStart();
+            }
+        });
+
+
+    }
+
+    private void performWorkOrderSearch() {
+        String searchText = workOrderSearchField.getText().trim();
+        try {
+            Long id = Long.parseLong(searchText);
+            Request request = new Request(Operation.GET_WORKORDER_BY_ID, id);
+            Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+            if (response != null && response.isSuccess()) {
+                WorkOrder workOrder = (WorkOrder) response.getData();
+                workOrderTable.setItems(FXCollections.observableArrayList(workOrder));
+            } else {
+                workOrderTable.setItems(FXCollections.emptyObservableList());
+            }
+        } catch (NumberFormatException e) {
+            workOrderTable.setItems(FXCollections.emptyObservableList());
+        }
     }
 
     private void performCustomerSearch() {

@@ -10,18 +10,18 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Table(name="work_orders")
+@Table(name = "work_orders")
 @Entity
 public class WorkOrder implements Serializable {
 
     @Serial
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 2L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="workorder_id")
+    @Column(name = "workorder_id")
     private Long id;
     @ManyToOne
-    @JoinColumn(name = "bicycle_id",nullable = true)
+    @JoinColumn(name = "bicycle_id", nullable = true)
     private Bicycle bicycle;
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -39,9 +39,10 @@ public class WorkOrder implements Serializable {
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    public WorkOrder() {}
+    public WorkOrder() {
+    }
 
-    public WorkOrder(Customer customer,Bicycle bicycle, User user, LocalDate estimatedDate,String comments) {
+    public WorkOrder(Customer customer, Bicycle bicycle, User user, LocalDate estimatedDate, String comments) {
         this.customer = customer;
         this.bicycle = bicycle;
         this.user = user;
