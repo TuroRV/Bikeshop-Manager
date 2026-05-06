@@ -62,18 +62,27 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
     @Override
     public void addLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
-        workOrder.getLines().add(workOrderLine);
-        workOrder.setEstimatedTime(workOrder.getEstimatedTime() + workOrderLine.getTime());
-        workOrder.setTotalPrice(workOrder.getTotalPrice().add(workOrderLine.getUnitPrice().multiply(BigDecimal.valueOf(workOrderLine.getQuantity()))));
-        workOrderDAO.update(workOrder);
+        Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
+        if (freshWorkOrder.isEmpty()) return;
+        WorkOrder wo = freshWorkOrder.get();
+        workOrderLine.setWorkOrder(wo);
+        wo.getLines().add(workOrderLine);
+        wo.setEstimatedTime(wo.getEstimatedTime() + workOrderLine.getTime());
+        wo.setTotalPrice(wo.getTotalPrice().add(
+                workOrderLine.getUnitPrice().multiply(BigDecimal.valueOf(workOrderLine.getQuantity()))));
+        workOrderDAO.update(wo);
     }
 
     @Override
     public void removeLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
-        workOrder.getLines().remove(workOrderLine);
-        workOrder.setEstimatedTime(workOrder.getEstimatedTime() - workOrderLine.getTime());
-        workOrder.setTotalPrice(workOrder.getTotalPrice().subtract(workOrderLine.getUnitPrice().multiply(BigDecimal.valueOf(workOrderLine.getQuantity()))));
-        workOrderDAO.update(workOrder);
+        Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
+        if (freshWorkOrder.isEmpty()) return;
+        WorkOrder wo = freshWorkOrder.get();
+        wo.getLines().removeIf(l -> l.getId().equals(workOrderLine.getId()));
+        wo.setEstimatedTime(wo.getEstimatedTime() - workOrderLine.getTime());
+        wo.setTotalPrice(wo.getTotalPrice().subtract(
+                workOrderLine.getUnitPrice().multiply(BigDecimal.valueOf(workOrderLine.getQuantity()))));
+        workOrderDAO.update(wo);
     }
 
     @Override

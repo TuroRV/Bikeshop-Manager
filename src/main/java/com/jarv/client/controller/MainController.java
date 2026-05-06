@@ -61,11 +61,13 @@ public class MainController implements Initializable {
 
     }
 
-    public void handleCalendario(ActionEvent actionEvent) {
+    public void handleCalendar(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
         AppShell.getInstance().loadContent(View.CALENDAR);
     }
 
     public void handleCustomers(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
         AppShell.getInstance().loadContent(View.CUSTOMERS);
     }
 
@@ -92,22 +94,32 @@ public class MainController implements Initializable {
     }
 
     public void handleUsers(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
+
         AppShell.getInstance().loadContent(View.USERS);
     }
 
     public void handlePieces(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
+
         AppShell.getInstance().loadContent(View.PIECES);
     }
 
     public void handleLabor(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
+
         AppShell.getInstance().loadContent(View.LABOR);
     }
 
     public void handleBicycles(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
+
         AppShell.getInstance().loadContent(View.BICYCLES);
     }
 
     public void handleWorkorders(ActionEvent actionEvent) {
+        AppShell.getInstance().clearHistory();
+
         AppShell.getInstance().loadContent(View.WORKORDERS);
     }
 }

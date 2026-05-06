@@ -43,6 +43,8 @@
                     <VBox spacing="4">
                         <Label text="Bicicleta" styleClass="label-field"/>
                         <ComboBox fx:id="bicycleCombo" maxWidth="Infinity"/>
+                        <Button text="+ Nueva Bicicleta" onAction="#handleNewBicycle"
+                                styleClass="btn-secondary" maxWidth="Infinity"/>
                     </VBox>
 
                     <VBox spacing="4">
@@ -69,7 +71,7 @@
                     <Label fx:id="totalTimeLabel" styleClass="label-value"/>
                 </VBox>
                 <VBox spacing="4">
-                    <Label text="Total" styleClass="label-field"/>
+                    <Label text="Precio Total" styleClass="label-field"/>
                     <Label fx:id="totalPriceLabel" styleClass="label-value"/>
                 </VBox>
             </HBox>

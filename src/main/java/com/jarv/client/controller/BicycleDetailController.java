@@ -31,20 +31,34 @@ import java.util.ResourceBundle;
 
 public class BicycleDetailController implements Initializable {
 
-    @FXML public Label titleLabel;
-    @FXML public Label brandLabel;
-    @FXML public Label modelLabel;
-    @FXML public Label serialLabel;
-    @FXML public Label customerLabel;
-    @FXML public Label descriptionLabel;
-    @FXML public Button deleteButton;
-    @FXML public Button viewWorkOrderButton;
-    @FXML public TableView<WorkOrder> workOrderTable;
-    @FXML public TableColumn<WorkOrder, String> dateCol;
-    @FXML public TableColumn<WorkOrder, String> statusCol;
-    @FXML public TableColumn<WorkOrder, String> estimatedDateCol;
-    @FXML public TableColumn<WorkOrder, String> totalPriceCol;
-    @FXML public TableColumn<WorkOrder, String> commentsCol;
+    @FXML
+    public Label titleLabel;
+    @FXML
+    public Label brandLabel;
+    @FXML
+    public Label modelLabel;
+    @FXML
+    public Label serialLabel;
+    @FXML
+    public Label customerLabel;
+    @FXML
+    public Label descriptionLabel;
+    @FXML
+    public Button deleteButton;
+    @FXML
+    public Button viewWorkOrderButton;
+    @FXML
+    public TableView<WorkOrder> workOrderTable;
+    @FXML
+    public TableColumn<WorkOrder, String> dateCol;
+    @FXML
+    public TableColumn<WorkOrder, String> statusCol;
+    @FXML
+    public TableColumn<WorkOrder, String> estimatedDateCol;
+    @FXML
+    public TableColumn<WorkOrder, String> totalPriceCol;
+    @FXML
+    public TableColumn<WorkOrder, String> commentsCol;
 
     private Bicycle bicycle;
 
@@ -107,7 +121,7 @@ public class BicycleDetailController implements Initializable {
 
     @FXML
     public void handleBack(ActionEvent actionEvent) {
-        AppShell.getInstance().loadContent(View.BICYCLES);
+        AppShell.getInstance().goBack();
     }
 
     @FXML

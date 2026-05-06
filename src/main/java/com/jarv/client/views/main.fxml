@@ -12,7 +12,7 @@
     <left>
         <VBox styleClass="sidebar" BorderPane.alignment="CENTER" prefHeight="800">
             <children>
-                <Button fx:id="calendarioButton" onAction="#handleCalendario" text="Calendario" styleClass="btn-sidebar"
+                <Button fx:id="calendarioButton" onAction="#handleCalendar" text="Calendario" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS"
                         maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>

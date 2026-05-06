@@ -83,7 +83,7 @@ public class CustomerWorkOrdersController implements Initializable {
             return new SimpleStringProperty(bicycle.getBrand() + " " + bicycle.getModel());
         });
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getStatus().toString()));
+                data.getValue().getStatus().getDisplayName()));
         timeCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getEstimatedTime() + " min"));
         priceCol.setCellValueFactory(data -> new SimpleStringProperty(
@@ -141,17 +141,22 @@ public class CustomerWorkOrdersController implements Initializable {
 
     @FXML
     public void handleBack(ActionEvent actionEvent) {
-        AppShell.getInstance().loadContent(View.CUSTOMER_DETAIL);
+        AppShell.getInstance().goBack();
     }
 
     @FXML
     public void handleNewWorkOrder(ActionEvent actionEvent) {
-        // TODO: abrir formulario de nuevo encargo
+        AppShell.getInstance().setSelectedCustomer(customer);
+        AppShell.getInstance().loadContent(View.WORKORDER_FORM);
     }
 
     @FXML
     public void handleViewWorkOrder(ActionEvent actionEvent) {
-        // TODO: navegar a detalle del encargo
+        WorkOrder selected = workOrderTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            AppShell.getInstance().setSelectedWorkOrder(selected);
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+        }
     }
 
     @FXML

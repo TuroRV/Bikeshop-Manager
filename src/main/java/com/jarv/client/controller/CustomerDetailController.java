@@ -163,7 +163,7 @@ public class CustomerDetailController implements Initializable {
 
     @FXML
     public void handleBack(ActionEvent actionEvent) {
-        AppShell.getInstance().loadContent(View.CUSTOMERS);
+        AppShell.getInstance().goBack();
     }
 
     @FXML

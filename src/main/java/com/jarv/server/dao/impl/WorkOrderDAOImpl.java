@@ -17,7 +17,11 @@ public class WorkOrderDAOImpl implements WorkOrderDAO {
     @Override
     public Optional<WorkOrder> findById(Long id) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            WorkOrder workOrder = session.get(WorkOrder.class, id);
+            WorkOrder workOrder = session.createQuery(
+                            "SELECT wo FROM WorkOrder wo LEFT JOIN FETCH wo.lines WHERE wo.id = :id",
+                            WorkOrder.class)
+                    .setParameter("id", id)
+                    .uniqueResult();
             return Optional.ofNullable(workOrder);
         }
     }

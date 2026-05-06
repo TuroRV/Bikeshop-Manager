@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
+import java.util.Stack;
 
 public class AppShell {
 
@@ -27,6 +28,10 @@ public class AppShell {
     private WorkOrder selectedWorkOrder;
     private ServerConnection serverConnection;
     private StackPane contentArea;
+
+    // Gestión de la navegación entre vistas:
+    private View currentView;
+    private final Stack<View> navigationStack = new Stack<>();
 
     private AppShell() {
     }
@@ -57,6 +62,12 @@ public class AppShell {
     }
 
     public void loadContent(View view) {
+
+        if (currentView != null) {
+            navigationStack.push(currentView);
+        }
+        currentView = view;
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(view.getFxmlPath()));
             Node content = loader.load();
@@ -82,6 +93,39 @@ public class AppShell {
             System.out.println("Error cargando el contenido: " + view.getFxmlPath());
             e.printStackTrace();
         }
+    }
+
+    public void goBack() {
+        if (!navigationStack.isEmpty()) {
+            currentView = navigationStack.pop();
+            loadContentWithoutHistory(currentView);
+        }
+    }
+
+    private void loadContentWithoutHistory(View view) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(view.getFxmlPath()));
+            Node content = loader.load();
+            content.setOpacity(0);
+            content.setTranslateX(30);
+            contentArea.getChildren().setAll(content);
+            FadeTransition fade = new FadeTransition(Duration.millis(250), content);
+            fade.setFromValue(0);
+            fade.setToValue(1);
+            TranslateTransition slide = new TranslateTransition(Duration.millis(250), content);
+            slide.setFromX(30);
+            slide.setToX(0);
+            slide.setInterpolator(Interpolator.EASE_OUT);
+            new ParallelTransition(fade, slide).play();
+        } catch (IOException e) {
+            System.out.println("Error cargando el contenido: " + view.getFxmlPath());
+            e.printStackTrace();
+        }
+    }
+
+    public void clearHistory() {
+        navigationStack.clear();
+        currentView = null;
     }
 
     public User getLoggedUser() {
