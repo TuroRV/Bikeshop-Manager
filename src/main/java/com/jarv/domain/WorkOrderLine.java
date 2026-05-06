@@ -40,10 +40,10 @@ public class WorkOrderLine implements Serializable {
         this.time = 0;
     }
 
-    public WorkOrderLine(WorkOrder workOrder, Labor labor) {
+    public WorkOrderLine(WorkOrder workOrder, Labor labor, int quantity) {
         this.workOrder = workOrder;
         this.labor = labor;
-        this.quantity = 1;
+        this.quantity = quantity;
         this.unitPrice = labor.getPrice();
         this.time = labor.getStandardTime();
     }

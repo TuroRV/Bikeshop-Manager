@@ -104,6 +104,33 @@ public class WorkOrderDetailController implements Initializable {
     }
 
     public void handleAddLabor(ActionEvent actionEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/jarv/client/views/search-dialog.fxml"));
+            VBox root = loader.load();
+            SearchDialogController controller = loader.getController();
+            controller.setType(false);
+            controller.setOnSelect(result -> {
+                System.out.println("onSelect llamado con: " + result);
+
+                if (result instanceof Labor labor) {
+                    WorkOrderLine line = new WorkOrderLine(workOrder, labor, 1);
+                    Request request = new Request(Operation.ADD_LINE, new Object[]{workOrder, line});
+                    Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+                    if (response != null && response.isSuccess()) {
+                        Platform.runLater(() -> {
+                            System.out.println("Platform.runLater ejecutado");
+                            loadLines();
+                        });
+                    }
+                }
+            });
+            Stage stage = new Stage();
+            stage.setTitle("Añadir Pieza");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -179,6 +206,10 @@ public class WorkOrderDetailController implements Initializable {
             int time = lines.stream()
                     .mapToInt(l -> l.getTime() * l.getQuantity())
                     .sum();
+
+            workOrder.setTotalPrice(total);
+            workOrder.setEstimatedTime(time);
+            
             totalPriceLabel.setText(total + " €");
             totalTimeLabel.setText(time + " min");
         }
