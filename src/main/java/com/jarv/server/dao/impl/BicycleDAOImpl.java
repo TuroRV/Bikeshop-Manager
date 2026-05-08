@@ -22,14 +22,14 @@ public class BicycleDAOImpl implements BicycleDAO {
     @Override
     public List<Bicycle> findAll() {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            return session.createQuery("from Bicycle",Bicycle.class).list();
+            return session.createQuery("from Bicycle b WHERE b.active = true",Bicycle.class).list();
         }
     }
 
     @Override
     public List<Bicycle> findByCustomer(Customer customer) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            return session.createQuery("FROM Bicycle b WHERE b.customer = :customer",Bicycle.class).setParameter("customer",customer).list();
+            return session.createQuery("FROM Bicycle b WHERE b.customer = :customer AND b.active = true",Bicycle.class).setParameter("customer",customer).list();
         }
     }
 
@@ -71,16 +71,35 @@ public class BicycleDAOImpl implements BicycleDAO {
     }
 
     @Override
-    public void delete(Bicycle bicycle) {
+    public boolean delete(Bicycle bicycle) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            Bicycle existing = session.get(Bicycle.class, bicycle.getId());
+            if (existing != null) {
+                existing.setActive(false);
+                session.flush();
+            }
+            session.getTransaction().commit();
+            return true;
+        } catch (Exception e) {
+            System.out.println("Error al desactivar bicicleta en base de datos");
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @Override
+    public boolean forceDelete(Bicycle bicycle) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             session.beginTransaction();
             session.remove(session.merge(bicycle));
             session.getTransaction().commit();
+            return true;
         } catch (Exception e) {
-            System.out.println("Error al eliminar bicicleta en base de datos");
+            System.out.println("Error al eliminar bicicleta permanentemente");
             e.printStackTrace();
+            return false;
         }
-
     }
 
     @Override

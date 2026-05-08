@@ -8,6 +8,7 @@ public enum Operation {
     INSERT_BICYCLE,
     UPDATE_BICYCLE,
     DELETE_BICYCLE,
+    FORCE_DELETE_BICYCLE,
 
     // Customer
     GET_CUSTOMER_BY_ID,

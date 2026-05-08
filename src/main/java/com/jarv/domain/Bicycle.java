@@ -22,8 +22,11 @@ public class Bicycle implements Serializable {
     private String model;
     private String serialNumber;
     private String description;
+    private boolean active;
 
-    public Bicycle() {}
+    public Bicycle() {
+        this.active = true;
+    }
 
     public Bicycle(Customer customer, String brand, String model, String serialNumber, String description) {
         this.customer = customer;
@@ -31,6 +34,7 @@ public class Bicycle implements Serializable {
         this.model = model;
         this.serialNumber = serialNumber;
         this.description = description;
+        this.active = true;
     }
 
     public Long getId() {
@@ -78,6 +82,14 @@ public class Bicycle implements Serializable {
 
     public void setCustomer(Customer customer) {
         this.customer = customer;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @Override

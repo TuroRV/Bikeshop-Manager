@@ -61,6 +61,11 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     }
 
     @Override
+    public void detachBicycle(Bicycle bicycle) {
+        workOrderDAO.detachBicycle(bicycle);
+    }
+
+    @Override
     public void addLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
         Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
         if (freshWorkOrder.isEmpty()) return;

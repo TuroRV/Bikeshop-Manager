@@ -42,6 +42,9 @@
                 <Button fx:id="deleteBicycleButton" text="Eliminar Bicicleta"
                         onAction="#handleDeleteBicycle" styleClass="btn-danger"
                         disable="true"/>
+                <Button fx:id="forceDeleteBicycleButton" text="Eliminar Bicicleta Permanentemente"
+                        onAction="#handleForceDeleteBicycle" styleClass="btn-danger"
+                        disable="true"/>
             </HBox>
 
         </VBox>

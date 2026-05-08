@@ -5,7 +5,9 @@ import com.jarv.domain.Customer;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.server.service.BicycleService;
+import com.jarv.server.service.WorkOrderService;
 import com.jarv.server.service.impl.BicycleServiceImpl;
+import com.jarv.server.service.impl.WorkOrderServiceImpl;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,6 +15,7 @@ import java.util.Optional;
 public class BicycleHandler implements Handler {
 
     private final BicycleService bicycleService = new BicycleServiceImpl();
+    private final WorkOrderService workOrderService = new WorkOrderServiceImpl();
 
     @Override
     public Response handle(Request request) {
@@ -53,8 +56,14 @@ public class BicycleHandler implements Handler {
                 break;
             case DELETE_BICYCLE:
                 Bicycle deletedBicycle = (Bicycle) request.getData();
-                bicycleService.delete(deletedBicycle);
-                response = new Response(true, null, null);
+                boolean deleted = bicycleService.delete(deletedBicycle);
+                response = new Response(deleted, null, deleted ? null : "No se pudo eliminar la bicicleta");
+                break;
+            case FORCE_DELETE_BICYCLE:
+                Bicycle forceDeleteBicycle = (Bicycle) request.getData();
+                workOrderService.detachBicycle(forceDeleteBicycle);
+                boolean forceDeleted = bicycleService.forceDelete(forceDeleteBicycle);
+                response = new Response(forceDeleted, null, forceDeleted ? null : "No se pudo eliminar la bicicleta");
                 break;
         }
         return response;

@@ -27,4 +27,6 @@ public interface WorkOrderDAO {
     void update(WorkOrder workOrder);
 
     void delete(WorkOrder workOrder);
+
+    void detachBicycle(Bicycle bicycle);
 }

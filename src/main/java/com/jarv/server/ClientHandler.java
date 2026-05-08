@@ -62,6 +62,7 @@ public class ClientHandler implements Runnable {
             case INSERT_BICYCLE:
             case UPDATE_BICYCLE:
             case DELETE_BICYCLE:
+            case FORCE_DELETE_BICYCLE:
                 response = bicycleHandler.handle(request);
                 break;
             // Customer cases

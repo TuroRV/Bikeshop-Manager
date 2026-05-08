@@ -44,8 +44,13 @@ public class BicycleServiceImpl implements BicycleService {
     }
 
     @Override
-    public void delete(Bicycle bicycle) {
-        bicycleDAO.delete(bicycle);
+    public boolean delete(Bicycle bicycle) {
+        return bicycleDAO.delete(bicycle);
+    }
+
+    @Override
+    public boolean forceDelete(Bicycle bicycle) {
+        return bicycleDAO.forceDelete(bicycle);
     }
 
     @Override

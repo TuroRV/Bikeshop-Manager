@@ -78,22 +78,6 @@ public class WorkOrderDAOImpl implements WorkOrderDAO {
     public void update(WorkOrder workOrder) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             session.beginTransaction();
-            //TODO: Eliminar este bloque temporal usado para depurar un error
-           /* WorkOrder existing = session.createQuery(
-                            "SELECT wo FROM WorkOrder wo LEFT JOIN FETCH wo.lines WHERE wo.id = :id",
-                            WorkOrder.class)
-                    .setParameter("id", workOrder.getId())
-                    .uniqueResult();
-            if (existing != null) {
-                existing.setBicycle(workOrder.getBicycle());
-                existing.setCustomer(workOrder.getCustomer());
-                existing.setEstimatedDate(workOrder.getEstimatedDate());
-                existing.setEstimatedTime(workOrder.getEstimatedTime());
-                existing.setComments(workOrder.getComments());
-                existing.setStatus(workOrder.getStatus());
-                existing.setTotalPrice(workOrder.getTotalPrice());
-                session.flush();
-            }*/
             session.merge(workOrder);
             session.getTransaction().commit();
         } catch (Exception e) {
@@ -112,6 +96,18 @@ public class WorkOrderDAOImpl implements WorkOrderDAO {
             System.out.println("Error al eliminar la workOrder en base de datos");
             e.printStackTrace();
         }
-
+    }
+    @Override
+    public void detachBicycle(Bicycle bicycle) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            session.createMutationQuery("UPDATE WorkOrder w SET w.bicycle = null WHERE w.bicycle = :bicycle")
+                    .setParameter("bicycle", bicycle)
+                    .executeUpdate();
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al desvincular bicicleta de encargos");
+            e.printStackTrace();
+        }
     }
 }

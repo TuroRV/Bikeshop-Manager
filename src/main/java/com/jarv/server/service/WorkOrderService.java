@@ -25,6 +25,8 @@ public interface WorkOrderService {
 
     void delete(WorkOrder workOrder);
 
+    void detachBicycle(Bicycle bicycle);
+
     void addLine(WorkOrder workOrder, WorkOrderLine workOrderLine);
 
     void removeLine(WorkOrder workOrder, WorkOrderLine workOrderLine);

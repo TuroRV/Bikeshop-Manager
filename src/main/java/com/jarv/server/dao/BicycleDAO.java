@@ -20,7 +20,9 @@ public interface BicycleDAO {
 
     void update(Bicycle bicycle);
 
-    void delete(Bicycle bicycle);
+    boolean delete(Bicycle bicycle);
+
+    boolean forceDelete(Bicycle bicycle);
 
     void deleteByCustomer(Customer customer);
 }

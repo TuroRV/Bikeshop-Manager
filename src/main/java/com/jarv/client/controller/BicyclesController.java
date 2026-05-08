@@ -52,6 +52,8 @@ public class BicyclesController implements Initializable {
     public Button editBicycleButton;
     @FXML
     public Button deleteBicycleButton;
+    @FXML
+    public Button forceDeleteBicycleButton;
 
     private PauseTransition debounce = new PauseTransition(Duration.millis(400));
 
@@ -88,12 +90,32 @@ public class BicyclesController implements Initializable {
         }
     }
 
+    public void handleForceDeleteBicycle(ActionEvent actionEvent) {
+        Bicycle selectedItem = bicycleTable.getSelectionModel().getSelectedItem();
+        if (selectedItem != null) {
+            boolean confirmed = AlertManager.showConfirmation("Eliminado Total de Bicicleta", "¿Está seguro?", "Se eliminará la bicicleta " + selectedItem.getBrand() + " " + selectedItem.getModel() + " permanentemente y se perderá de todos los encargos");
+            if (confirmed) {
+                Request request = new Request(Operation.FORCE_DELETE_BICYCLE, selectedItem);
+                Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+
+                if (response != null && response.isSuccess()) {
+                    AlertManager.showInfo("Éxito", "Bicicleta eliminada", "Se ha eliminado la bicicleta correctamente");
+                    performSearch();
+                } else {
+                    AlertManager.showError("Error", "Error al eliminar", "No se pudo eliminar la bicicleta");
+                }
+            }
+        }
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
             deleteBicycleButton.setDisable(true);
             deleteBicycleButton.setManaged(false);
             deleteBicycleButton.setVisible(false);
+            forceDeleteBicycleButton.setVisible(false);
+            forceDeleteBicycleButton.setManaged(false);
         }
 
         newBicycleButton.setDisable(true);
@@ -125,6 +147,8 @@ public class BicyclesController implements Initializable {
             viewDetailButton.setDisable(!selected);
             editBicycleButton.setDisable(!selected);
             deleteBicycleButton.setDisable(!selected);
+            forceDeleteBicycleButton.setDisable(!selected);
+
         });
 
         bicycleTable.setOnMouseClicked(event -> {
@@ -174,4 +198,6 @@ public class BicyclesController implements Initializable {
             bicycleTable.setItems(FXCollections.emptyObservableList());
         }
     }
+
+
 }

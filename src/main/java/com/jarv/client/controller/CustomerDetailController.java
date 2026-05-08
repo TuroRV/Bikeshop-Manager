@@ -78,6 +78,8 @@ public class CustomerDetailController implements Initializable {
     public Button viewWorkOrderButton;
     @FXML
     public Button filterByBicycleButton;
+    @FXML
+    public Button forceDeleteBicycleButton;
 
 
     private Customer customer;
@@ -89,6 +91,8 @@ public class CustomerDetailController implements Initializable {
             deleteButton.setManaged(false);
             deleteBicycleButton.setVisible(false);
             deleteBicycleButton.setManaged(false);
+            forceDeleteBicycleButton.setVisible(false);
+            forceDeleteBicycleButton.setManaged(false);
         }
 
         customer = AppShell.getInstance().getSelectedCustomer();
@@ -111,6 +115,7 @@ public class CustomerDetailController implements Initializable {
             viewBicycleDetailButton.setDisable(!selected);
             editBicycleButton.setDisable(!selected);
             deleteBicycleButton.setDisable(!selected);
+            forceDeleteBicycleButton.setDisable(!selected);
         });
 
         bicycleTable.setOnMouseClicked(event -> {
@@ -272,6 +277,26 @@ public class CustomerDetailController implements Initializable {
     }
 
     @FXML
+    public void handleForceDeleteBicycle(ActionEvent actionEvent) {
+        Bicycle selected = bicycleTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            boolean confirmed = AlertManager.showConfirmation("Eliminado Total de Bicicleta",
+                    "¿Está seguro?",
+                    "Se eliminará la bicicleta " + selected.getBrand() + " " + selected.getModel() + " permanentemente, y se perderá su información de todos los encargos.");
+            if (confirmed) {
+                Request request = new Request(Operation.FORCE_DELETE_BICYCLE, selected);
+                Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+                if (response != null && response.isSuccess()) {
+                    AlertManager.showInfo("Éxito", "Bicicleta eliminada", "La bicicleta ha sido eliminada correctamente.");
+                    loadBicycles();
+                } else {
+                    AlertManager.showError("Error", "Error al eliminar", "No se pudo eliminar la bicicleta.");
+                }
+            }
+        }
+    }
+
+    @FXML
     public void handleNewWorkOrder(ActionEvent actionEvent) {
         AppShell.getInstance().setSelectedCustomer(customer);
         AppShell.getInstance().loadContent(View.WORKORDER_FORM);
@@ -312,4 +337,6 @@ public class CustomerDetailController implements Initializable {
         AppShell.getInstance().setSelectedCustomer(customer);
         AppShell.getInstance().loadContent(View.CUSTOMER_WORKORDERS);
     }
+
+
 }
