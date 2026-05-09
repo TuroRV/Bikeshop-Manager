@@ -28,6 +28,7 @@
                                 styleClass="btn-secondary"/>
                         <Button text="+ Añadir Prestación" onAction="#handleAddLabor"
                                 styleClass="btn-primary"/>
+                        <Button fx:id="deleteWorkOrderButton" text="✕ Borrar Encargo" onAction="#handleDeleteWorkOrder" styleClass="btn-danger"/>
                     </HBox>
                     <VBox fx:id="linesContainer" spacing="8"/>
                 </VBox>

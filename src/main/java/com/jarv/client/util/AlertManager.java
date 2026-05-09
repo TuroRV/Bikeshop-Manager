@@ -10,6 +10,9 @@ public class AlertManager {
         DialogPane dialogPane = alert.getDialogPane();
         dialogPane.getStylesheets().add(AlertManager.class.getResource("/styles/global.css").toExternalForm());
         dialogPane.getStyleClass().add("card");
+        dialogPane.setMinWidth(640);
+        dialogPane.setMinHeight(200);
+        alert.setResizable(true);
     }
 
     public static boolean showConfirmation(String title, String header, String message) {

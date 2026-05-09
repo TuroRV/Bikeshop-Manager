@@ -46,6 +46,8 @@ public class WorkOrderDetailController implements Initializable {
     public Label totalPriceLabel;
     @FXML
     public VBox linesContainer;
+    @FXML
+    public Button deleteWorkOrderButton;
 
     private WorkOrder workOrder;
 
@@ -135,6 +137,12 @@ public class WorkOrderDetailController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)){
+            deleteWorkOrderButton.setVisible(false);
+            deleteWorkOrderButton.setDisable(true);
+            deleteWorkOrderButton.setManaged(false);
+        }
 
         workOrder = AppShell.getInstance().getSelectedWorkOrder();
 
@@ -334,6 +342,19 @@ public class WorkOrderDetailController implements Initializable {
                         .ifPresent(bicycleCombo::setValue);
             } else {
                 bicycleCombo.getSelectionModel().select(0);
+            }
+        }
+    }
+
+    public void handleDeleteWorkOrder(ActionEvent actionEvent) {
+        if (AlertManager.showConfirmation("Confirmar borrado", "Borrar Encargo", "¿Deseas borrar este encargo? La acción no se puede deshacer")) {
+            Request request = new Request(Operation.DELETE_WORKORDER, workOrder);
+            Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+            if (response != null && response.isSuccess()) {
+                AlertManager.showInfo("Éxito", "Borrado", "El encargo se ha borrado correctamente");
+                AppShell.getInstance().goBack();
+            } else {
+                AlertManager.showError("Error", "Error al borrar", "No se pudo borrar el encargo");
             }
         }
     }
