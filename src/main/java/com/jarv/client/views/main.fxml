@@ -12,31 +12,31 @@
     <left>
         <VBox styleClass="sidebar" BorderPane.alignment="CENTER" prefHeight="800">
             <children>
-                <Button fx:id="calendarioButton" onAction="#handleCalendar" text="Calendario" styleClass="btn-sidebar"
+                <Button fx:id="calendarButton" onAction="#handleCalendar" text="Calendario" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS" maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-calendar-alt" iconSize="32" iconColor="#374151"/>
                     </graphic>
                 </Button>
-                <Button fx:id="encargosButton" onAction="#handleWorkorders" text="Encargos" styleClass="btn-sidebar"
+                <Button fx:id="workordersButton" onAction="#handleWorkorders" text="Encargos" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS" maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-clipboard-list" iconSize="32" iconColor="#374151"/>
                     </graphic>
                 </Button>
-                <Button fx:id="clientesButton" onAction="#handleCustomers" text="Clientes" styleClass="btn-sidebar"
+                <Button fx:id="customersButton" onAction="#handleCustomers" text="Clientes" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS" maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-users" iconSize="32" iconColor="#374151"/>
                     </graphic>
                 </Button>
-                <Button fx:id="bicicletasButton" onAction="#handleBicycles" text="Bicicletas" styleClass="btn-sidebar"
+                <Button fx:id="bicyclesButton" onAction="#handleBicycles" text="Bicicletas" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS" maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-bicycle" iconSize="32" iconColor="#374151"/>
                     </graphic>
                 </Button>
-                <Button fx:id="piezasButton" onAction="#handlePieces" text="Piezas" styleClass="btn-sidebar"
+                <Button fx:id="piecesButton" onAction="#handlePieces" text="Piezas" styleClass="btn-sidebar"
                         VBox.vgrow="ALWAYS" maxHeight="Infinity" mnemonicParsing="false" graphicTextGap="12">
                     <graphic>
                         <FontIcon iconLiteral="fas-cogs" iconSize="32" iconColor="#374151"/>
@@ -68,8 +68,10 @@
                 </ImageView>
                 <Label text="Bikeshop Manager" styleClass="label-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label text="Usuario: " styleClass="label-banner"/>
-                <Label fx:id="loggedUserLabel" text="(nombre usuario logueado)" styleClass="label-banner"/>
+                <HBox spacing="8" alignment="CENTER">
+                    <FontIcon iconLiteral="fas-user-circle" iconSize="20" iconColor="#374151"/>
+                    <Label fx:id="loggedUserLabel" styleClass="label-subtitle"/>
+                </HBox>
                 <Button fx:id="profileButton" onAction="#handleProfile" mnemonicParsing="false" text="Ver Perfil"
                         styleClass="btn-banner-secondary"/>
                 <Button fx:id="logoutButton" onAction="#handleLogout" mnemonicParsing="false" text="Cerrar Sesión"

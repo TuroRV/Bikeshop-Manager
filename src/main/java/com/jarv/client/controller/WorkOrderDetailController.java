@@ -146,18 +146,9 @@ public class WorkOrderDetailController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-
-
-        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
-            deleteWorkOrderButton.setVisible(false);
-            deleteWorkOrderButton.setDisable(true);
-            deleteWorkOrderButton.setManaged(false);
-        }
-
         workOrder = AppShell.getInstance().getSelectedWorkOrder();
 
         System.out.println("Status al cargar: " + workOrder.getStatus());
-
 
         updateStatusUI();
 
@@ -396,6 +387,13 @@ public class WorkOrderDetailController implements Initializable {
         statusLabel.setText(status.getDisplayName());
 
         boolean isFinished = status == Status.FINISHED;
+        boolean isAdmin = AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN);
+
+        if (!isAdmin && status != Status.CREATED) {
+            deleteWorkOrderButton.setVisible(false);
+            deleteWorkOrderButton.setDisable(true);
+            deleteWorkOrderButton.setManaged(false);
+        }
 
         estimatedDatePicker.setDisable(isFinished);
         commentsField.setEditable(!isFinished);

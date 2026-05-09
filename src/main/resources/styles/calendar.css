@@ -71,3 +71,13 @@
     -fx-border-color: #9b2226;
     -fx-background-color: -fx-surface;
 }
+
+.calendar-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.calendar-scroll > .viewport {
+    -fx-background-color: transparent;
+}

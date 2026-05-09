@@ -10,6 +10,7 @@ import com.jarv.protocol.Response;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
@@ -54,14 +55,27 @@ public class CalendarController implements Initializable {
             if (isToday) header.getStyleClass().add("today");
             header.setMaxWidth(Double.MAX_VALUE);
             GridPane.setFillWidth(header, true);
-            calendarGrid.add(header, i, 0);
 
             VBox column = new VBox();
             column.getStyleClass().add("calendar-day-column");
             column.setMaxHeight(Double.MAX_VALUE);
             GridPane.setFillWidth(column, true);
             GridPane.setVgrow(column, javafx.scene.layout.Priority.ALWAYS);
-            calendarGrid.add(column, i, 1);
+
+            ScrollPane scrollPane = new ScrollPane(column);
+            scrollPane.setFitToWidth(true);
+            scrollPane.setFitToHeight(true);
+            scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            scrollPane.getStyleClass().add("calendar-scroll");
+            scrollPane.setMaxHeight(Double.MAX_VALUE);
+            scrollPane.setMinHeight(400);
+            GridPane.setFillWidth(scrollPane, true);
+            GridPane.setFillHeight(scrollPane, true);
+            GridPane.setVgrow(scrollPane, javafx.scene.layout.Priority.ALWAYS);
+
+            calendarGrid.add(header, i, 0);
+            calendarGrid.add(scrollPane, i, 1);
 
             loadWorkOrdersForDay(day, column);
         }

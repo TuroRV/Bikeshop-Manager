@@ -1,8 +1,8 @@
 .root {
     -fx-font-family: "Segoe UI";
 
-    -fx-primary: #4f6ef7;
-    -fx-primary-dark: #3b5bd6;
+    -fx-primary: #3d5a80;
+    -fx-primary-dark: #2e4a6e;
 
     -fx-background: #eff1f5;
     -fx-surface: #ffffff;
@@ -20,16 +20,16 @@
     -fx-border: #e5e7eb;
     -fx-border-dark: #e5e7eb;
 
-    -fx-error: #ef4444;
-    -fx-error-dark: #dc2626;
-    -fx-success: #22c55e;
+    -fx-error: #e05252;
+    -fx-error-dark: #c94040;
+    -fx-success: #3daa6e;
 }
 
-/* ── Botones generales ── */
 .btn-primary {
     -fx-background-color: -fx-primary;
     -fx-text-fill: white;
     -fx-font-size: 13px;
+    -fx-font-weight: bold;
     -fx-background-radius: 6;
     -fx-padding: 8 16 8 16;
     -fx-cursor: hand;
@@ -54,16 +54,17 @@
     -fx-background-color: transparent;
     -fx-text-fill: -fx-text-primary;
     -fx-font-size: 13px;
+    -fx-font-weight: bold;
     -fx-background-radius: 6;
-    -fx-border-color: -fx-border;
+    -fx-border-color: #c4c9d4;
     -fx-border-radius: 6;
     -fx-padding: 8 14 8 14;
     -fx-cursor: hand;
 }
 
 .btn-secondary:hover {
-    -fx-background-color: -fx-border;
-    -fx-border-color: -fx-text-secondary;
+    -fx-background-color: #e8eaf0;
+    -fx-border-color: #9ca3af;
 }
 
 .btn-secondary:pressed {
@@ -78,22 +79,27 @@
 }
 
 .btn-danger {
-    -fx-background-color: -fx-error;
-    -fx-text-fill: white;
+    -fx-background-color: transparent;
+    -fx-text-fill: #e05252;
     -fx-font-size: 13px;
+    -fx-font-weight: bold;
     -fx-background-radius: 6;
+    -fx-border-color: #e05252;
+    -fx-border-radius: 6;
     -fx-padding: 8 14 8 14;
     -fx-cursor: hand;
 }
 
 .btn-danger:hover {
-    -fx-background-color: -fx-error-dark;
+    -fx-background-color: #e05252;
+    -fx-text-fill: white;
+    -fx-border-color: #e05252;
 }
 
 .btn-danger:pressed {
-    -fx-background-color: -fx-error-dark;
-    -fx-scale-x: 0.98;
-    -fx-scale-y: 0.98;
+    -fx-background-color: #c94040;
+    -fx-text-fill: white;
+    -fx-border-color: #c94040;
 }
 
 .btn-danger:disabled {
@@ -101,22 +107,21 @@
     -fx-cursor: default;
 }
 
-/* ── Botones banner ── */
 .btn-banner-secondary {
     -fx-background-color: transparent;
-    -fx-text-fill: -fx-text-secondary;
+    -fx-text-fill: -fx-text-primary;
     -fx-font-size: 13px;
-    -fx-border-color: -fx-border;
+    -fx-font-weight: bold;
+    -fx-border-color: #c4c9d4;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
-    -fx-padding: 6 14 6 14;
+    -fx-padding: 8 14 8 14;
     -fx-cursor: hand;
 }
 
 .btn-banner-secondary:hover {
-    -fx-background-color: -fx-border;
-    -fx-text-fill: -fx-text-primary;
-    -fx-border-color: -fx-border;
+    -fx-background-color: #e8eaf0;
+    -fx-border-color: #9ca3af;
 }
 
 .btn-banner-secondary:pressed {
@@ -125,28 +130,28 @@
 
 .btn-banner-danger {
     -fx-background-color: transparent;
-    -fx-text-fill: -fx-text-secondary;
+    -fx-text-fill: #e05252;
     -fx-font-size: 13px;
-    -fx-border-color: -fx-border;
+    -fx-font-weight: bold;
+    -fx-border-color: #e05252;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
-    -fx-padding: 6 14 6 14;
+    -fx-padding: 8 14 8 14;
     -fx-cursor: hand;
 }
 
 .btn-banner-danger:hover {
-    -fx-background-color: -fx-error;
+    -fx-background-color: #e05252;
     -fx-text-fill: white;
-    -fx-border-color: -fx-error;
+    -fx-border-color: #e05252;
 }
 
 .btn-banner-danger:pressed {
-    -fx-background-color: -fx-error-dark;
+    -fx-background-color: #c94040;
     -fx-text-fill: white;
-    -fx-border-color: -fx-error-dark;
+    -fx-border-color: #c94040;
 }
 
-/* ── Sidebar ── */
 .sidebar {
     -fx-background-color: #ffffff;
     -fx-border-color: transparent;
@@ -184,6 +189,24 @@
     -fx-border-width: 0 0 0 3;
 }
 
+.btn-sidebar-active {
+    -fx-background-color: rgba(61, 90, 128, 0.08);
+    -fx-text-fill: -fx-primary;
+    -fx-border-color: -fx-primary;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-insets: 0;
+    -fx-background-insets: 0 0 0 3;
+}
+
+.btn-sidebar-active:hover {
+    -fx-background-color: rgba(61, 90, 128, 0.12);
+    -fx-text-fill: -fx-primary;
+    -fx-border-color: -fx-primary;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-insets: 0;
+    -fx-background-insets: 0 0 0 3;
+}
+
 .sidebar-divider {
     -fx-background-color: -fx-border;
     -fx-pref-height: 1;
@@ -192,7 +215,6 @@
     -fx-pref-width: 220;
 }
 
-/* ── Banner superior ── */
 .top-banner {
     -fx-background-color: #ffffff;
     -fx-border-color: transparent;
@@ -208,7 +230,6 @@
     -fx-font-weight: bold;
 }
 
-/* ── Campos de texto ── */
 .text-field, .password-field, .text-area, .combo-box {
     -fx-font-size: 13px;
     -fx-background-radius: 6;
@@ -226,7 +247,6 @@
     -fx-cursor: hand;
 }
 
-/* ── Labels ── */
 .label-title {
     -fx-font-size: 20px;
     -fx-font-weight: bold;
@@ -269,13 +289,12 @@
     -fx-text-fill: -fx-text-secondary;
 }
 
-/* ── Tablas ── */
 .table-view {
     -fx-background-color: -fx-surface;
     -fx-border-color: -fx-border;
-    -fx-border-radius: 6;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
 }
-
 .table-view .column-header {
     -fx-background-color: #e8eaf0;
     -fx-font-size: 13px;
@@ -284,6 +303,7 @@
 
 .table-view .column-header-background {
     -fx-background-color: #e8eaf0;
+    -fx-background-radius: 6 6 0 0;
 }
 
 .table-row-cell {
@@ -311,7 +331,15 @@
     -fx-border-color: transparent;
 }
 
-/* ── Card ── */
+.table-view .corner {
+    -fx-background-color: #e8eaf0;
+    -fx-background-radius: 0 6 0 0;
+}
+
+.table-view .virtual-flow {
+    -fx-background-radius: 0 0 6 6;
+}
+
 .card {
     -fx-background-color: -fx-surface;
     -fx-background-radius: 8;
@@ -321,7 +349,6 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 1);
 }
 
-/* ── Contenido ── */
 .content-scroll {
     -fx-background-color: -fx-background;
     -fx-border-color: transparent;
@@ -337,7 +364,6 @@
     -fx-alignment: TOP_CENTER;
 }
 
-/* ── Alertas ── */
 .dialog-pane {
     -fx-background-color: -fx-surface;
     -fx-border-color: -fx-border;

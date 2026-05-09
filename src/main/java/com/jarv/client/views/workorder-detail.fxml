@@ -18,7 +18,7 @@
 
             <HBox spacing="16" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
 
-                <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
                     <HBox alignment="CENTER_LEFT" spacing="8">
                         <Label text="Piezas / Prestaciones" styleClass="label-subtitle"/>
                         <Region HBox.hgrow="ALWAYS"/>
@@ -72,7 +72,7 @@
                     <VBox spacing="4">
                         <Label text="Comentarios" styleClass="label-field"/>
                         <TextArea fx:id="commentsField" promptText="Comentarios..."
-                                  prefRowCount="4" wrapText="true"/>
+                                  prefRowCount="11" wrapText="true"/>
                     </VBox>
 
                     <Region VBox.vgrow="ALWAYS"/>
