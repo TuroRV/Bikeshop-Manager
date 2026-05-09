@@ -48,7 +48,7 @@ public class WorkOrderHandler implements Handler {
             case INSERT_WORKORDER:
                 WorkOrder newWorkOrder = (WorkOrder) request.getData();
                 workOrderService.insert(newWorkOrder);
-                response = new Response(true, null, null);
+                response = new Response(true, newWorkOrder, null);
                 break;
             case UPDATE_WORKORDER:
                 WorkOrder updatedWorkOrder = (WorkOrder) request.getData();

@@ -14,23 +14,39 @@
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <Button text="← Volver" onAction="#handleBack" styleClass="btn-secondary"/>
                 <Label fx:id="titleLabel" styleClass="label-title"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <ComboBox fx:id="statusCombo" prefWidth="160"/>
             </HBox>
 
-            <HBox spacing="16" alignment="TOP_LEFT">
+            <HBox spacing="16" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
 
                 <VBox spacing="12" HBox.hgrow="ALWAYS">
                     <HBox alignment="CENTER_LEFT" spacing="8">
                         <Label text="Piezas / Prestaciones" styleClass="label-subtitle"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="+ Añadir Pieza" onAction="#handleAddPiece"
+                        <Button fx:id="addPieceButton" text="+ Añadir Pieza" onAction="#handleAddPiece"
                                 styleClass="btn-secondary"/>
-                        <Button text="+ Añadir Prestación" onAction="#handleAddLabor"
+                        <Button fx:id="addLaborButton" text="+ Añadir Prestación" onAction="#handleAddLabor"
                                 styleClass="btn-primary"/>
                         <Button fx:id="deleteWorkOrderButton" text="✕ Borrar Encargo" onAction="#handleDeleteWorkOrder" styleClass="btn-danger"/>
                     </HBox>
-                    <VBox fx:id="linesContainer" spacing="8"/>
+                    <VBox fx:id="linesContainer" spacing="8" VBox.vgrow="ALWAYS"/>
+
+                    <HBox styleClass="card" spacing="48" alignment="CENTER_LEFT">
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label text="Tiempo total" styleClass="label-subtitle"/>
+                            <Label fx:id="totalTimeLabel" styleClass="label-title"/>
+                        </VBox>
+                        <Separator orientation="VERTICAL"/>
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label text="Precio Total" styleClass="label-subtitle"/>
+                            <Label fx:id="totalPriceLabel" styleClass="label-title"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox spacing="12" alignment="CENTER">
+                            <Label text="Estado:" styleClass="label-title"/>
+                            <Label fx:id="statusLabel" styleClass="label-title"/>
+                            <Button fx:id="advanceStatusButton" onAction="#handleAdvanceStatus" styleClass="btn-primary"/>
+                        </HBox>
+                    </HBox>
                 </VBox>
 
                 <VBox styleClass="card" spacing="12" prefWidth="260" minWidth="260">
@@ -44,7 +60,7 @@
                     <VBox spacing="4">
                         <Label text="Bicicleta" styleClass="label-field"/>
                         <ComboBox fx:id="bicycleCombo" maxWidth="Infinity"/>
-                        <Button text="+ Nueva Bicicleta" onAction="#handleNewBicycle"
+                        <Button fx:id="newBicycleButton" text="+ Nueva Bicicleta" onAction="#handleNewBicycle"
                                 styleClass="btn-secondary" maxWidth="Infinity"/>
                     </VBox>
 
@@ -59,22 +75,13 @@
                                   prefRowCount="4" wrapText="true"/>
                     </VBox>
 
+                    <Region VBox.vgrow="ALWAYS"/>
+
                     <Button fx:id="saveDataButton" text="Guardar Cambios"
                             onAction="#handleSaveData" styleClass="btn-primary"
                             maxWidth="Infinity" disable="true"/>
                 </VBox>
 
-            </HBox>
-
-            <HBox styleClass="card" spacing="48" alignment="CENTER_LEFT">
-                <VBox spacing="4">
-                    <Label text="Tiempo total" styleClass="label-field"/>
-                    <Label fx:id="totalTimeLabel" styleClass="label-value"/>
-                </VBox>
-                <VBox spacing="4">
-                    <Label text="Precio Total" styleClass="label-field"/>
-                    <Label fx:id="totalPriceLabel" styleClass="label-value"/>
-                </VBox>
             </HBox>
 
         </VBox>

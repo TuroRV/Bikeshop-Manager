@@ -13,40 +13,61 @@
 
 .calendar-day-header {
     -fx-background-color: -fx-surface;
-    -fx-border-color: -fx-border;
+    -fx-border-color: transparent;
     -fx-border-radius: 6 6 0 0;
     -fx-background-radius: 6 6 0 0;
     -fx-padding: 10 12 10 12;
     -fx-font-weight: bold;
     -fx-font-size: 13px;
     -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 1);
 }
 
 .calendar-day-header.today {
-    -fx-background-color: -fx-primary;
-    -fx-text-fill: white;
+    -fx-background-color: rgba(79, 110, 247, 0.12);
+    -fx-text-fill: -fx-primary;
+    -fx-border-color: -fx-primary -fx-border -fx-border -fx-border;
+    -fx-border-width: 3 1 1 1;
 }
 
 .calendar-day-column {
     -fx-background-color: -fx-surface;
-    -fx-border-color: -fx-border;
+    -fx-border-color: transparent;
     -fx-border-radius: 0 0 6 6;
-    -fx-background-radius: 0 0 6 6;
+    -fx-background-radius: 6;
     -fx-padding: 8;
     -fx-spacing: 6;
-}
-
-.calendar-card {
-    -fx-background-color: -fx-background;
-    -fx-border-color: -fx-primary;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-    -fx-border-width: 0 0 0 3;
-    -fx-padding: 8 10 8 10;
-    -fx-cursor: hand;
-    -fx-spacing: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 1);
 }
 
 .calendar-card:hover {
-    -fx-background-color: -fx-border;
+    -fx-background-color: -fx-background;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0, 0, 2);
+}
+
+.calendar-card {
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-primary;
+    -fx-background-radius: 6;
+    -fx-border-radius: 0;
+    -fx-border-width: 1 1 1 4;
+    -fx-padding: 8 10 8 14;
+    -fx-cursor: hand;
+    -fx-spacing: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 1);
+}
+
+.calendar-card-green {
+    -fx-border-color: #2d6a4f;
+    -fx-background-color: -fx-surface;
+}
+
+.calendar-card-orange {
+    -fx-border-color: #e07b39;
+    -fx-background-color: -fx-surface;
+}
+
+.calendar-card-red {
+    -fx-border-color: #9b2226;
+    -fx-background-color: -fx-surface;
 }

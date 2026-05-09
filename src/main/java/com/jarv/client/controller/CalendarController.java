@@ -2,6 +2,7 @@ package com.jarv.client.controller;
 
 import com.jarv.client.AppShell;
 import com.jarv.client.View;
+import com.jarv.domain.Status;
 import com.jarv.domain.WorkOrder;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
@@ -97,7 +98,24 @@ public class CalendarController implements Initializable {
         Label timeLabel = new Label(time);
         timeLabel.getStyleClass().add("label-muted");
 
-        card.getChildren().addAll(customerLabel, bicycleLabel, timeLabel);
+        Label statusLabel = new Label(workOrder.getStatus().getDisplayName());
+        statusLabel.getStyleClass().add("label-muted");
+        card.getChildren().addAll(customerLabel, bicycleLabel, timeLabel, statusLabel);
+
+        card.setOnMouseClicked(e -> {
+            AppShell.getInstance().setSelectedWorkOrder(workOrder);
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+        });
+
+        LocalDate today = LocalDate.now();
+        LocalDate estimated = workOrder.getEstimatedDate();
+        if (workOrder.getStatus() == Status.FINISHED) {
+            card.getStyleClass().add("calendar-card-green");
+        } else if (estimated.isBefore(today)) {
+            card.getStyleClass().add("calendar-card-red");
+        } else if (estimated.isEqual(today)) {
+            card.getStyleClass().add("calendar-card-orange");
+        }
 
         card.setOnMouseClicked(e -> {
             AppShell.getInstance().setSelectedWorkOrder(workOrder);

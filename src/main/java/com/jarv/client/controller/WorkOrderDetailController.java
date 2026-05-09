@@ -29,8 +29,6 @@ public class WorkOrderDetailController implements Initializable {
     @FXML
     public Label titleLabel;
     @FXML
-    public ComboBox<Status> statusCombo;
-    @FXML
     public Label customerLabel;
     @FXML
     public ComboBox<Bicycle> bicycleCombo;
@@ -48,6 +46,16 @@ public class WorkOrderDetailController implements Initializable {
     public VBox linesContainer;
     @FXML
     public Button deleteWorkOrderButton;
+    @FXML
+    public Label statusLabel;
+    @FXML
+    public Button advanceStatusButton;
+    @FXML
+    public Button addPieceButton;
+    @FXML
+    public Button addLaborButton;
+    @FXML
+    public Button newBicycleButton;
 
     private WorkOrder workOrder;
 
@@ -138,7 +146,9 @@ public class WorkOrderDetailController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)){
+
+
+        if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
             deleteWorkOrderButton.setVisible(false);
             deleteWorkOrderButton.setDisable(true);
             deleteWorkOrderButton.setManaged(false);
@@ -146,16 +156,25 @@ public class WorkOrderDetailController implements Initializable {
 
         workOrder = AppShell.getInstance().getSelectedWorkOrder();
 
-        estimatedDatePicker.valueProperty().addListener((obs, oldVal, newVal) -> saveDataButton.setDisable(false));
-        commentsField.textProperty().addListener((obs, oldVal, newVal) -> saveDataButton.setDisable(false));
-        bicycleCombo.valueProperty().addListener((obs, oldVal, newVal) -> saveDataButton.setDisable(false));
+        System.out.println("Status al cargar: " + workOrder.getStatus());
+
+
+        updateStatusUI();
+
+        estimatedDatePicker.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (workOrder.getStatus() != Status.FINISHED) saveDataButton.setDisable(false);
+        });
+        commentsField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (workOrder.getStatus() != Status.FINISHED) saveDataButton.setDisable(false);
+        });
+        bicycleCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (workOrder.getStatus() != Status.FINISHED) saveDataButton.setDisable(false);
+        });
 
         titleLabel.setText("Encargo #" + workOrder.getId());
         customerLabel.setText(workOrder.getCustomer().getName() + " " + workOrder.getCustomer().getFirstSurname());
         estimatedDatePicker.setValue(workOrder.getEstimatedDate());
         commentsField.setText(workOrder.getComments());
-        statusCombo.getItems().addAll(Status.values());
-        statusCombo.setValue(workOrder.getStatus());
 
         bicycleCombo.setCellFactory(lv -> new ListCell<>() {
             @Override
@@ -174,19 +193,6 @@ public class WorkOrderDetailController implements Initializable {
                 setText(empty ? null : bicycle == null ? "Sin bicicleta" :
                         bicycle.getId() == null ? "Sin bicicleta" :
                                 bicycle.getBrand() + " " + bicycle.getModel());
-            }
-        });
-
-        statusCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null && oldVal != null && !newVal.equals(oldVal)) {
-                Request request = new Request(Operation.CHANGE_STATUS, new Object[]{workOrder, newVal});
-                Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
-                if (response != null && response.isSuccess()) {
-                    workOrder.setStatus(newVal);
-                } else {
-                    statusCombo.setValue(oldVal);
-                    AlertManager.showError("Error", "Error al cambiar estado", "No se pudo cambiar el estado del encargo.");
-                }
             }
         });
 
@@ -217,7 +223,7 @@ public class WorkOrderDetailController implements Initializable {
 
             workOrder.setTotalPrice(total);
             workOrder.setEstimatedTime(time);
-            
+
             totalPriceLabel.setText(total + " €");
             totalTimeLabel.setText(time + " min");
         }
@@ -270,6 +276,7 @@ public class WorkOrderDetailController implements Initializable {
                 loadLines();
             }
 
+
         });
 
         Button btnPlus = new Button("+");
@@ -301,6 +308,11 @@ public class WorkOrderDetailController implements Initializable {
         card.getChildren().addAll(typeLabel, nameLabel, priceLabel,
                 btnMinus, quantityLabel, btnPlus, timeLabel, subtotalLabel, btnDelete);
 
+        if (workOrder.getStatus() == Status.FINISHED) {
+            btnMinus.setDisable(true);
+            btnPlus.setDisable(true);
+            btnDelete.setDisable(true);
+        }
         return card;
     }
 
@@ -355,6 +367,58 @@ public class WorkOrderDetailController implements Initializable {
                 AppShell.getInstance().goBack();
             } else {
                 AlertManager.showError("Error", "Error al borrar", "No se pudo borrar el encargo");
+            }
+        }
+    }
+
+
+    public void handleAdvanceStatus(ActionEvent actionEvent) {
+        Status nextStatus = workOrder.getStatus() == Status.CREATED ? Status.IN_REPAIR : Status.FINISHED;
+        String message = nextStatus == Status.IN_REPAIR
+                ? "El encargo pasará a estado 'En reparación'. Esta acción no se puede deshacer."
+                : "El encargo pasará a estado 'Terminado' y quedará bloqueado. Esta acción no se puede deshacer.";
+
+        if (!AlertManager.showConfirmation("Cambiar estado", "¿Está seguro?", message)) return;
+
+        Request request = new Request(Operation.CHANGE_STATUS, new Object[]{workOrder, nextStatus});
+        Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+        if (response != null && response.isSuccess()) {
+            workOrder.setStatus(nextStatus);
+            updateStatusUI();
+            loadLines();
+        } else {
+            AlertManager.showError("Error", "Error al cambiar estado", "No se pudo cambiar el estado del encargo.");
+        }
+    }
+
+    private void updateStatusUI() {
+        Status status = workOrder.getStatus();
+        statusLabel.setText(status.getDisplayName());
+
+        boolean isFinished = status == Status.FINISHED;
+
+        estimatedDatePicker.setDisable(isFinished);
+        commentsField.setEditable(!isFinished);
+        bicycleCombo.setDisable(isFinished);
+        saveDataButton.setDisable(true);
+        newBicycleButton.setDisable(isFinished);
+        addPieceButton.setDisable(isFinished);
+        addLaborButton.setDisable(isFinished);
+
+        switch (status) {
+            case CREATED -> {
+                advanceStatusButton.setText("Poner en reparación");
+                advanceStatusButton.setVisible(true);
+                advanceStatusButton.setManaged(true);
+            }
+            case IN_REPAIR -> {
+                advanceStatusButton.setText("Terminar encargo");
+                advanceStatusButton.setVisible(true);
+                advanceStatusButton.setManaged(true);
+            }
+            case FINISHED -> {
+                advanceStatusButton.setVisible(false);
+                advanceStatusButton.setManaged(false);
             }
         }
     }

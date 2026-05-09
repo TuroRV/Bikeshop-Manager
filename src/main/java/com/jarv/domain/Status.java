@@ -3,8 +3,7 @@ package com.jarv.domain;
 public enum Status {
     CREATED("Creado"),
     IN_REPAIR("En reparación"),
-    READY("Listo"),
-    DELIVERED("Entregado");
+    FINISHED("Terminado");
 
     private final String displayName;
 

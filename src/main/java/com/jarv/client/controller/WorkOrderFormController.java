@@ -14,6 +14,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -63,7 +64,8 @@ public class WorkOrderFormController implements Initializable {
         Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
 
         if (response != null && response.isSuccess()) {
-            AppShell.getInstance().loadContent(View.CUSTOMER_DETAIL);
+            AppShell.getInstance().setSelectedWorkOrder((WorkOrder) response.getData());
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
         } else {
             errorLabel.setText("Error al crear el encargo.");
         }
@@ -71,6 +73,9 @@ public class WorkOrderFormController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        estimatedDatePicker.setValue(LocalDate.now());
+
         customer = AppShell.getInstance().getSelectedCustomer();
 
         customerNameLabel.setText(customer.getName() + " " + customer.getFirstSurname());

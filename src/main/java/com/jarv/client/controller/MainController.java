@@ -40,6 +40,10 @@ public class MainController implements Initializable {
     public Region usersDivider;
     @FXML
     public Button piezasButton;
+    @FXML
+    public Button laborButton;
+    @FXML
+    public Region laborDivider;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -47,6 +51,13 @@ public class MainController implements Initializable {
         if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
             usersButton.setVisible(false);
             usersButton.setManaged(false);
+            laborButton.setVisible(false);
+            laborButton.setManaged(false);
+            laborDivider.setVisible(false);
+            laborDivider.setManaged(false);
+
+
+
         }
 
         Stage stage = AppShell.getInstance().getStage();
