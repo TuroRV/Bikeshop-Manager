@@ -12,6 +12,8 @@ public interface BicycleService {
 
     List<Bicycle> findAll();
 
+    List<Bicycle> findAllIncludingInactive();
+
     List<Bicycle> findByCustomer(Customer customer);
 
     boolean existsBySerialNumber(String serialNumber);

@@ -109,13 +109,8 @@ public class CustomersController implements Initializable {
         searchTypeCombo.getSelectionModel().selectFirst();
 
         searchField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal.trim().isEmpty()) {
-                customerTable.setItems(FXCollections.emptyObservableList());
-                debounce.stop();
-            } else {
-                debounce.setOnFinished(e -> performSearch());
-                debounce.playFromStart();
-            }
+            debounce.setOnFinished(e -> performSearch());
+            debounce.playFromStart();
         });
 
         customerTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -134,6 +129,8 @@ public class CustomersController implements Initializable {
         if (!AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
             deleteCustomerButton.setVisible(false);
         }
+
+        performSearch();
     }
 
     private void openCustomerDetail(Customer selectedCustomer) {
@@ -144,17 +141,21 @@ public class CustomersController implements Initializable {
     private void performSearch() {
         String searchText = searchField.getText().trim();
         String searchType = searchTypeCombo.getSelectionModel().getSelectedItem();
-        Operation operation;
+        Request request;
 
-        switch (searchType) {
-            case "Email" -> operation = Operation.GET_CUSTOMER_BY_EMAIL;
-            case "Teléfono" -> operation = Operation.GET_CUSTOMER_BY_PHONE;
-            default -> operation = Operation.GET_CUSTOMER_BY_NAME;
+        if (searchText.isEmpty()) {
+            request = new Request(Operation.GET_ALL_CUSTOMERS, null);
+        } else {
+            Operation operation;
+            switch (searchType) {
+                case "Email" -> operation = Operation.GET_CUSTOMER_BY_EMAIL;
+                case "Teléfono" -> operation = Operation.GET_CUSTOMER_BY_PHONE;
+                default -> operation = Operation.GET_CUSTOMER_BY_NAME;
+            }
+            request = new Request(operation, searchText);
         }
 
-        Request request = new Request(operation, searchText);
         Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
-
         if (response != null && response.isSuccess()) {
             List<Customer> customers = (List<Customer>) response.getData();
             customerTable.setItems(FXCollections.observableArrayList(customers));

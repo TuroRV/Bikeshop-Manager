@@ -27,6 +27,13 @@ public class BicycleDAOImpl implements BicycleDAO {
     }
 
     @Override
+    public List<Bicycle> findAllIncludingInactive() {
+        try (Session session = DBConnection.getSessionFactory().openSession()){
+            return session.createQuery("from Bicycle",Bicycle.class).list();
+        }
+    }
+
+    @Override
     public List<Bicycle> findByCustomer(Customer customer) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             return session.createQuery("FROM Bicycle b WHERE b.customer = :customer AND b.active = true",Bicycle.class).setParameter("customer",customer).list();

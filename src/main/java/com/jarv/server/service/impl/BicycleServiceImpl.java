@@ -24,6 +24,11 @@ public class BicycleServiceImpl implements BicycleService {
     }
 
     @Override
+    public List<Bicycle> findAllIncludingInactive() {
+        return bicycleDAO.findAllIncludingInactive();
+    }
+
+    @Override
     public List<Bicycle> findByCustomer(Customer customer) {
         return bicycleDAO.findByCustomer(customer);
     }

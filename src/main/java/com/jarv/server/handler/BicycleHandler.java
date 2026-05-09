@@ -35,6 +35,16 @@ public class BicycleHandler implements Handler {
                 List<Bicycle> bicycles = bicycleService.findAll();
                 response = new Response(true, bicycles, null);
                 break;
+            case GET_ALL_BICYCLES_INCLUDING_INACTIVE:
+                List<Bicycle> allBicycles = bicycleService.findAllIncludingInactive();
+                response = new Response(true, allBicycles, null);
+                break;
+            case REACTIVATE_BICYCLE:
+                Bicycle bicycleToReactivate = (Bicycle) request.getData();
+                bicycleToReactivate.setActive(true);
+                bicycleService.update(bicycleToReactivate);
+                response = new Response(true, null, null);
+                break;
             case GET_BICYCLES_BY_CUSTOMER:
                 Customer customer = (Customer) request.getData();
                 List<Bicycle> customerBicycles = bicycleService.findByCustomer(customer);
@@ -42,8 +52,8 @@ public class BicycleHandler implements Handler {
                 break;
             case INSERT_BICYCLE:
                 Bicycle newBicycle = (Bicycle) request.getData();
-                if(bicycleService.existsBySerialNumber(newBicycle.getSerialNumber())){
-                    response = new Response(false,null,"Ya existe una bicicleta con ese número de serie");
+                if (bicycleService.existsBySerialNumber(newBicycle.getSerialNumber())) {
+                    response = new Response(false, null, "Ya existe una bicicleta con ese número de serie");
                 } else {
                     bicycleService.insert(newBicycle);
                     response = new Response(true, null, null);

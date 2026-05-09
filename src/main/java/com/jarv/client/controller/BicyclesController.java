@@ -54,6 +54,10 @@ public class BicyclesController implements Initializable {
     public Button deleteBicycleButton;
     @FXML
     public Button forceDeleteBicycleButton;
+    @FXML
+    public CheckBox showInactiveCheckbox;
+    @FXML
+    public Button reactivateBicycleButton;
 
     private PauseTransition debounce = new PauseTransition(Duration.millis(400));
 
@@ -118,6 +122,20 @@ public class BicyclesController implements Initializable {
             forceDeleteBicycleButton.setManaged(false);
         }
 
+        if (AppShell.getInstance().getLoggedUser().getRole().equals(Role.ADMIN)) {
+            showInactiveCheckbox.setVisible(true);
+            showInactiveCheckbox.setManaged(true);
+            reactivateBicycleButton.setVisible(false);
+            reactivateBicycleButton.setManaged(false);
+        } else {
+            showInactiveCheckbox.setVisible(false);
+            showInactiveCheckbox.setManaged(false);
+            reactivateBicycleButton.setVisible(false);
+            reactivateBicycleButton.setManaged(false);
+        }
+
+        showInactiveCheckbox.selectedProperty().addListener((obs, oldVal, newVal) -> performSearch());
+
         newBicycleButton.setDisable(true);
         newBicycleButton.setManaged(false);
         newBicycleButton.setVisible(false);
@@ -133,13 +151,8 @@ public class BicyclesController implements Initializable {
         descriptionCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDescription()));
 
         searchField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal.trim().isEmpty()) {
-                bicycleTable.setItems(FXCollections.emptyObservableList());
-                debounce.stop();
-            } else {
-                debounce.setOnFinished(e -> performSearch());
-                debounce.playFromStart();
-            }
+            debounce.setOnFinished(e -> performSearch());
+            debounce.playFromStart();
         });
 
         bicycleTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -148,7 +161,16 @@ public class BicyclesController implements Initializable {
             editBicycleButton.setDisable(!selected);
             deleteBicycleButton.setDisable(!selected);
             forceDeleteBicycleButton.setDisable(!selected);
-
+            if (selected && !newValue.isActive()) {
+                reactivateBicycleButton.setVisible(true);
+                reactivateBicycleButton.setManaged(true);
+                reactivateBicycleButton.setDisable(false);
+                deleteBicycleButton.setDisable(true);
+                forceDeleteBicycleButton.setDisable(true);
+            } else {
+                reactivateBicycleButton.setVisible(false);
+                reactivateBicycleButton.setManaged(false);
+            }
         });
 
         bicycleTable.setOnMouseClicked(event -> {
@@ -156,6 +178,22 @@ public class BicyclesController implements Initializable {
                 openBicycleDetail(bicycleTable.getSelectionModel().getSelectedItem());
             }
         });
+
+        performSearch();
+    }
+
+    public void handleReactivateBicycle(ActionEvent actionEvent) {
+        Bicycle selected = bicycleTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            Request request = new Request(Operation.REACTIVATE_BICYCLE, selected);
+            Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+            if (response != null && response.isSuccess()) {
+                AlertManager.showInfo("Éxito", "Bicicleta reactivada", "La bicicleta ha sido reactivada correctamente.");
+                performSearch();
+            } else {
+                AlertManager.showError("Error", "Error al reactivar", "No se pudo reactivar la bicicleta.");
+            }
+        }
     }
 
     private void openBicycleForm(Bicycle bicycle) {
@@ -184,20 +222,30 @@ public class BicyclesController implements Initializable {
 
     private void performSearch() {
         String searchText = searchField.getText().trim();
-        Operation operation = Operation.GET_ALL_BICYCLES;
-
+        boolean includeInactive = showInactiveCheckbox.isSelected();
+        Operation operation;
+        if (includeInactive) {
+            operation = Operation.GET_ALL_BICYCLES_INCLUDING_INACTIVE;
+        } else {
+            operation = Operation.GET_ALL_BICYCLES;
+        }
         Request request = new Request(operation, searchText);
         Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
 
         if (response != null && response.isSuccess()) {
             List<Bicycle> bicycles = (List<Bicycle>) response.getData();
-            String filter = searchText.toLowerCase();
-            List<Bicycle> filtered = bicycles.stream().filter(b -> b.getBrand().toLowerCase().contains(filter) || b.getModel().toLowerCase().contains(filter)).toList();
+            List<Bicycle> filtered;
+            if (searchText.isEmpty()) {
+                filtered = bicycles;
+            } else {
+                String filter = searchText.toLowerCase();
+                filtered = bicycles.stream()
+                        .filter(b -> b.getBrand().toLowerCase().contains(filter) || b.getModel().toLowerCase().contains(filter))
+                        .toList();
+            }
             bicycleTable.setItems(FXCollections.observableArrayList(filtered));
         } else {
             bicycleTable.setItems(FXCollections.emptyObservableList());
         }
     }
-
-
 }

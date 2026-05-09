@@ -58,6 +58,8 @@ public class ClientHandler implements Runnable {
             // Bicycle cases
             case GET_BICYCLE_BY_ID:
             case GET_ALL_BICYCLES:
+            case GET_ALL_BICYCLES_INCLUDING_INACTIVE:
+            case REACTIVATE_BICYCLE:
             case GET_BICYCLES_BY_CUSTOMER:
             case INSERT_BICYCLE:
             case UPDATE_BICYCLE:
