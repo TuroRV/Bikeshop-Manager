@@ -41,8 +41,12 @@ public class WorkOrderLineHandler implements Handler {
                 break;
             case UPDATE_WORKORDERLINE:
                 WorkOrderLine updatedWorkOrderLine = (WorkOrderLine) request.getData();
-                workOrderLineService.update(updatedWorkOrderLine);
-                response = new Response(true, null, null);
+                try {
+                    workOrderLineService.update(updatedWorkOrderLine);
+                    response = new Response(true, null, null);
+                } catch (IllegalStateException e) {
+                    response = new Response(false, null, e.getMessage());
+                }
                 break;
             case DELETE_WORKORDERLINE:
                 WorkOrderLine deletedWorkOrderLine = (WorkOrderLine) request.getData();

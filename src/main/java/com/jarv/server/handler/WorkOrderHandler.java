@@ -66,8 +66,12 @@ public class WorkOrderHandler implements Handler {
                 Object[] data = (Object[]) request.getData();
                 WorkOrder workOrderToAddLine = (WorkOrder) data[0];
                 WorkOrderLine workOrderLineToAdd = (WorkOrderLine) data[1];
-                workOrderService.addLine(workOrderToAddLine, workOrderLineToAdd);
-                response = new Response(true, null, null);
+                try {
+                    workOrderService.addLine(workOrderToAddLine, workOrderLineToAdd);
+                    response = new Response(true, null, null);
+                } catch (IllegalStateException e) {
+                    response = new Response(false, null, e.getMessage());
+                }
                 break;
             case REMOVE_LINE:
                 Object[] data2 = (Object[]) request.getData();

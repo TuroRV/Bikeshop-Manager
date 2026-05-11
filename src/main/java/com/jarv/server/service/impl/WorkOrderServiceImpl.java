@@ -1,10 +1,13 @@
 package com.jarv.server.service.impl;
 
 import com.jarv.domain.*;
+import com.jarv.server.dao.PieceDAO;
 import com.jarv.server.dao.WorkOrderDAO;
+import com.jarv.server.dao.impl.PieceDAOImpl;
 import com.jarv.server.dao.impl.WorkOrderDAOImpl;
 import com.jarv.server.service.WorkOrderService;
 
+import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -14,6 +17,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
 
     private final WorkOrderDAO workOrderDAO = new WorkOrderDAOImpl();
+    private final PieceDAO pieceDAO = new PieceDAOImpl();
 
     @Override
     public Optional<WorkOrder> findById(Long id) {
@@ -67,6 +71,17 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
     @Override
     public void addLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
+
+        if (workOrderLine.getPiece() != null) {
+            Optional<Piece> pieceOpt = pieceDAO.findById(workOrderLine.getPiece().getId());
+            if (pieceOpt.isEmpty() || pieceOpt.get().getStock() <= 0){
+                throw new IllegalStateException("Sin stock disponible para esta pieza");
+            }
+            Piece piece = pieceOpt.get();
+            piece.setStock(piece.getStock() - 1);
+            pieceDAO.update(piece);
+        }
+
         Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
         if (freshWorkOrder.isEmpty()) return;
         WorkOrder wo = freshWorkOrder.get();
@@ -80,6 +95,15 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
     @Override
     public void removeLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
+
+        if (workOrderLine.getPiece() != null) {
+            Optional<Piece> pieceOpt = pieceDAO.findById(workOrderLine.getPiece().getId());
+            if (pieceOpt.isEmpty()) return;
+            Piece piece = pieceOpt.get();
+            piece.setStock(piece.getStock() + workOrderLine.getQuantity());
+            pieceDAO.update(piece);
+        }
+
         Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
         if (freshWorkOrder.isEmpty()) return;
         WorkOrder wo = freshWorkOrder.get();

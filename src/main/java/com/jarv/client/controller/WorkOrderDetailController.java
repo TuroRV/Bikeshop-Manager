@@ -101,6 +101,9 @@ public class WorkOrderDetailController implements Initializable {
                             System.out.println("Platform.runLater ejecutado");
                             loadLines();
                         });
+                    } else {
+                        Platform.runLater(() -> AlertManager.showError("Sin stock", "No se puede añadir",
+                                response != null ? response.getErrorMessage() : "Error al añadir la pieza."));
                     }
                 }
             });
@@ -280,6 +283,10 @@ public class WorkOrderDetailController implements Initializable {
                 quantityLabel.setText(String.valueOf(line.getQuantity()));
                 subtotalLabel.setText(line.getSubtotal() + " €");
                 loadLines();
+            } else {
+                line.setQuantity(line.getQuantity() - 1);
+                AlertManager.showError("Sin stock", "No se puede aumentar",
+                        response != null ? response.getErrorMessage() : "Error al actualizar.");
             }
         });
 
