@@ -6,7 +6,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 
-@Table(name="labor_catalog")
+@Table(name = "labor_catalog")
 @Entity
 public class Labor implements Serializable {
 
@@ -20,14 +20,18 @@ public class Labor implements Serializable {
     private String description;
     private int standardTime;
     private BigDecimal price;
+    private boolean active;
 
-    public Labor() {}
+    public Labor() {
+        this.active = true;
+    }
 
     public Labor(String name, String description, int standardTime, BigDecimal price) {
         this.name = name;
         this.description = description;
         this.standardTime = standardTime;
         this.price = price;
+        this.active = true;
     }
 
     public Long getId() {
@@ -70,6 +74,14 @@ public class Labor implements Serializable {
         this.price = price;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     @Override
     public String toString() {
         return "Labor{" +
@@ -78,6 +90,7 @@ public class Labor implements Serializable {
                 ", description='" + description + '\'' +
                 ", standardTime=" + standardTime +
                 ", price=" + price +
+                ", active=" + active +
                 '}';
     }
 }

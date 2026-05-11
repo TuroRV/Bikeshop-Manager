@@ -21,7 +21,7 @@ public class PieceDAOImpl implements PieceDAO {
     public List<Piece> findByName(String name) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             return session.createQuery(
-                            "FROM Piece p WHERE lower(p.name) LIKE lower(:name)", Piece.class)
+                            "FROM Piece p WHERE lower(p.name) LIKE lower(:name) AND p.active = true", Piece.class)
                     .setParameter("name", "%" + name + "%")
                     .list();
         }
@@ -30,7 +30,7 @@ public class PieceDAOImpl implements PieceDAO {
     @Override
     public List<Piece> findAll() {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
-            return session.createQuery("from Piece", Piece.class).list();
+            return session.createQuery("from Piece p WHERE p.active = true", Piece.class).list();
         }
     }
 
@@ -64,12 +64,28 @@ public class PieceDAOImpl implements PieceDAO {
     public void delete(Piece piece) {
         try (Session session = DBConnection.getSessionFactory().openSession()) {
             session.beginTransaction();
-            session.remove(session.merge(piece));
+            Piece existing = session.get(Piece.class, piece.getId());
+            if (existing != null) {
+                if (hasLines(piece)) {
+                    existing.setActive(false);
+                } else {
+                    session.remove(existing);
+                }
+                session.flush();
+            }
             session.getTransaction().commit();
         } catch (Exception ex) {
             System.out.println("Error eliminando pieza en base de datos");
             ex.printStackTrace();
         }
 
+    }
+
+    @Override
+    public boolean hasLines(Piece piece) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            Long count = session.createQuery("SELECT COUNT(l) FROM WorkOrderLine l WHERE l.piece.id = :id", Long.class).setParameter("id", piece.getId()).uniqueResult();
+            return count != null && count > 0;
+        }
     }
 }

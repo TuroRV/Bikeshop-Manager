@@ -17,4 +17,6 @@ public interface LaborDAO {
     void update(Labor labor);
 
     void delete(Labor labor);
+
+    boolean hasLines(Labor labor);
 }

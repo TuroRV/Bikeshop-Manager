@@ -17,4 +17,6 @@ public interface PieceDAO {
     void update(Piece piece);
 
     void delete(Piece piece);
+
+    boolean hasLines(Piece piece);
 }

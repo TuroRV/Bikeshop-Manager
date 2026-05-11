@@ -22,8 +22,10 @@ public class Piece implements Serializable {
     private String description;
     private BigDecimal price;
     private int stock;
+    private boolean active;
 
     public Piece() {
+        this.active =  true;
     }
 
     public Piece(String name, String description, BigDecimal price, int stock) {
@@ -31,6 +33,7 @@ public class Piece implements Serializable {
         this.description = description;
         this.price = price;
         this.stock = stock;
+        this.active = true;
     }
 
     public Long getId() {
@@ -73,6 +76,14 @@ public class Piece implements Serializable {
         this.stock = stock;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     @Override
     public String toString() {
         return "Piece{" +
@@ -81,6 +92,7 @@ public class Piece implements Serializable {
                 ", description='" + description + '\'' +
                 ", price=" + price +
                 ", stock=" + stock +
+                ", active=" + active +
                 '}';
     }
 }
