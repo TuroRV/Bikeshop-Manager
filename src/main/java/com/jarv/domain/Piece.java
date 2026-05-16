@@ -1,9 +1,6 @@
 package com.jarv.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -26,6 +23,8 @@ public class Piece implements Serializable {
     @Column(nullable = false)
     private int stock;
     private boolean active;
+    @Version
+    private int version;
 
     public Piece() {
         this.active =  true;
@@ -85,6 +84,10 @@ public class Piece implements Serializable {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public int getVersion() {
+        return version;
     }
 
     @Override

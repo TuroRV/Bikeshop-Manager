@@ -14,6 +14,8 @@
             <HBox alignment="CENTER_LEFT" spacing="12">
                 <Button text="← Volver" onAction="#handleBack" styleClass="btn-secondary"/>
                 <Label fx:id="titleLabel" styleClass="label-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↻ Actualizar" onAction="#handleRefresh" styleClass="btn-secondary"/>
             </HBox>
 
             <HBox spacing="16" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">

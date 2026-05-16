@@ -65,12 +65,41 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
     @Override
     public void update(WorkOrder workOrder) {
-        workOrderDAO.update(workOrder);
+        Optional<WorkOrder> freshWo = workOrderDAO.findById(workOrder.getId());
+        if (freshWo.isEmpty()) {
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+
+        WorkOrder fresh = freshWo.get();
+
+        fresh.setBicycle(workOrder.getBicycle());
+        fresh.setEstimatedDate(workOrder.getEstimatedDate());
+        fresh.setComments(workOrder.getComments());
+
+        workOrderDAO.update(fresh);
     }
 
     @Override
     public void delete(WorkOrder workOrder) {
-        workOrderDAO.delete(workOrder);
+        Optional<WorkOrder> freshOpt = workOrderDAO.findById(workOrder.getId());
+        if (freshOpt.isEmpty()) {
+            throw new IllegalStateException("El encargo ya no existe o ha sido borrado por otro usuario.");
+        }
+
+        WorkOrder fresh = freshOpt.get();
+
+        for (WorkOrderLine line : fresh.getLines()) {
+            if (line.getPiece() != null) {
+                Optional<Piece> pieceOpt = pieceDAO.findById(line.getPiece().getId());
+                if (pieceOpt.isPresent()) {
+                    Piece piece = pieceOpt.get();
+                    piece.setStock(piece.getStock() + line.getQuantity());
+                    pieceDAO.update(piece);
+                }
+            }
+        }
+
+        workOrderDAO.delete(fresh);
     }
 
     @Override
@@ -80,6 +109,15 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
     @Override
     public void addLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
+
+        Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
+        if (freshWorkOrder.isEmpty()) {
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+
+        if (freshWorkOrder.get().getStatus() == Status.FINISHED) {
+            throw new IllegalStateException("No se pueden añadir piezas o prestaciones a un encargo terminado");
+        }
 
         if (workOrderLine.getPiece() != null) {
             Optional<Piece> pieceOpt = pieceDAO.findById(workOrderLine.getPiece().getId());
@@ -91,8 +129,6 @@ public class WorkOrderServiceImpl implements WorkOrderService {
             pieceDAO.update(piece);
         }
 
-        Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
-        if (freshWorkOrder.isEmpty()) return;
         WorkOrder wo = freshWorkOrder.get();
         workOrderLine.setWorkOrder(wo);
         wo.getLines().add(workOrderLine);
@@ -105,6 +141,15 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     @Override
     public void removeLine(WorkOrder workOrder, WorkOrderLine workOrderLine) {
 
+        Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
+        if (freshWorkOrder.isEmpty()) {
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+
+        if (freshWorkOrder.get().getStatus() == Status.FINISHED) {
+            throw new IllegalStateException("No se pueden eliminar piezas o prestaciones de un encargo terminado");
+        }
+
         if (workOrderLine.getPiece() != null) {
             Optional<Piece> pieceOpt = pieceDAO.findById(workOrderLine.getPiece().getId());
             if (pieceOpt.isEmpty()) return;
@@ -113,8 +158,6 @@ public class WorkOrderServiceImpl implements WorkOrderService {
             pieceDAO.update(piece);
         }
 
-        Optional<WorkOrder> freshWorkOrder = workOrderDAO.findById(workOrder.getId());
-        if (freshWorkOrder.isEmpty()) return;
         WorkOrder wo = freshWorkOrder.get();
         wo.getLines().removeIf(l -> l.getId().equals(workOrderLine.getId()));
         wo.setEstimatedTime(wo.getEstimatedTime() - workOrderLine.getTime());
@@ -124,18 +167,36 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     }
 
     @Override
-    public void changeStatus(WorkOrder workOrder, Status status) {
-        if (!workOrder.getStatus().equals(status)) {
-            workOrder.setStatus(status);
-            workOrderDAO.update(workOrder);
-            if (status == Status.FINISHED) {
-                String email = workOrder.getCustomer().getEmail();
-                String subject = "Su reparación está lista - Bikeshop Manager";
-                String body = "Estimad@ " + workOrder.getCustomer().getName() + ",\n\n"
-                        + "Su encargo con referencia #" + workOrder.getId() + " está listo para recoger.\n\n"
-                        + "Gracias por confiar en nosotros.";
-                EmailService.sendAsync(email, subject, body);
-            }
+    public void changeStatus(WorkOrder workOrder, Status nextStatus) {
+        Optional<WorkOrder> fresh = workOrderDAO.findById(workOrder.getId());
+        if (fresh.isEmpty()) {
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+
+        WorkOrder wo = fresh.get();
+        Status currentStatus = wo.getStatus();
+
+        if (currentStatus.equals(nextStatus)) {
+            throw new IllegalStateException("El encargo ya tiene este estado.");
+        }
+
+        if (nextStatus == Status.IN_REPAIR && currentStatus != Status.CREATED) {
+            throw new IllegalStateException("No se puede poner en reparación. El estado actual real es '" + currentStatus.getDisplayName() + "'. Usa el botón Actualizar.");
+        }
+
+        if (nextStatus == Status.FINISHED && currentStatus != Status.IN_REPAIR) {
+            throw new IllegalStateException("No se puede terminar. El estado actual real es '" + currentStatus.getDisplayName() + "'. Usa el botón Actualizar.");
+        }
+
+        wo.setStatus(nextStatus);
+        workOrderDAO.update(wo);
+
+        if (nextStatus == Status.FINISHED) {
+            EmailService.sendAsync(wo.getCustomer().getEmail(),
+                    "Tu encargo está listo - Bikeshop Manager",
+                    "Hola " + wo.getCustomer().getName() + ",\n\n"
+                            + "Tu encargo con referencia #" + wo.getId() + " está listo para recoger.\n\n"
+                            + "¡Te esperamos!");
         }
     }
 

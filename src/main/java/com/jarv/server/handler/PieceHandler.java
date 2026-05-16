@@ -5,6 +5,7 @@ import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.server.service.PieceService;
 import com.jarv.server.service.impl.PieceServiceImpl;
+import jakarta.persistence.OptimisticLockException;
 
 import java.util.List;
 import java.util.Optional;
@@ -47,8 +48,12 @@ public class PieceHandler implements Handler {
                 break;
             case UPDATE_PIECE:
                 Piece updatedPiece = (Piece) request.getData();
-                pieceService.update(updatedPiece);
-                response = new Response(true, null, null);
+                try {
+                    pieceService.update(updatedPiece);
+                    response = new Response(true, null, null);
+                } catch (OptimisticLockException e) {
+                    response = new Response(false, null, "La pieza ha sido modificada por otro usuario. Por favor recarga los datos.");
+                }
                 break;
             case DELETE_PIECE:
                 Piece deletedPiece = (Piece) request.getData();

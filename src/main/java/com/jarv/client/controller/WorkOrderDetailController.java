@@ -71,7 +71,6 @@ public class WorkOrderDetailController implements Initializable {
         Request request = new Request(Operation.UPDATE_WORKORDER, workOrder);
         Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
         if (response != null && response.isSuccess()) {
-            // Recargar el workOrder desde el servidor
             Request refreshRequest = new Request(Operation.GET_WORKORDER_BY_ID, workOrder.getId());
             Response refreshResponse = AppShell.getInstance().getServerConnection().sendRequest(refreshRequest);
             if (refreshResponse != null && refreshResponse.isSuccess()) {
@@ -80,6 +79,8 @@ public class WorkOrderDetailController implements Initializable {
             }
             AlertManager.showInfo("Éxito", "Guardado", "Los cambios se han guardado con éxito");
             saveDataButton.setDisable(true);
+        } else {
+            AlertManager.showError("Conflicto", "Error al guardar", response != null ? response.getErrorMessage() : "Error al guardar");
         }
     }
 
@@ -100,6 +101,9 @@ public class WorkOrderDetailController implements Initializable {
                         Platform.runLater(() -> {
                             System.out.println("Platform.runLater ejecutado");
                             loadLines();
+                            if (workOrder.getStatus() != Status.FINISHED) {
+                                saveDataButton.setDisable(false);
+                            }
                         });
                     } else {
                         Platform.runLater(() -> AlertManager.showError("Sin stock", "No se puede añadir",
@@ -133,7 +137,13 @@ public class WorkOrderDetailController implements Initializable {
                         Platform.runLater(() -> {
                             System.out.println("Platform.runLater ejecutado");
                             loadLines();
+                            if (workOrder.getStatus() != Status.FINISHED) {
+                                saveDataButton.setDisable(false);
+                            }
                         });
+                    } else {
+                        Platform.runLater(() -> AlertManager.showError("Error", "No se puede añadir",
+                                response != null ? response.getErrorMessage() : "Error al añadir la prestación."));
                     }
                 }
             });
@@ -150,6 +160,19 @@ public class WorkOrderDetailController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
         workOrder = AppShell.getInstance().getSelectedWorkOrder();
+
+        Request refreshRequest = new Request(Operation.GET_WORKORDER_BY_ID, workOrder.getId());
+        Response refreshResponse = AppShell.getInstance().getServerConnection().sendRequest(refreshRequest);
+        if (refreshResponse != null && refreshResponse.isSuccess()) {
+            workOrder = (WorkOrder) refreshResponse.getData();
+            AppShell.getInstance().setSelectedWorkOrder(workOrder);
+        } else {
+            AlertManager.showError("Error", "Encargo no encontrado", "Este encargo ya no existe.");
+            AppShell.getInstance().goBack();
+            return;
+        }
+
+        refreshUI();
 
         System.out.println("Status al cargar: " + workOrder.getStatus());
 
@@ -268,6 +291,9 @@ public class WorkOrderDetailController implements Initializable {
                 quantityLabel.setText(String.valueOf(line.getQuantity()));
                 subtotalLabel.setText(line.getSubtotal() + " €");
                 loadLines();
+            } else {
+                AlertManager.showError("Error", "No se puede añadir",
+                        response != null ? response.getErrorMessage() : "Error al modificar la cantidad.");
             }
 
 
@@ -286,7 +312,7 @@ public class WorkOrderDetailController implements Initializable {
             } else {
                 line.setQuantity(line.getQuantity() - 1);
                 AlertManager.showError("Sin stock", "No se puede aumentar",
-                        response != null ? response.getErrorMessage() : "Error al actualizar.");
+                        response != null ? response.getErrorMessage() : "Error al modificar la cantidad.");
             }
         });
 
@@ -299,6 +325,9 @@ public class WorkOrderDetailController implements Initializable {
                 Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
                 if (response != null && response.isSuccess()) {
                     loadLines();
+                } else {
+                    AlertManager.showError("Error", "No se puede añadir",
+                            response != null ? response.getErrorMessage() : "Error al eliminar.");
                 }
             }
         });
@@ -385,7 +414,10 @@ public class WorkOrderDetailController implements Initializable {
             updateStatusUI();
             loadLines();
         } else {
-            AlertManager.showError("Error", "Error al cambiar estado", "No se pudo cambiar el estado del encargo.");
+            System.out.println("CHANGE_STATUS error: " + (response != null ? response.getErrorMessage() : "null response"));
+
+            AlertManager.showError("Conflicto", "Error al cambiar estado",
+                    response != null ? response.getErrorMessage() : "No se pudo cambiar el estado.");
         }
     }
 
@@ -405,7 +437,9 @@ public class WorkOrderDetailController implements Initializable {
         estimatedDatePicker.setDisable(isFinished);
         commentsField.setEditable(!isFinished);
         bicycleCombo.setDisable(isFinished);
-        saveDataButton.setDisable(true);
+        if (isFinished) {
+            saveDataButton.setDisable(true);
+        }
         newBicycleButton.setDisable(isFinished);
         addPieceButton.setDisable(isFinished);
         addLaborButton.setDisable(isFinished);
@@ -426,6 +460,34 @@ public class WorkOrderDetailController implements Initializable {
                 advanceStatusButton.setManaged(false);
             }
         }
+    }
+
+    public void handleRefresh(ActionEvent actionEvent) {
+        Request refreshRequest = new Request(Operation.GET_WORKORDER_BY_ID, workOrder.getId());
+        Response refreshResponse = AppShell.getInstance().getServerConnection().sendRequest(refreshRequest);
+
+        if (refreshResponse != null && refreshResponse.isSuccess()) {
+            workOrder = (WorkOrder) refreshResponse.getData();
+            AppShell.getInstance().setSelectedWorkOrder(workOrder);
+
+            refreshUI();
+
+            AlertManager.showInfo("Actualizado", "Datos actualizados", "Se han cargado los últimos cambios del servidor.");
+        } else {
+            AlertManager.showError("Error", "No se pudo actualizar", "El encargo ya no existe o ha sido borrado.");
+            AppShell.getInstance().goBack();
+        }
+    }
+
+    private void refreshUI() {
+        titleLabel.setText("Encargo #" + workOrder.getId());
+        customerLabel.setText(workOrder.getCustomer().getName() + " " + workOrder.getCustomer().getFirstSurname());
+        estimatedDatePicker.setValue(workOrder.getEstimatedDate());
+        commentsField.setText(workOrder.getComments());
+
+        updateStatusUI();
+        reloadBicycleCombo();
+        loadLines();
     }
 }
 

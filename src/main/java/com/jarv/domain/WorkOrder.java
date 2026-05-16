@@ -38,6 +38,8 @@ public class WorkOrder implements Serializable {
     @ManyToOne
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
+    @Version
+    private int version;
 
     public WorkOrder() {
     }
@@ -140,6 +142,10 @@ public class WorkOrder implements Serializable {
 
     public void setCustomer(Customer customer) {
         this.customer = customer;
+    }
+
+    public int getVersion() {
+        return version;
     }
 
     @Override

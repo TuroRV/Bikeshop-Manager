@@ -1,11 +1,14 @@
 package com.jarv.server.service.impl;
 
 import com.jarv.domain.Piece;
+import com.jarv.domain.Status;
 import com.jarv.domain.WorkOrder;
 import com.jarv.domain.WorkOrderLine;
 import com.jarv.server.dao.PieceDAO;
+import com.jarv.server.dao.WorkOrderDAO;
 import com.jarv.server.dao.WorkOrderLineDAO;
 import com.jarv.server.dao.impl.PieceDAOImpl;
+import com.jarv.server.dao.impl.WorkOrderDAOImpl;
 import com.jarv.server.dao.impl.WorkOrderLineDAOImpl;
 import com.jarv.server.service.WorkOrderLineService;
 
@@ -16,6 +19,7 @@ public class WorkOrderLineServiceImpl implements WorkOrderLineService {
 
     private final WorkOrderLineDAO workOrderLineDAO = new WorkOrderLineDAOImpl();
     private final PieceDAO pieceDAO = new PieceDAOImpl();
+    private final WorkOrderDAO workOrderDAO = new WorkOrderDAOImpl();
 
     @Override
     public Optional<WorkOrderLine> findById(Long id) {
@@ -29,11 +33,25 @@ public class WorkOrderLineServiceImpl implements WorkOrderLineService {
 
     @Override
     public void insert(WorkOrderLine workOrderLine) {
+        Optional<WorkOrder> parentWo = workOrderDAO.findById(workOrderLine.getWorkOrder().getId());
+        if (parentWo.isEmpty()){
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+        if (parentWo.get().getStatus() == Status.FINISHED) {
+            throw new IllegalStateException("No se pueden añadir piezas o prestaciones a un encargo terminado.");
+        }
         workOrderLineDAO.insert(workOrderLine);
     }
 
     @Override
     public void update(WorkOrderLine workOrderLine) {
+        Optional<WorkOrder> parentWo = workOrderDAO.findById(workOrderLine.getWorkOrder().getId());
+        if (parentWo.isEmpty()){
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+        if (parentWo.get().getStatus() == Status.FINISHED) {
+            throw new IllegalStateException("No se pueden modificar piezas o prestaciones en un encargo terminado.");
+        }
         if (workOrderLine.getPiece() != null) {
             Optional<WorkOrderLine> existing = workOrderLineDAO.findById(workOrderLine.getId());
             if (existing.isPresent()) {
@@ -60,6 +78,13 @@ public class WorkOrderLineServiceImpl implements WorkOrderLineService {
 
     @Override
     public void delete(WorkOrderLine workOrderLine) {
+        Optional<WorkOrder> parentWo = workOrderDAO.findById(workOrderLine.getWorkOrder().getId());
+        if (parentWo.isEmpty()){
+            throw new IllegalStateException("El encargo ya no existe.");
+        }
+        if (parentWo.get().getStatus() == Status.FINISHED) {
+            throw new IllegalStateException("No se pueden eliminar piezas o prestaciones a un encargo terminado.");
+        }
         workOrderLineDAO.delete(workOrderLine);
     }
 }

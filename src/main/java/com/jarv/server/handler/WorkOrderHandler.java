@@ -5,6 +5,7 @@ import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.server.service.WorkOrderService;
 import com.jarv.server.service.impl.WorkOrderServiceImpl;
+import jakarta.persistence.OptimisticLockException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -52,40 +53,85 @@ public class WorkOrderHandler implements Handler {
                 break;
             case UPDATE_WORKORDER:
                 WorkOrder updatedWorkOrder = (WorkOrder) request.getData();
-                System.out.println("Handler UPDATE_WORKORDER llamado con id: " + updatedWorkOrder.getId());
-
-                workOrderService.update(updatedWorkOrder);
-                response = new Response(true, null, null);
+                try {
+                    if (workOrderService.findById(updatedWorkOrder.getId()).isEmpty()) {
+                        response = new Response(false, null, "El encargo ya no existe. Regrese al calendario");
+                    } else {
+                        workOrderService.update(updatedWorkOrder);
+                        response = new Response(true, null, null);
+                    }
+                } catch (OptimisticLockException e) {
+                    response = new Response(false, null, "El encargo ha sido modificado por otro usuario. Por favor, recarga los datos");
+                }
                 break;
             case DELETE_WORKORDER:
                 WorkOrder deletedWorkOrder = (WorkOrder) request.getData();
-                workOrderService.delete(deletedWorkOrder);
-                response = new Response(true, null, null);
+                try {
+                    workOrderService.delete(deletedWorkOrder);
+                    response = new Response(true, null, null);
+                } catch (IllegalStateException e) {
+                    response = new Response(false, null, e.getMessage());
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    response = new Response(false, null, "Error interno al intentar borrar el encargo.");
+                }
                 break;
             case ADD_LINE:
                 Object[] data = (Object[]) request.getData();
                 WorkOrder workOrderToAddLine = (WorkOrder) data[0];
                 WorkOrderLine workOrderLineToAdd = (WorkOrderLine) data[1];
                 try {
-                    workOrderService.addLine(workOrderToAddLine, workOrderLineToAdd);
-                    response = new Response(true, null, null);
+                    if (workOrderService.findById(workOrderToAddLine.getId()).isEmpty()) {
+                        response = new Response(false, null, "El encargo ya no existe. Regrese al calendario");
+                    } else {
+                        workOrderService.addLine(workOrderToAddLine, workOrderLineToAdd);
+                        response = new Response(true, null, null);
+                    }
+                } catch (OptimisticLockException e) {
+                    response = new Response(false, null, "El encargo ha sido modificado por otro usuario. Por favor, recarga los datos");
                 } catch (IllegalStateException e) {
                     response = new Response(false, null, e.getMessage());
+                } catch (Exception e) {
+                    response = new Response(false, null, "Error interno inesperado al procesar la petición.");
                 }
                 break;
             case REMOVE_LINE:
                 Object[] data2 = (Object[]) request.getData();
                 WorkOrder workOrderToRemoveLine = (WorkOrder) data2[0];
                 WorkOrderLine workOrderLineToRemove = (WorkOrderLine) data2[1];
-                workOrderService.removeLine(workOrderToRemoveLine, workOrderLineToRemove);
-                response = new Response(true, null, null);
+                try {
+                    if (workOrderService.findById(workOrderToRemoveLine.getId()).isEmpty()) {
+                        response = new Response(false, null, "El encargo ya no existe. Regrese al calendario");
+                    } else {
+                        workOrderService.removeLine(workOrderToRemoveLine, workOrderLineToRemove);
+                        response = new Response(true, null, null);
+                    }
+                } catch (OptimisticLockException e) {
+                    response = new Response(false, null, "El encargo ha sido modificado por otro usuario. Por favor, recarga los datos");
+                } catch (IllegalStateException e) {
+                    response = new Response(false, null, "Error al eliminar la pieza/prestación, es posible que el encargo ya esté terminado. Pulsa actualizar.");
+                } catch (Exception e) {
+                    response = new Response(false, null, "Error interno inesperado al procesar la petición.");
+                }
                 break;
             case CHANGE_STATUS:
                 Object[] data3 = (Object[]) request.getData();
                 WorkOrder workOrderToChangeStatus = (WorkOrder) data3[0];
                 Status newStatus = (Status) data3[1];
-                workOrderService.changeStatus(workOrderToChangeStatus, newStatus);
-                response = new Response(true, null, null);
+                try {
+                    if (workOrderService.findById(workOrderToChangeStatus.getId()).isEmpty()) {
+                        response = new Response(false, null, "El encargo ya no existe. Regrese al calendario");
+                    } else {
+                        workOrderService.changeStatus(workOrderToChangeStatus, newStatus);
+                        response = new Response(true, null, null);
+                    }
+                } catch (OptimisticLockException e) {
+                    response = new Response(false, null, "El encargo ha sido modificado por otro usuario. Por favor, recarga los datos");
+                } catch (IllegalStateException e) {
+                    response = new Response(false, null, e.getMessage());
+                } catch (Exception e) {
+                    response = new Response(false, null, "Error interno inesperado al procesar la petición.");
+                }
                 break;
             case GET_WORKORDERS_BY_BICYCLE:
                 Bicycle bicycle = (Bicycle) request.getData();
