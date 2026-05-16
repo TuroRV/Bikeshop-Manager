@@ -11,19 +11,20 @@
       prefWidth="480">
 
     <Label fx:id="formTitle" text="Nueva Bicicleta" styleClass="label-title"/>
+    <Label text="* Campos obligatorios" styleClass="label-muted"/>
 
     <VBox spacing="6">
-        <Label text="Marca" styleClass="label-field"/>
+        <Label text="Marca *" styleClass="label-field"/>
         <TextField fx:id="brandField" promptText="Marca"/>
     </VBox>
 
     <VBox spacing="6">
-        <Label text="Modelo" styleClass="label-field"/>
+        <Label text="Modelo *" styleClass="label-field"/>
         <TextField fx:id="modelField" promptText="Modelo"/>
     </VBox>
 
     <VBox spacing="6">
-        <Label text="Número de serie" styleClass="label-field"/>
+        <Label text="Número de serie *" styleClass="label-field"/>
         <TextField fx:id="serialNumberField" promptText="Número de serie"/>
     </VBox>
 

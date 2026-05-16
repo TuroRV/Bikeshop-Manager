@@ -17,10 +17,14 @@ public class Customer implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "customer_id")
     private Long id;
+    @Column(nullable = false)
     private String name;
+    @Column(nullable = false)
     private String firstSurname;
     private String secondSurname;
+    @Column(nullable = false, unique = true)
     private String phoneNumber;
+    @Column(nullable = false, unique = true)
     private String email;
     private String address;
     @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)

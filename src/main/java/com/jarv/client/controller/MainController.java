@@ -99,6 +99,8 @@ public class MainController implements Initializable {
             stage.setTitle("Mi Perfil");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setWidth(480);
+            stage.setResizable(false);
             stage.showAndWait();
         } catch (IOException ex) {
             ex.printStackTrace();

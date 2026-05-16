@@ -128,7 +128,7 @@ public class CustomerFormController {
             AlertManager.showInfo("Éxito", "Operación completada", message);
             closeWindow();
         } else {
-            errorLabel.setText("Error al guardar el cliente");
+            errorLabel.setText(response != null ? response.getErrorMessage() : "Error al guardar el cliente.");
         }
     }
 

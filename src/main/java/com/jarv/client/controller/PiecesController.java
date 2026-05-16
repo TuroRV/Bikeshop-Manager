@@ -166,6 +166,8 @@ public class PiecesController implements Initializable {
             stage.setTitle("Nueva Pieza");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setWidth(480);
+            stage.setResizable(false);
             stage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
@@ -187,6 +189,8 @@ public class PiecesController implements Initializable {
             stage.setTitle(viewOnly ? "Detalle Pieza" : "Editar Pieza");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setWidth(480);
+            stage.setResizable(false);
             stage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();

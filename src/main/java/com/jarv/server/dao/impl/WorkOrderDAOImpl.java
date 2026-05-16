@@ -110,4 +110,33 @@ public class WorkOrderDAOImpl implements WorkOrderDAO {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public void detachBicyclesByCustomer(Customer customer) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            session.createMutationQuery("UPDATE WorkOrder w SET w.bicycle = null WHERE w.customer = :customer").setParameter("customer", customer).executeUpdate();
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al desvincular bicicleta de encargos del cliente.");
+            e.printStackTrace();
+        }
+
+    }
+
+    @Override
+    public void deleteByCustomer(Customer customer) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            session.beginTransaction();
+            List<WorkOrder> workOrders = session.createQuery("FROM WorkOrder w WHERE w.customer = :customer", WorkOrder.class).setParameter("customer",customer).list();
+            for (WorkOrder workOrder : workOrders) {
+                session.remove(workOrder);
+            }
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            System.out.println("Error al eliminar los encargos del cliente.");
+            e.printStackTrace();
+        }
+
+    }
 }

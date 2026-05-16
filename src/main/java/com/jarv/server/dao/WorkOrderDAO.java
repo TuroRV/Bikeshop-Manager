@@ -29,4 +29,8 @@ public interface WorkOrderDAO {
     void delete(WorkOrder workOrder);
 
     void detachBicycle(Bicycle bicycle);
+
+    void detachBicyclesByCustomer(Customer customer);
+
+    void deleteByCustomer(Customer customer);
 }

@@ -122,6 +122,8 @@ public class UsersController implements Initializable {
             stage.setTitle(user != null ? "Editar Usuario" : "Nuevo Usuario");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setWidth(480);
+            stage.setResizable(false);
             stage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();

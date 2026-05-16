@@ -72,7 +72,7 @@ public class CustomersController implements Initializable {
     public void handleDeleteCustomer(ActionEvent actionEvent) {
         Customer selectedCustomer = customerTable.getSelectionModel().getSelectedItem();
         if (selectedCustomer != null) {
-            boolean confirmed = AlertManager.showConfirmation("Eliminar Cliente", "¿Está seguro? Esta acción no se puede deshacer", "Se eliminará a " + selectedCustomer.getName() + " " + selectedCustomer.getFirstSurname() + " permanentemente.");
+            boolean confirmed = AlertManager.showConfirmation("Eliminar Cliente", "¿Está seguro? Esta acción no se puede deshacer", "Se eliminará a " + selectedCustomer.getName() + " " + selectedCustomer.getFirstSurname() + ", sus bicicletas, y encargos asociados permanentemente.");
             if (confirmed) {
                 Request request = new Request(Operation.DELETE_CUSTOMER, selectedCustomer);
                 Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
@@ -177,6 +177,8 @@ public class CustomersController implements Initializable {
             stage.setTitle(customer != null ? "Editar Cliente" : "Nuevo Cliente");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setWidth(480);
+            stage.setResizable(false);
             stage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();

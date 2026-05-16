@@ -18,9 +18,12 @@ public class Piece implements Serializable {
     @Id
     @Column(name = "piece_id")
     private Long id;
+    @Column(nullable = false)
     private String name;
     private String description;
+    @Column(nullable = false)
     private BigDecimal price;
+    @Column(nullable = false)
     private int stock;
     private boolean active;
 

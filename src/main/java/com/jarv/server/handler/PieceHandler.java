@@ -37,8 +37,13 @@ public class PieceHandler implements Handler {
                 break;
             case INSERT_PIECE:
                 Piece newPiece = (Piece) request.getData();
-                pieceService.insert(newPiece);
-                response = new Response(true, null, null);
+                Optional<Piece> existingPiece = pieceService.findById(newPiece.getId());
+                if (existingPiece.isPresent()) {
+                    response = new Response(false, null, "Ya existe una pieza con esta referencia");
+                } else {
+                    pieceService.insert(newPiece);
+                    response = new Response(true, null, null);
+                }
                 break;
             case UPDATE_PIECE:
                 Piece updatedPiece = (Piece) request.getData();

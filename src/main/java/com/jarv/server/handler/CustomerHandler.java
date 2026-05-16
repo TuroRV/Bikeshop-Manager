@@ -5,8 +5,10 @@ import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
 import com.jarv.server.service.BicycleService;
 import com.jarv.server.service.CustomerService;
+import com.jarv.server.service.WorkOrderService;
 import com.jarv.server.service.impl.BicycleServiceImpl;
 import com.jarv.server.service.impl.CustomerServiceImpl;
+import com.jarv.server.service.impl.WorkOrderServiceImpl;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,6 +17,7 @@ public class CustomerHandler implements Handler {
 
     private final CustomerService customerService = new CustomerServiceImpl();
     private final BicycleService bicycleService = new BicycleServiceImpl();
+    private final WorkOrderService workOrderService = new WorkOrderServiceImpl();
 
     @Override
     public Response handle(Request request) {
@@ -51,16 +54,30 @@ public class CustomerHandler implements Handler {
                 break;
             case INSERT_CUSTOMER:
                 Customer newCustomer = (Customer) request.getData();
-                customerService.insert(newCustomer);
-                response = new Response(true, null, null);
+                if (customerService.existsByEmail(newCustomer.getEmail(), null)) {
+                    response = new Response(false, null, "Ya existe un cliente con este email.");
+                } else if (customerService.existsByPhoneNumber(newCustomer.getPhoneNumber(), null)) {
+                    response = new Response(false, null, "Ya existe un cliente con este número de teléfono.");
+                } else {
+                    customerService.insert(newCustomer);
+                    response = new Response(true, null, null);
+                }
                 break;
             case UPDATE_CUSTOMER:
                 Customer updatedCustomer = (Customer) request.getData();
-                customerService.update(updatedCustomer);
-                response = new Response(true, null, null);
+                if (customerService.existsByEmail(updatedCustomer.getEmail(), updatedCustomer.getId())) {
+                    response = new Response(false, null, "Ya existe un cliente con este email.");
+                } else if (customerService.existsByPhoneNumber(updatedCustomer.getPhoneNumber(), updatedCustomer.getId())) {
+                    response = new Response(false, null, "Ya existe un cliente con este número de teléfono.");
+                } else {
+                    customerService.update(updatedCustomer);
+                    response = new Response(true, null, null);
+                }
                 break;
             case DELETE_CUSTOMER:
                 Customer deletedCustomer = (Customer) request.getData();
+                workOrderService.detachBicyclesByCustomer(deletedCustomer);
+                workOrderService.deleteByCustomer(deletedCustomer);
                 bicycleService.deleteByCustomer(deletedCustomer);
                 customerService.delete(deletedCustomer);
                 response = new Response(true, null, null);

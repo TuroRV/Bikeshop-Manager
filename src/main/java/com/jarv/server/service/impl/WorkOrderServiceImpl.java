@@ -121,4 +121,14 @@ public class WorkOrderServiceImpl implements WorkOrderService {
             workOrderDAO.update(workOrder);
         }
     }
+
+    @Override
+    public void detachBicyclesByCustomer(Customer deletedCustomer) {
+        workOrderDAO.detachBicyclesByCustomer(deletedCustomer);
+    }
+
+    @Override
+    public void deleteByCustomer(Customer deletedCustomer) {
+        workOrderDAO.deleteByCustomer(deletedCustomer);
+    }
 }

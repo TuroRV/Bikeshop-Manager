@@ -17,6 +17,10 @@ public interface CustomerService {
 
     List<Customer> findAll();
 
+    boolean existsByPhoneNumber(String phoneNumber, Long excludeId);
+
+    boolean existsByEmail(String email, Long excludeId);
+
     void insert(Customer customer);
 
     void update(Customer customer);

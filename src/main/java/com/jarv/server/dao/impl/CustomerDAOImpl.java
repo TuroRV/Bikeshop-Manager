@@ -64,6 +64,35 @@ public class CustomerDAOImpl implements CustomerDAO {
     }
 
     @Override
+    public boolean existsByPhoneNumber(String phoneNumber, Long excludeId) {
+        try (Session session = DBConnection.getSessionFactory().openSession()) {
+            String hql = excludeId != null
+                    ? "SELECT COUNT(c) FROM Customer c WHERE c.phoneNumber = :phoneNumber AND c.id != :excludeId"
+                    : "SELECT COUNT(c) FROM Customer c WHERE c.phoneNumber = :phoneNumber";
+            var query = session.createQuery(hql, Long.class).setParameter("phoneNumber", phoneNumber);
+            if (excludeId != null) {
+                query.setParameter("excludeId", excludeId);
+            }
+            return query.uniqueResult() > 0;
+        }
+    }
+
+    @Override
+    public boolean existsByEmail(String email, Long excludeId) {
+        try (
+                Session session = DBConnection.getSessionFactory().openSession()) {
+            String hql = excludeId != null
+                    ? "SELECT COUNT(c) FROM Customer c WHERE c.email = :email AND c.id != :excludeId"
+                    : "SELECT COUNT(c) FROM Customer c WHERE c.email = :email";
+            var query = session.createQuery(hql, Long.class).setParameter("email", email);
+            if (excludeId != null) {
+                query.setParameter("excludeId", excludeId);
+            }
+            return query.uniqueResult() > 0;
+        }
+    }
+
+    @Override
     public void insert(Customer customer) {
         try (
                 Session session = DBConnection.getSessionFactory().openSession();) {

@@ -34,4 +34,7 @@ public interface WorkOrderService {
     void changeStatus(WorkOrder workOrder, Status status);
 
 
+    void detachBicyclesByCustomer(Customer deletedCustomer);
+
+    void deleteByCustomer(Customer deletedCustomer);
 }

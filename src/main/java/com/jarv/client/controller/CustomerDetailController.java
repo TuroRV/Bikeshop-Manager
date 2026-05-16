@@ -221,6 +221,8 @@ public class CustomerDetailController implements Initializable {
             stage.setTitle("Nueva Bicicleta");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setWidth(480);
+            stage.setResizable(false);
             stage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
@@ -249,6 +251,8 @@ public class CustomerDetailController implements Initializable {
                 stage.setTitle("Editar Bicicleta");
                 stage.setScene(new Scene(root));
                 stage.initModality(Modality.APPLICATION_MODAL);
+                stage.setWidth(480);
+                stage.setResizable(false);
                 stage.showAndWait();
             } catch (IOException e) {
                 e.printStackTrace();

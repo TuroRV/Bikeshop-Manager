@@ -132,7 +132,7 @@ public class PieceFormController implements Initializable {
             AlertManager.showInfo("Éxito", "Operación completada", message);
             closeWindow();
         } else {
-            errorLabel.setText("Error al guardar la pieza.");
+            errorLabel.setText(response != null ? response.getErrorMessage() : "Error al guardar la pieza.");
         }
     }
 

@@ -11,14 +11,16 @@
       prefWidth="480">
 
     <Label fx:id="formTitle" text="Detalle Pieza" styleClass="label-title"/>
+    <Label text="* Campos obligatorios" styleClass="label-muted"/>
+
 
     <VBox spacing="6">
-        <Label text="Referencia" styleClass="label-field"/>
+        <Label text="Referencia *" styleClass="label-field"/>
         <TextField fx:id="referenceField" promptText="Referencia"/>
     </VBox>
 
     <VBox spacing="6">
-        <Label text="Nombre" styleClass="label-field"/>
+        <Label text="Nombre *" styleClass="label-field"/>
         <TextField fx:id="nameField" promptText="Nombre"/>
     </VBox>
 
@@ -28,12 +30,12 @@
     </VBox>
 
     <VBox spacing="6">
-        <Label text="Precio (€)" styleClass="label-field"/>
+        <Label text="Precio (€) *" styleClass="label-field"/>
         <TextField fx:id="priceField" promptText="0.00"/>
     </VBox>
 
     <VBox spacing="6">
-        <Label text="Stock" styleClass="label-field"/>
+        <Label text="Stock *" styleClass="label-field"/>
         <TextField fx:id="stockField" promptText="0"/>
     </VBox>
 

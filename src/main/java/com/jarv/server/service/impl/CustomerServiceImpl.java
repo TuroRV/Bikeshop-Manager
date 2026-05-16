@@ -38,6 +38,16 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    public boolean existsByPhoneNumber(String phoneNumber, Long excludeId) {
+        return customerDAO.existsByPhoneNumber(phoneNumber, excludeId);
+    }
+
+    @Override
+    public boolean existsByEmail(String email, Long excludeId) {
+        return customerDAO.existsByEmail(email, excludeId);
+    }
+
+    @Override
     public void insert(Customer customer) {
         customerDAO.insert(customer);
     }

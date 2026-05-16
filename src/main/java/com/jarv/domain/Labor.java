@@ -16,9 +16,12 @@ public class Labor implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "labor_id")
     private Long id;
+    @Column(nullable = false)
     private String name;
     private String description;
+    @Column(nullable = false)
     private int standardTime;
+    @Column(nullable = false)
     private BigDecimal price;
     private boolean active;
 
