@@ -6,6 +6,7 @@ import com.jarv.server.dao.WorkOrderDAO;
 import com.jarv.server.dao.impl.PieceDAOImpl;
 import com.jarv.server.dao.impl.WorkOrderDAOImpl;
 import com.jarv.server.service.WorkOrderService;
+import com.jarv.util.EmailService;
 
 import javax.swing.text.html.Option;
 import java.math.BigDecimal;
@@ -52,6 +53,14 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     @Override
     public void insert(WorkOrder workOrder) {
         workOrderDAO.insert(workOrder);
+        String email = workOrder.getCustomer().getEmail();
+        String subject = "Nuevo encargo registrado - Bikeshop Manager";
+        String body = "Estimad@ " + workOrder.getCustomer().getName() + ",\n\n"
+                + "Se ha registrado su encargo con referencia #" + workOrder.getId() + ".\n\n"
+                + "Fecha estimada de entrega: " + workOrder.getEstimatedDate() + ".\n\n"
+                + "Recibirá un nuevo correo informativo en cuanto el encargo esté listo. \n\n"
+                + "Gracias por confiar en nosotros.";
+        EmailService.sendAsync(email, subject, body);
     }
 
     @Override
@@ -74,7 +83,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
 
         if (workOrderLine.getPiece() != null) {
             Optional<Piece> pieceOpt = pieceDAO.findById(workOrderLine.getPiece().getId());
-            if (pieceOpt.isEmpty() || pieceOpt.get().getStock() <= 0){
+            if (pieceOpt.isEmpty() || pieceOpt.get().getStock() <= 0) {
                 throw new IllegalStateException("Sin stock disponible para esta pieza");
             }
             Piece piece = pieceOpt.get();
@@ -119,6 +128,14 @@ public class WorkOrderServiceImpl implements WorkOrderService {
         if (!workOrder.getStatus().equals(status)) {
             workOrder.setStatus(status);
             workOrderDAO.update(workOrder);
+            if (status == Status.FINISHED) {
+                String email = workOrder.getCustomer().getEmail();
+                String subject = "Su reparación está lista - Bikeshop Manager";
+                String body = "Estimad@ " + workOrder.getCustomer().getName() + ",\n\n"
+                        + "Su encargo con referencia #" + workOrder.getId() + " está listo para recoger.\n\n"
+                        + "Gracias por confiar en nosotros.";
+                EmailService.sendAsync(email, subject, body);
+            }
         }
     }
 

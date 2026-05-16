@@ -374,7 +374,7 @@ public class WorkOrderDetailController implements Initializable {
         Status nextStatus = workOrder.getStatus() == Status.CREATED ? Status.IN_REPAIR : Status.FINISHED;
         String message = nextStatus == Status.IN_REPAIR
                 ? "El encargo pasará a estado 'En reparación'. Esta acción no se puede deshacer."
-                : "El encargo pasará a estado 'Terminado' y quedará bloqueado. Esta acción no se puede deshacer.";
+                : "El encargo pasará a estado 'Terminado', y el cliente recibirá el aviso de recogida. Esta acción no se puede deshacer.";
 
         if (!AlertManager.showConfirmation("Cambiar estado", "¿Está seguro?", message)) return;
 
