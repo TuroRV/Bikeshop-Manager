@@ -1,6 +1,5 @@
 package com.jarv.client.controller;
 
-import com.jarv.App;
 import com.jarv.client.AppShell;
 import com.jarv.client.View;
 import com.jarv.client.util.AlertManager;
@@ -147,7 +146,13 @@ public class BicyclesController implements Initializable {
         brandCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getBrand()));
         modelCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getModel()));
         serialCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getSerialNumber()));
-        customerCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCustomer().getName() + " " + data.getValue().getCustomer().getFirstSurname()));
+        customerCol.setCellValueFactory(data -> {
+            Bicycle b = data.getValue();
+            if (b != null && b.getCustomer() != null) {
+                return new SimpleStringProperty(b.getCustomer().getName() + " " + b.getCustomer().getFirstSurname());
+            }
+            return new SimpleStringProperty("Sin cliente");
+        });
         descriptionCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDescription()));
 
         searchField.textProperty().addListener((obs, oldVal, newVal) -> {

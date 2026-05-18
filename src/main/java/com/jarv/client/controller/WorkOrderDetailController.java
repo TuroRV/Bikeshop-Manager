@@ -127,8 +127,6 @@ public class WorkOrderDetailController implements Initializable {
             SearchDialogController controller = loader.getController();
             controller.setType(false);
             controller.setOnSelect(result -> {
-                System.out.println("onSelect llamado con: " + result);
-
                 if (result instanceof Labor labor) {
                     WorkOrderLine line = new WorkOrderLine(workOrder, labor, 1);
                     Request request = new Request(Operation.ADD_LINE, new Object[]{workOrder, line});
@@ -161,6 +159,12 @@ public class WorkOrderDetailController implements Initializable {
 
         workOrder = AppShell.getInstance().getSelectedWorkOrder();
 
+        if (workOrder == null) {
+            AlertManager.showError("Error", "Encargo no encontrado", "No se ha podido recuperar la información del encargo.");
+            AppShell.getInstance().goBack();
+            return;
+        }
+
         Request refreshRequest = new Request(Operation.GET_WORKORDER_BY_ID, workOrder.getId());
         Response refreshResponse = AppShell.getInstance().getServerConnection().sendRequest(refreshRequest);
         if (refreshResponse != null && refreshResponse.isSuccess()) {
@@ -173,8 +177,6 @@ public class WorkOrderDetailController implements Initializable {
         }
 
         refreshUI();
-
-        System.out.println("Status al cargar: " + workOrder.getStatus());
 
         updateStatusUI();
 
@@ -219,10 +221,8 @@ public class WorkOrderDetailController implements Initializable {
     }
 
     private void loadLines() {
-        System.out.println("loadLines ejecutado");
         Request request = new Request(Operation.GET_WORKORDERLINES_BY_WORKORDER, workOrder);
         Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
-        System.out.println("loadLines response null: " + (response == null));
         if (response != null && response.isSuccess()) {
             List<WorkOrderLine> lines = (List<WorkOrderLine>) response.getData();
             System.out.println("loadLines líneas: " + lines.size());
@@ -414,8 +414,6 @@ public class WorkOrderDetailController implements Initializable {
             updateStatusUI();
             loadLines();
         } else {
-            System.out.println("CHANGE_STATUS error: " + (response != null ? response.getErrorMessage() : "null response"));
-
             AlertManager.showError("Conflicto", "Error al cambiar estado",
                     response != null ? response.getErrorMessage() : "No se pudo cambiar el estado.");
         }
@@ -481,7 +479,11 @@ public class WorkOrderDetailController implements Initializable {
 
     private void refreshUI() {
         titleLabel.setText("Encargo #" + workOrder.getId());
-        customerLabel.setText(workOrder.getCustomer().getName() + " " + workOrder.getCustomer().getFirstSurname());
+        if (workOrder.getCustomer() != null) {
+            customerLabel.setText(workOrder.getCustomer().getName() + " " + workOrder.getCustomer().getFirstSurname());
+        } else {
+            customerLabel.setText("Sin cliente.");
+        }
         estimatedDatePicker.setValue(workOrder.getEstimatedDate());
         commentsField.setText(workOrder.getComments());
 

@@ -75,8 +75,16 @@ public class BicycleDetailController implements Initializable {
         brandLabel.setText(bicycle.getBrand());
         modelLabel.setText(bicycle.getModel());
         serialLabel.setText(bicycle.getSerialNumber());
-        customerLabel.setText(bicycle.getCustomer().getName() + " " + bicycle.getCustomer().getFirstSurname());
-        descriptionLabel.setText(bicycle.getDescription());
+        if (bicycle.getCustomer() != null) {
+            customerLabel.setText(bicycle.getCustomer().getName() + " " + bicycle.getCustomer().getFirstSurname());
+        } else {
+            customerLabel.setText("Sin cliente");
+        }
+        if (bicycle.getDescription() != null) {
+            descriptionLabel.setText(bicycle.getDescription());
+        } else {
+            descriptionLabel.setText("");
+        }
 
         workOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         workOrderTable.setPlaceholder(new Label("No hay encargos para esta bicicleta"));
@@ -163,6 +171,10 @@ public class BicycleDetailController implements Initializable {
 
     @FXML
     public void handleViewWorkOrder(ActionEvent actionEvent) {
-        // TODO: falta hacer la parte de encargos
+        WorkOrder selected = workOrderTable.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            AppShell.getInstance().setSelectedWorkOrder(selected);
+            AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+        }
     }
 }
