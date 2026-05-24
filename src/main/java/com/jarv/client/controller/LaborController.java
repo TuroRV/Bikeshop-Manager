@@ -132,6 +132,12 @@ public class LaborController implements Initializable {
 
         loadLabors();
 
+        laborTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && laborTable.getSelectionModel().getSelectedItem() != null) {
+                openLaborForm(laborTable.getSelectionModel().getSelectedItem(), true);
+            }
+        });
+
         searchField.textProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue.trim().isEmpty()) {
                 loadLabors();

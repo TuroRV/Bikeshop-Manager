@@ -16,6 +16,7 @@
                 <Label fx:id="titleLabel" styleClass="label-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="↻ Actualizar" onAction="#handleRefresh" styleClass="btn-secondary"/>
+                <Button fx:id="exportPdfButton" text="⬇ Exportar PDF" onAction="#handleExportPdf" styleClass="btn-secondary"/>
             </HBox>
 
             <HBox spacing="16" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">

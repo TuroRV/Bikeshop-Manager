@@ -1,11 +1,13 @@
 package com.jarv.client.controller;
 
 import com.jarv.client.AppShell;
+import com.jarv.client.View;
 import com.jarv.client.util.AlertManager;
 import com.jarv.domain.*;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
 import com.jarv.protocol.Response;
+import com.jarv.util.PdfService;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,9 +17,11 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URL;
@@ -56,6 +60,7 @@ public class WorkOrderDetailController implements Initializable {
     public Button addLaborButton;
     @FXML
     public Button newBicycleButton;
+    public Button exportPdfButton;
 
     private WorkOrder workOrder;
 
@@ -218,6 +223,13 @@ public class WorkOrderDetailController implements Initializable {
         reloadBicycleCombo();
 
         loadLines();
+
+        customerLabel.setOnMouseClicked(e-> {
+            AppShell.getInstance().setSelectedCustomer(workOrder.getCustomer());
+            AppShell.getInstance().loadContent(View.CUSTOMER_DETAIL);
+        });
+        customerLabel.setStyle("-fx-cursor: hand; -fx-underline: true;");
+
     }
 
     private void loadLines() {
@@ -490,6 +502,23 @@ public class WorkOrderDetailController implements Initializable {
         updateStatusUI();
         reloadBicycleCombo();
         loadLines();
+    }
+
+    public void handleExportPdf(ActionEvent actionEvent) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Guardar PDF");
+        fileChooser.setInitialFileName("encargo_" + workOrder.getId() + ".pdf");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF", "*.pdf"));
+        File file = fileChooser.showSaveDialog(exportPdfButton.getScene().getWindow());
+        if (file != null) {
+            try {
+                PdfService.exportWorkOrder(workOrder, file.getAbsolutePath());
+                AlertManager.showInfo("Éxito", "PDF Generado", "El PDF se ha exportado correctamente");
+            } catch (Exception e) {
+                AlertManager.showError("Error", "Error al generar el PDF", "No se ha podido generar el PDF");
+                e.printStackTrace();
+            }
+        }
     }
 }
 

@@ -11,6 +11,7 @@ import com.jarv.util.EmailService;
 import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 
@@ -55,9 +56,11 @@ public class WorkOrderServiceImpl implements WorkOrderService {
         workOrderDAO.insert(workOrder);
         String email = workOrder.getCustomer().getEmail();
         String subject = "Nuevo encargo registrado - Bikeshop Manager";
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String body = "Estimad@ " + workOrder.getCustomer().getName() + ",\n\n"
                 + "Se ha registrado su encargo con referencia #" + workOrder.getId() + ".\n\n"
-                + "Fecha estimada de entrega: " + workOrder.getEstimatedDate() + ".\n\n"
+                + "Fecha estimada de entrega: " + workOrder.getEstimatedDate().format(formatter) + ".\n\n"
                 + "Recibirá un nuevo correo informativo en cuanto el encargo esté listo. \n\n"
                 + "Gracias por confiar en nosotros.";
         EmailService.sendAsync(email, subject, body);

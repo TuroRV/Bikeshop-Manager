@@ -4,6 +4,7 @@ import com.jarv.client.AppShell;
 import com.jarv.client.View;
 import com.jarv.domain.Bicycle;
 import com.jarv.domain.Customer;
+import com.jarv.domain.Status;
 import com.jarv.domain.WorkOrder;
 import com.jarv.protocol.Operation;
 import com.jarv.protocol.Request;
@@ -18,6 +19,8 @@ import javafx.scene.control.*;
 import javafx.util.Duration;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -58,6 +61,10 @@ public class WorkOrdersController implements Initializable {
     public Button goToWorkOrderButton;
     @FXML
     public Button newWorkOrderButton;
+    @FXML
+    public Button viewAllButton;
+    @FXML
+    public Button viewPendingButton;
 
     private PauseTransition debounce = new PauseTransition(Duration.millis(400));
 
@@ -91,6 +98,12 @@ public class WorkOrdersController implements Initializable {
         customerPhoneCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getPhoneNumber()));
         customerEmailCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEmail()));
 
+        customerTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && customerTable.getSelectionModel().getSelectedItem() != null) {
+                openCustomerDetail(customerTable.getSelectionModel().getSelectedItem());
+            }
+        });
+
         customerSearchTypeCombo.getItems().addAll("Nombre", "Email", "Teléfono");
         customerSearchTypeCombo.getSelectionModel().selectFirst();
 
@@ -121,8 +134,10 @@ public class WorkOrdersController implements Initializable {
             return new SimpleStringProperty(bicycle != null ? bicycle.getBrand() + " " + bicycle.getModel() : "Sin bicicleta");
         });
         statusCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().getDisplayName()));
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         dateCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getCreationTime() != null ? data.getValue().getCreationTime().toLocalDate().toString() : ""));
+                data.getValue().getCreationTime() != null ? data.getValue().getCreationTime().toLocalDate().format(formatter) : ""));
         totalCol.setCellValueFactory(data -> new SimpleStringProperty(
                 data.getValue().getTotalPrice() != null ? data.getValue().getTotalPrice() + " €" : ""));
 
@@ -139,6 +154,12 @@ public class WorkOrdersController implements Initializable {
             }
         });
 
+        workOrderTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && workOrderTable.getSelectionModel().getSelectedItem() != null) {
+                AppShell.getInstance().setSelectedWorkOrder(workOrderTable.getSelectionModel().getSelectedItem());
+                AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+            }
+        });
 
     }
 
@@ -186,6 +207,31 @@ public class WorkOrdersController implements Initializable {
         if (selected != null) {
             AppShell.getInstance().setSelectedCustomer(selected);
             AppShell.getInstance().loadContent(View.WORKORDER_FORM);
+        }
+    }
+
+    public void handleViewAll(ActionEvent actionEvent) {
+        Request request = new Request(Operation.GET_ALL_WORKORDERS, null);
+        Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+        if (response != null && response.isSuccess()) {
+            List<WorkOrder> workOrders = (List<WorkOrder>) response.getData();
+            workOrderTable.setItems(FXCollections.observableArrayList(workOrders));
+        }
+    }
+
+    public void handleViewPending(ActionEvent actionEvent) {
+        Request request = new Request(Operation.GET_ALL_WORKORDERS, null);
+        Response response = AppShell.getInstance().getServerConnection().sendRequest(request);
+        if (response != null && response.isSuccess()) {
+            List<WorkOrder> workOrders = (List<WorkOrder>) response.getData();
+            LocalDate threshold = LocalDate.now().minusDays(7);
+            List<WorkOrder> pending = workOrders.stream()
+                    .filter(wo -> wo.getStatus() != Status.FINISHED
+                            && wo.getEstimatedDate() != null
+                            && wo.getEstimatedDate().isBefore(threshold))
+                    .toList();
+            workOrderTable.setItems(FXCollections.observableArrayList(pending));
+            workOrderTable.setPlaceholder(new Label("No hay encargos pendientes con más de 7 días de retraso"));
         }
     }
 }

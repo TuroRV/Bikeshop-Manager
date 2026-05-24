@@ -71,6 +71,12 @@ public class PiecesController implements Initializable {
 
         loadPieces();
 
+        piecesTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && piecesTable.getSelectionModel().getSelectedItem() != null) {
+                openPieceForm(piecesTable.getSelectionModel().getSelectedItem(), true);
+            }
+        });
+
         searchTypeCombo.getItems().addAll("Nombre", "Referencia");
         searchTypeCombo.getSelectionModel().selectFirst();
 

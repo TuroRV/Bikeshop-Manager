@@ -17,6 +17,7 @@ import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
@@ -41,7 +42,8 @@ public class CalendarController implements Initializable {
         calendarGrid.getChildren().clear();
         calendarGrid.getRowConstraints().clear();
 
-        weekLabel.setText(currentWeekStart + " — " + currentWeekStart.plusDays(6));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d MMM", new Locale("es", "ES"));
+        weekLabel.setText(currentWeekStart.format(formatter) + " — " + currentWeekStart.plusDays(6).format(formatter));
 
         for (int i = 0; i < 7; i++) {
             LocalDate day = currentWeekStart.plusDays(i);

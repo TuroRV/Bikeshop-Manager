@@ -29,9 +29,8 @@ public class AppShell {
     private ServerConnection serverConnection;
     private StackPane contentArea;
 
-    // Gestión de la navegación entre vistas:
     private View currentView;
-    private final Stack<View> navigationStack = new Stack<>();
+    private final Stack<HistoryEntry> navigationStack = new Stack<>();
 
     private AppShell() {
     }
@@ -64,7 +63,7 @@ public class AppShell {
     public void loadContent(View view) {
 
         if (currentView != null) {
-            navigationStack.push(currentView);
+            navigationStack.push(new HistoryEntry(currentView,selectedWorkOrder,selectedCustomer,selectedBicycle));
         }
         currentView = view;
 
@@ -97,7 +96,11 @@ public class AppShell {
 
     public void goBack() {
         if (!navigationStack.isEmpty()) {
-            currentView = navigationStack.pop();
+            HistoryEntry entry = navigationStack.pop();
+            currentView = entry.view;
+            selectedWorkOrder = entry.workOrder;
+            selectedCustomer = entry.customer;
+            selectedBicycle = entry.bicycle;
             loadContentWithoutHistory(currentView);
         }
     }
@@ -175,4 +178,19 @@ public class AppShell {
     public void setSelectedWorkOrder(WorkOrder selectedWorkOrder) {
         this.selectedWorkOrder = selectedWorkOrder;
     }
+
+    private static class HistoryEntry {
+        View view;
+        WorkOrder workOrder;
+        Customer customer;
+        Bicycle bicycle;
+
+        HistoryEntry(View view, WorkOrder workOrder, Customer customer, Bicycle bicycle) {
+            this.view = view;
+            this.workOrder = workOrder;
+            this.customer = customer;
+            this.bicycle = bicycle;
+        }
+    }
+
 }

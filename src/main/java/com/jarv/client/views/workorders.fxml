@@ -54,7 +54,11 @@
                         <TableColumn fx:id="totalCol" text="Total" prefWidth="100"/>
                     </columns>
                 </TableView>
-                <HBox alignment="CENTER_RIGHT">
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button fx:id="viewAllButton" text="Ver todos"
+                            onAction="#handleViewAll" styleClass="btn-secondary"/>
+                    <Button fx:id="viewPendingButton" text="Ver pendientes"
+                            onAction="#handleViewPending" styleClass="btn-secondary"/>
                     <Button fx:id="goToWorkOrderButton" text="Ver Encargo"
                             onAction="#handleGoToWorkOrder" styleClass="btn-primary"
                             disable="true"/>

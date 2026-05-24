@@ -27,6 +27,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -127,8 +128,9 @@ public class CustomerDetailController implements Initializable {
         workOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         referenceCol.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getId())));
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         dateCol.setCellValueFactory(data -> new SimpleStringProperty(
-                data.getValue().getEstimatedDate().toString()));
+                data.getValue().getEstimatedDate().format(formatter)));
         bicycleCol.setCellValueFactory(data -> {
             Bicycle bicycle = data.getValue().getBicycle();
             if (bicycle == null) return new SimpleStringProperty("Sin bicicleta");
@@ -146,6 +148,13 @@ public class CustomerDetailController implements Initializable {
 
         loadBicycles();
         loadWorkOrders();
+
+        workOrderTable.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2 && workOrderTable.getSelectionModel().getSelectedItem() != null) {
+                AppShell.getInstance().setSelectedWorkOrder(workOrderTable.getSelectionModel().getSelectedItem());
+                AppShell.getInstance().loadContent(View.WORKORDER_DETAIL);
+            }
+        });
     }
 
     private void loadBicycles() {
