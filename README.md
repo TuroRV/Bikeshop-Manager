@@ -2,6 +2,8 @@
 
 A desktop application for managing the day-to-day operations of small and medium bicycle repair shops. Covers the full workflow: customers, bicycles, work orders, parts catalog, labor catalog and system users.
 
+<img width="1907" height="977" alt="2026-05-27 19_45_51-Bikeshop Manager" src="https://github.com/user-attachments/assets/b5c3dfb9-a274-4053-a8fb-c1f5d9099e96" />
+
 This project was developed as the Final Project for the *Cross-Platform Application Development* cycle (DAM).
 
 ## Tech stack
