@@ -60,11 +60,6 @@ public class SearchDialogController implements Initializable {
         }
     }
 
-    @FXML
-    public void handleSearch(ActionEvent actionEvent) {
-        performSearch();
-    }
-
     public void setOnSelect(Consumer<Object> onSelect) {
         this.onSelect = onSelect;
     }
@@ -100,11 +95,6 @@ public class SearchDialogController implements Initializable {
         resultsTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) ->
                 selectButton.setDisable(newVal == null));
 
-        searchField.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ENTER) {
-                performSearch();
-            }
-        });
 
         searchField.textProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal.trim().isEmpty()) {

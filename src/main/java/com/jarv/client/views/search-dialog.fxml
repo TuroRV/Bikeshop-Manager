@@ -18,7 +18,6 @@
     <HBox spacing="12" alignment="CENTER_LEFT">
         <ComboBox fx:id="searchTypeCombo" prefWidth="140"/>
         <TextField fx:id="searchField" promptText="Buscar..." HBox.hgrow="ALWAYS"/>
-        <Button text="Buscar" onAction="#handleSearch" styleClass="btn-secondary"/>
     </HBox>
 
     <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">

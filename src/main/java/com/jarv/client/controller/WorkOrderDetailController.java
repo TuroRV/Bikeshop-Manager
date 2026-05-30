@@ -151,7 +151,7 @@ public class WorkOrderDetailController implements Initializable {
                 }
             });
             Stage stage = new Stage();
-            stage.setTitle("Añadir Pieza");
+            stage.setTitle("Añadir Prestación");
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
