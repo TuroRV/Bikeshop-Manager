@@ -80,9 +80,20 @@ Open the project in IntelliJ IDEA and run the two main classes in this order:
 
 Multiple instances of the client can run simultaneously against the same server to simulate the multi-terminal workflow.
 
-### First-time setup
+## First-time setup
 
-On the very first run, the database is empty and no user exists. Run `com.jarv.server.TestUser` once to insert the initial admin user. After logging in with that account, additional users can be created from the admin panel.
+1. Configure `config.properties` (server) and `client.properties` (client) 
+   in `src/main/resources/` with your database credentials and server host. 
+   Place `bikeshopmanager.jks` in the project root.
+2. Start the server, then the client. Attempt a login — this triggers 
+   Hibernate to generate the database schema automatically.
+3. Run the SQL script located in `docs/script_bikeshopManager.sql` against 
+   your database to load the sample data.
+4. Log in with the default admin account:
+   - **Username:** admin  
+   - **Password:** 1234
+  
+> Change the admin password after first login from the profile section.
 
 ## Project structure
 
